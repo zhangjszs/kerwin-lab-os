@@ -251,3 +251,28 @@ kbd { font: inherit; font-size: 11px; color: var(--muted); border: 1px solid var
   .dock-icon { width: 34px; height: 34px; }
 }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition: none!important; animation-duration: .01ms!important; } }
+
+/* V0.2: local wallpaper choices, session settings and registry search. */
+.wallpaper[data-wallpaper="aubergine"],.wallpaper-preview[data-wallpaper="aubergine"] { background:linear-gradient(145deg,#2C001E,#5E2750 68%,#81415E); }
+.wallpaper[data-wallpaper="dune"],.wallpaper-preview[data-wallpaper="dune"] { background:linear-gradient(145deg,#C7472C,#E99A72 52%,#F3D5B6); }
+.wallpaper-preview[data-wallpaper="resolute"] { background:linear-gradient(144deg,#2C001E 10%,#5E2750 53%,#E95420 54%,#C7472C 95%); }
+.wallpaper-options { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 22px; }
+.wallpaper-option { min-width:0;padding:6px 6px 9px;display:flex;flex-direction:column;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:12px; }
+.wallpaper-option.chosen { border-color:var(--accent);box-shadow:0 0 0 1px var(--accent); }
+.wallpaper-preview { width:100%;aspect-ratio:16/10;border-radius:6px;display:block; }
+.settings h3 { margin:18px 0 8px;font-size:15px;font-weight:500; }
+.settings-toggle { display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:18px;background:var(--panel);cursor:pointer; }
+.settings-toggle>span { flex:1;min-width:0;display:flex;flex-direction:column;gap:5px; }
+.settings-toggle small { color:var(--muted);font-size:12px;line-height:1.5; }
+.settings-toggle input { width:20px;height:20px;flex:none;accent-color:var(--accent); }
+.launcher-projects { border-top:1px solid var(--line);margin-top:18px;padding-top:12px; }
+.launcher-projects h3 { margin:0 0 8px;font-size:14px;font-weight:500;color:var(--muted); }
+.launcher-project { display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px;border-radius:9px; }
+.launcher-project:hover { background:var(--hover); }
+.launcher-project .project-icon { width:36px;height:36px; }
+.launcher-project>span:nth-child(2) { flex:1;min-width:0;display:flex;flex-direction:column;gap:3px; }
+.launcher-project strong { font-weight:500; }
+.launcher-project small,.launcher-hint { color:var(--muted);font-size:12px; }
+.launcher-project>svg { flex:none; }
+.launcher-hint { margin:15px 0 0; }
+@media(max-width:360px) { .wallpaper-options { gap:5px; } .wallpaper-option { padding:4px;font-size:11px; } }
