@@ -1,8 +1,15 @@
 import React from 'react';
 import type {IconName} from '../core/contracts';
+import sunYaru from './yaru/sun-symbolic.svg';
+import moonYaru from './yaru/moon-symbolic.svg';
+import chevronYaru from './yaru/chevron-symbolic.svg';
+import gridYaru from './yaru/grid-symbolic.svg';
+import searchYaru from './yaru/search-symbolic.svg';
+import folderYaru from './yaru/folder-symbolic.svg';
+import infoYaru from './yaru/info-symbolic.svg';
+const official:Partial<Record<IconName,string>>={sun:sunYaru,moon:moonYaru,chevron:chevronYaru,grid:gridYaru,search:searchYaru,folder:folderYaru,info:infoYaru};
 
-// Original GNOME Symbolic-inspired monochrome marks. All share a 16px
-// master grid, consistent stroke weight and currentColor. No external library.
+// Official Yaru symbolic assets; local fallback drawings for unmapped controls.
 const paths:Record<IconName,string>={
   grid:'M2 2h5v5H2z M9 2h5v5H9z M2 9h5v5H2z M9 9h5v5H9z',
   folder:'M1.5 4V2.5h5l2 2h6v9h-13z',
@@ -30,5 +37,7 @@ const paths:Record<IconName,string>={
   maximize:'M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4'
 };
 export function Icon({name,size=16}:{name:IconName;size?:number}){
+  const asset=official[name];
+  if(asset)return <svg data-symbolic-icon={name} data-yaru-symbolic="true" width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" focusable="false" style={{maskImage:'url("'+asset+'")',maskSize:'contain',maskRepeat:'no-repeat',maskPosition:'center'}}><rect width="16" height="16" fill="currentColor"/></svg>;
   return <svg data-symbolic-icon={name} width={size} height={size} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={paths[name]}/></svg>;
 }
