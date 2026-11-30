@@ -11,3 +11,7 @@ Based on the owner-provided Ubuntu 26.04 / GNOME 50 / Yaru brief. This is an ori
 - Original unit and E2E cases remain. Additional tests exercise first-visit default, font loading, both palettes, theme persistence, quick settings, keyboard launcher and mobile 320/390px layout. Hosted build/test/deploy results are the release evidence.
  
 Known existing deployment limitation: the PhysVis adapter intentionally refuses same-origin iframes for sandbox safety. GitHub project sites under the same `zhangjszs.github.io` origin therefore use the standalone fallback; enabling the real embedded bridge requires a separate origin and an app-side bridge.
+
+## Icon polish
+
+Official Yaru 26.04.5.1ubuntu PNGs replace the proposed original app artwork. Existing registry keys map to seven upstream HiDPI files without editing the silhouette. Verified Symbolic SVGs are rendered as currentColor masks; original fallback marks remain for unmapped controls. No external asset requests. License and attribution included in source and deployed public assets. Dock is opaque #1D1D1D; orange running dots and focus backing retained. Top bar has one theme symbol and one chevron; drawer uses official Yaru grid. Tests check asset loading and geometry in both themes at 1440, 390 and 320px. Core, registry and routing unchanged.

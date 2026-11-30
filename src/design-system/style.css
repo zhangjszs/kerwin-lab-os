@@ -20,7 +20,8 @@ code, pre, .terminal { font-family: var(--font-mono); }
 .workspace-indicator i:first-child { width: 20px; background: #F2F2F2; }
 .clock { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap; font-weight: 500; }
 .top-right { margin-left: auto; display: flex; align-items: center; }
-.quick-settings-trigger { gap: 8px; }
+.quick-settings-trigger { gap: 6px; }
+.quick-settings-trigger svg { flex: none; display: block; width: 16px; height: 16px; }
 .down-chevron { display: flex; transform: rotate(90deg); }
 .quick-settings-dismiss { position: fixed; inset: var(--top-height) 0 0; cursor: default; z-index: 0; }
 .quick-settings { position: absolute; z-index: 1; top: calc(100% + 8px); right: 8px; width: min(324px, calc(100vw - 16px)); color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: var(--popover-radius); padding: 18px; box-shadow: var(--shadow-active); font-size: 14px; }
@@ -33,24 +34,18 @@ code, pre, .terminal { font-family: var(--font-mono); }
 
 /* Dock and workspace. The dock is opaque, with restrained symbolic icons. */
 .desktop { display: flex; min-height: 0; flex: 1; }
-.dock { width: var(--dock-width); flex: none; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 9px 6px; background: var(--dock); z-index: 100; color: var(--chrome-text); }
+.dock { width: var(--dock-width); flex: none; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 9px 6px; background-color: var(--dock); border-right: 1px solid rgba(255,255,255,.06); opacity: 1; z-index: 100; color: var(--chrome-text); }
 .dock-button { width: 56px; height: 56px; flex: none; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: relative; transition: background .16s; }
 .dock-button:hover { background: var(--chrome-hover); }
 .dock-button.active { background: #414141; }
 .dock-button.running::before { content: ''; position: absolute; left: -3px; top: calc(50% - 3px); width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
-.dock-icon, .project-icon { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 11px; color: #FFFFFF; background: #696969; }
-.dock-icon.orange, .project-icon.orange { background: #A64C30; }
-.dock-icon.gold, .project-icon.gold { background: #90643D; }
-.dock-icon.violet, .project-icon.violet { background: #785A89; }
-.dock-icon.blue, .project-icon.blue { background: #52758E; }
-.dock-icon.dark, .project-icon.dark { background: #424242; }
-.dock-icon.grey, .project-icon.grey { background: #6A6A6A; }
+.dock-icon, .project-icon { display: grid; place-items: center; flex: none; width: 42px; height: 42px; }
+.app-icon { display: block; width: 100%; height: 100%; object-fit: contain; flex: none; }
+.launcher-button .dock-icon>svg { width: 24px; height: 24px; }
 .dock-label { display: none; }
 .dock-spacer { flex: 1; }
 .launcher-button { margin-top: 4px; }
 .launcher-button .dock-icon { background: none; }
-.nine-dots { display: grid; grid-template-columns: repeat(3, 5px); gap: 4px; }
-.nine-dots i { width: 5px; height: 5px; border-radius: 50%; background: #F2F2F2; }
 .workspace { position: relative; flex: 1; min-width: 0; min-height: 0; overflow: hidden; isolation: isolate; }
 .wallpaper { position: absolute; inset: 0; z-index: -2; filter: brightness(var(--wallpaper-brightness)); }
 .wallpaper svg { width: 100%; height: 100%; display: block; }
@@ -66,7 +61,9 @@ code, pre, .terminal { font-family: var(--font-mono); }
 .window-titlebar { height: 46px; flex: none; display: flex; align-items: center; justify-content: center; position: relative; background: var(--bar-inactive); border-bottom: 1px solid var(--line); cursor: grab; user-select: none; }
 .window.focused .window-titlebar { background: var(--bar); }
 .window.maximized .window-titlebar { cursor: default; }
-.window-title { display: block; font-weight: 500; font-size: 14px; max-width: calc(100% - 220px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.window-title { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 500; font-size: 14px; max-width: calc(100% - 220px); min-width: 0; }
+.window-title .app-icon { width: 20px; height: 20px; }
+.window-title > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .window-controls { position: absolute; right: 10px; display: flex; align-items: center; gap: 7px; }
 .window-controls button { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; background: var(--hover); color: var(--muted); }
 .window-controls button:hover { background: var(--line-strong); color: var(--text); }
@@ -108,8 +105,7 @@ code, pre, .terminal { font-family: var(--font-mono); }
 .work-section { padding: 20px 34px 0; }
 .feature { width: 100%; display: flex; align-items: center; text-align: left; padding: 15px; gap: 15px; border: 1px solid var(--line); background: var(--panel); border-radius: 12px; }
 .feature:hover { background: var(--elevated); border-color: var(--line-strong); }
-.feature-icon { display: grid; place-items: center; width: 50px; height: 50px; flex: none; border-radius: 12px; color: #694675; background: #EEE4F0; }
-.theme-dark .feature-icon { color: #E2CEE8; background: #4A394F; }
+.feature-icon { display: grid; place-items: center; width: 50px; height: 50px; flex: none; }
 .feature-copy { display: flex; flex: 1; flex-direction: column; gap: 4px; min-width: 0; }
 .feature-copy strong { font-size: 17px; font-weight: 500; }
 .feature-copy span { color: var(--text); font-size: 13px; }
@@ -200,10 +196,9 @@ kbd { font: inherit; font-size: 11px; color: var(--muted); border: 1px solid var
 
 /* Small viewports keep the existing single-window runtime. */
 .mobile .desktop { flex-direction: column-reverse; }
-.mobile .dock { width: 100%; height: var(--mobile-dock-height); flex-direction: row; justify-content: space-between; align-items: center; padding: 4px; gap: 0; overflow-x: auto; overflow-y: hidden; }
+.mobile .dock { width: 100%; height: var(--mobile-dock-height); flex-direction: row; justify-content: space-between; align-items: center; padding: 4px; gap: 0; overflow-x: auto; overflow-y: hidden; border-right: 0; border-top: 1px solid rgba(255,255,255,.06); }
 .mobile .dock-button { width: calc(100% / 7); min-width: 42px; max-width: 66px; height: 58px; gap: 3px; }
-.mobile .dock-icon { width: 32px; height: 32px; border-radius: 8px; }
-.mobile .dock-icon svg { width: 20px; height: 20px; }
+.mobile .dock-icon { width: 32px; height: 32px; }
 .mobile .dock-label { display: block; font-size: 9px; white-space: nowrap; }
 .mobile .dock-spacer { display: none; }
 .mobile .dock-button.running::before { left: calc(50% - 2px); top: auto; bottom: 0; width: 4px; height: 4px; }
@@ -211,7 +206,6 @@ kbd { font: inherit; font-size: 11px; color: var(--muted); border: 1px solid var
 .mobile .clock { font-size: 11px; }
 .mobile .activities { min-width: 42px; padding: 0 6px; }
 .mobile .quick-settings-trigger { min-width: 44px; gap: 4px; padding: 0 6px; }
-.mobile .quick-settings-trigger>svg:nth-child(2) { display: none; }
 .mobile .window-titlebar { height: 44px; }
 .mobile .window-controls { gap: 5px; right: 8px; }
 .mobile .window-title { max-width: calc(100% - 155px); font-size: 13px; }
@@ -255,6 +249,5 @@ kbd { font: inherit; font-size: 11px; color: var(--muted); border: 1px solid var
   .dock { gap: 2px; overflow-y: auto; padding-top: 5px; }
   .dock-button { height: 45px; }
   .dock-icon { width: 34px; height: 34px; }
-  .dock-icon svg { width: 22px; height: 22px; }
 }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { transition: none!important; animation-duration: .01ms!important; } }

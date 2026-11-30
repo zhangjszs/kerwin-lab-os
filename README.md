@@ -34,3 +34,7 @@ npm run test:e2e
 The authoring environment did not have npm registry access, so dependencies and a lockfile could not be installed/generated there. The real Vite/React 18/MDX production build, full TypeScript checking, hosted CI and live embed are pending. A local browser smoke test can use the environment's preinstalled React runtime and transpiled source; it is not production-build evidence. Generate and commit the dependency lockfile on a network-enabled machine, then switch CI to `npm ci`.
 
 Only the public PhysVis and original homepage entries are registered. No other projects or metrics are invented. The initial snapshot is explicitly unavailable until the first successful fetch.
+
+## Icon artwork
+
+Seven application icons use official Ubuntu [Yaru](https://github.com/ubuntu/yaru) HiDPI PNGs (96×96), tag `26.04.5.1ubuntu`, pinned to `f01c3e9a257296242806f8e0c5d4a660516f2181`. Verified symbolic SVGs use the same source; remaining controls have original local fallback marks. Vite bundles every asset locally. See [attribution](src/design-system/yaru/ATTRIBUTION.md) and [CC BY-SA 4.0 license](src/design-system/yaru/LICENSE_CCBYSA.txt), also published under `licenses/yaru/`. PhysVis uses the System Monitor artwork as a visual proxy. Homepage remains launcher-only.

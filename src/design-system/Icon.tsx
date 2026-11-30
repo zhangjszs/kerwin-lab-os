@@ -1,4 +1,43 @@
 import React from 'react';
 import type {IconName} from '../core/contracts';
-const paths:Record<IconName,string>={grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',folder:'M3 7V5h6l3 3h9v12H3z',flask:'M9 3h6 M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3 M7 16h10',note:'M5 3h14v18H5z M9 3v18 M12 8h4 M12 12h4 M12 16h3',terminal:'M3 5h18v14H3z M7 9l3 3-3 3 M13 15h4',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2',external:'M13 3h8v8 M21 3l-11 11 M10 5H4v15h15v-6',search:'M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M15 15l6 6',chevron:'M9 5l7 7-7 7',minus:'M5 12h14',square:'M5 5h14v14H5z',restore:'M8 5h12v12 M4 9h12v12H4z',close:'M6 6l12 12 M18 6L6 18',code:'M8 6l-6 6 6 6 M16 6l6 6-6 6 M14 4l-4 16',layers:'M12 3l9 5-9 5-9-5z M3 12l9 5 9-5 M3 16l9 5 9-5',github:'M7 19c-5-2-5-10 0-14 3-2 7-2 10 0 5 4 5 12 0 14 M9 21v-4 M15 21v-4 M9 17c-4-1-5-7-1-9l-1-4 M15 17c4-1 5-7 1-9l1-4',sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2',moon:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z',info:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 11v6 M12 7v1',arrow:'M4 12h15 M13 6l6 6-6 6',globe:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3 12h18 M12 3c-5 5-5 13 0 18 5-5 5-13 0-18z',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l4 2',check:'M5 12l4 4L19 6',maximize:'M4 9V4h5 M15 4h5v5 M20 15v5h-5 M9 20H4v-5'};
-export function Icon({name,size=20}:{name:IconName;size?:number}){return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]}/></svg>}
+import sunYaru from './yaru/sun-symbolic.svg';
+import moonYaru from './yaru/moon-symbolic.svg';
+import chevronYaru from './yaru/chevron-symbolic.svg';
+import gridYaru from './yaru/grid-symbolic.svg';
+import searchYaru from './yaru/search-symbolic.svg';
+import folderYaru from './yaru/folder-symbolic.svg';
+import infoYaru from './yaru/info-symbolic.svg';
+const official:Partial<Record<IconName,string>>={sun:sunYaru,moon:moonYaru,chevron:chevronYaru,grid:gridYaru,search:searchYaru,folder:folderYaru,info:infoYaru};
+
+// Official Yaru symbolic assets; local fallback drawings for unmapped controls.
+const paths:Record<IconName,string>={
+  grid:'M2 2h5v5H2z M9 2h5v5H9z M2 9h5v5H2z M9 9h5v5H9z',
+  folder:'M1.5 4V2.5h5l2 2h6v9h-13z',
+  flask:'M6 1.5h4M6.5 2v5l-4 6.2q-.6 1.3 1 1.3h9q1.6 0 1-1.3l-4-6.2V2M5 10h6',
+  note:'M3 1.5h7l3 3V14.5H3zM10 2v3h3M5.5 7.5h5M5.5 10h5M5.5 12h3',
+  terminal:'M1.5 3h13v10h-13zM4 6l2 2-2 2M8 10h3',
+  settings:'M6 2h4l.5 2 1.5.8 2-.6 1 2-1.5 1.4v1l1.5 1.4-1 2-2-.6-1.5.8-.5 2H6l-.5-2-1.5-.8-2 .6-1-2 1.5-1.4v-1L1 6.2l1-2 2 .6L5.5 4zM10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+  external:'M9 2h5v5M14 2L7 9M6 3H2v11h11v-4',
+  search:'M7 2a5 5 0 1 0 0 10 5 5 0 1 0 0-10M11 11l3 3',
+  chevron:'M6 3.5l4.5 4.5L6 12.5',
+  minus:'M3 8h10',
+  square:'M3 3h10v10H3z',
+  restore:'M6 2h8v8M2 6h8v8H2z',
+  close:'M4 4l8 8M12 4l-8 8',
+  code:'M5 4 1 8l4 4M11 4l4 4-4 4M9.5 2.5l-3 11',
+  layers:'M8 2l6 3.5L8 9 2 5.5zM2 8.5 8 12l6-3.5M2 11.5 8 15l6-3.5',
+  github:'M5 14C1 12.5 1 7 3.5 4.5L3 2l3 1 2-.5 2 .5 3-1-.5 2.5C15 7 15 12.5 11 14M6 14v-3M10 14v-3M6 11C3 10 3.5 6 5 6M10 11c3-1 2.5-5 1-5',
+  sun:'M11 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0M8 1v2M8 13v2M1 8h2M13 8h2M3 3l1.4 1.4M11.6 11.6 13 13M13 3l-1.4 1.4M4.4 11.6 3 13',
+  moon:'M13.8 10A6.3 6.3 0 0 1 6 2.2 6.3 6.3 0 1 0 13.8 10Z',
+  info:'M14 8A6 6 0 1 1 2 8a6 6 0 1 1 12 0M8 7v4M8 4.5v.3',
+  arrow:'M2 8h11M9 4l4 4-4 4',
+  globe:'M14 8A6 6 0 1 1 2 8a6 6 0 1 1 12 0M2 8h12M8 2c-3 3-3 9 0 12M8 2c3 3 3 9 0 12',
+  clock:'M14 8A6 6 0 1 1 2 8a6 6 0 1 1 12 0M8 4v4l3 1.5',
+  check:'M3 8l3 3 7-7',
+  maximize:'M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4'
+};
+export function Icon({name,size=16}:{name:IconName;size?:number}){
+  const asset=official[name];
+  if(asset)return <svg data-symbolic-icon={name} data-yaru-symbolic="true" width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" focusable="false" style={{maskImage:'url("'+asset+'")',maskSize:'contain',maskRepeat:'no-repeat',maskPosition:'center'}}><rect width="16" height="16" fill="currentColor"/></svg>;
+  return <svg data-symbolic-icon={name} width={size} height={size} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={paths[name]}/></svg>;
+}
