@@ -1,18 +1,19 @@
 {
   "name": "kerwin-lab-os",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build",
+    "build": "npm run i18n:check && tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
     "snapshot": "node scripts/github-snapshot.mjs",
     "capture:media": "node scripts/capture-project-media.mjs",
     "capture:release": "node scripts/capture-release.mjs",
-    "verify:release": "node scripts/verify-release.mjs"
+    "verify:release": "node scripts/verify-release.mjs",
+    "i18n:check": "node scripts/check-i18n.mjs"
   },
   "dependencies": {
     "react": "18.3.1",

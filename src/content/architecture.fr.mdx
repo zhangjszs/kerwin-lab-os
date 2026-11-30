@@ -1,0 +1,22 @@
+# Un espace de travail, pas un monolithe
+
+Le bureau est un espace public léger. Les projets techniques indépendants conservent leur code source, leurs dépendances, leur processus de publication et leur URL directe.
+
+## Contrats fondamentaux
+
+- **App Registry** répertorie les applications et modes de présentation disponibles.
+- **Project Registry** recense les projets techniques, y compris ceux sans application exécutable.
+- **Window Manager** gère le focus, les dimensions, la réduction, l’agrandissement et la fermeture.
+- **Application Runtime** charge à la demande les contenus natifs et les aperçus locaux. Une intégration HTTPS indépendante facultative exige une revue de sécurité séparée.
+
+## PhysVis
+
+PhysVis associe un moteur de calcul physique indépendant à la visualisation scientifique. Sa démo publique et son dépôt source sont accessibles séparément. Le bureau ne recalcule pas les états physiques et ne pilote pas l’horloge de simulation.
+
+[Démo autonome](https://zhangjszs.github.io/physical-modelvis/) · [Dépôt source](https://github.com/zhangjszs/physical-modelvis)
+
+## Limites de l’espace de travail
+
+Le public peut lancer, explorer et lire. Aucun véritable shell, exécution à distance, donnée privée ni contrôle de trading n’est exposé. Les applications intégrées peuvent utiliser un pont à trois événements avec vérification d’origine ; les autres restent accessibles par lien direct.
+
+La recherche locale, les préférences d’apparence, trois espaces de travail et la restauration facultative de la disposition font partie du bureau public. Le réducteur de fenêtres reste pur ; un service du navigateur gère le stockage et valide les données avant restauration. Les liens directs priment sur le focus enregistré. Le contenu des applications n’est pas restauré.

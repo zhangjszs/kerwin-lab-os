@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.0 — Internationalization
+
+- Nine locales: English, Simplified Chinese, Traditional Chinese, Japanese, Korean, German, French, Spanish and Russian, with a native selector and system-language preference.
+- Lazy-load locale dictionaries and translated notebook documents; preserve desktop/window state, upstream commit messages, technical identifiers and external sites.
+- Build-time validation for missing keys, placeholder parity, translated notes and canonical source links. AI-assisted translation authoring is documented; no runtime translation service or credentials.
+- Preserve the immutable v1.0.0 release tag and verified evidence.
+
 ## v1.0.0 — Public Release
 
 ### Public experience

@@ -1,0 +1,13 @@
+# Physik-Engine und Visualisierung
+
+PhysVis verwendet einen TypeScript-Physikkern und eine separate React-Visualisierungsschicht. Der Kern erzeugt ein typisiertes Ergebnis; die Visualisierung verwendet es, statt die physikalischen Gleichungen zu duplizieren.
+
+## Warum getrennte Schichten?
+
+Canvas 2D, Three.js-Szenen und Diagramme haben unterschiedliche Darstellungsanforderungen. Konsistente physikalische Eingaben erleichtern den Vergleich von Experimenten über verschiedene Darstellungen und unabhängige numerische Tests.
+
+## Nachweise und Grenzen
+
+Das öffentliche Repository dokumentiert Berechnungs-Engine, Modellregistrierung, visuelle Werkbank und synchronisierte Diagramme. Diese Notiz beschreibt das dokumentierte Design und behauptet nicht, dass Lab OS jedes Modell oder jede Laufzeit unabhängig validiert hat.
+
+[Architektur und README](https://github.com/zhangjszs/physical-modelvis/blob/2da5438fd90712a83c3f2c2747a8205de4608afb/README.md) · [Live-Demo](https://zhangjszs.github.io/physical-modelvis/)

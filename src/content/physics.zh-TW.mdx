@@ -1,0 +1,13 @@
+# 物理引擎與視覺化
+
+PhysVis 使用 TypeScript 物理核心與獨立的 React 視覺化層。核心輸出有型別的結果，視覺化使用該結果，而不重複物理方程式。
+
+## 為何分離這些層？
+
+Canvas 2D、Three.js 場景與圖表有不同的算繪需求。保持物理輸入一致，可更容易比較各種表示方式的實驗，並獨立測試數值正確性。
+
+## 證據與界線
+
+公開儲存庫記錄計算引擎、模型登錄表、視覺化工作臺與同步圖表。本筆記描述文件中的設計，不代表 Lab OS 已獨立驗證每個模型或執行環境。
+
+[上游架構與 README](https://github.com/zhangjszs/physical-modelvis/blob/2da5438fd90712a83c3f2c2747a8205de4608afb/README.md) · [線上展示](https://zhangjszs.github.io/physical-modelvis/)

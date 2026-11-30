@@ -403,3 +403,37 @@ test('V1.0 generated screenshots are real PNG assets tied to the manifest',async
   expect(manifest.files[path].sha256).toMatch(/^[a-f0-9]{64}$/);
  }
 });
+
+ test('language switches existing windows and project search; persists on reload',async({page})=>{
+ await page.goto('/');await expect(page.getByRole('heading',{name:"Hi, I'm Kerwin."})).toBeVisible();
+ const toggle=page.getByRole('combobox',{name:'Language / 语言',exact:true});
+ await toggle.selectOption('zh-CN');await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');await expect(page.getByRole('heading',{name:'你好，我是 Kerwin。'})).toBeVisible();
+ await page.getByRole('button',{name:'打开项目',exact:true}).click();await page.getByRole('textbox',{name:'搜索项目'}).fill('微博舆情');await expect(page.locator('#window-explorer').getByRole('heading',{name:'微博舆情分析'})).toBeVisible();
+ await page.getByRole('button',{name:'打开笔记本',exact:true}).click();await expect(page.getByRole('heading',{name:'工作台，而非单体系统'})).toBeVisible();
+ await page.reload();await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');await expect(page.getByRole('heading',{name:'工作台，而非单体系统'})).toBeVisible();await toggle.selectOption('en');await expect(page.locator('html')).toHaveAttribute('lang','en');await expect(page.getByRole('heading',{name:'A workspace, not a monolith'})).toBeVisible();
+ });
+
+ test.describe('Chinese browser locale',()=>{
+ test.use({locale:'zh-CN'});
+ test('starts localized and honors explicit English preference on reload',async({page})=>{
+ await page.goto('/');await expect(page.getByRole('heading',{name:'你好，我是 Kerwin。'})).toBeVisible();
+ await page.getByRole('combobox',{name:'Language / 语言',exact:true}).selectOption('en');await page.reload();await expect(page.getByRole('heading',{name:"Hi, I'm Kerwin."})).toBeVisible();
+ });
+ });
+
+ test('all supported languages render native headings and retain window identity',async({page})=>{
+ await page.goto('/');const menu=page.getByRole('combobox',{name:'Language / 语言',exact:true});
+ await expect(menu.locator('option')).toHaveCount(10);
+ const greetings=[['zh-TW','你好，我是 Kerwin。'],['ja','こんにちは、Kerwin です。'],['ko','안녕하세요, Kerwin입니다.'],['de','Hallo, ich bin Kerwin.'],['fr','Bonjour, je suis Kerwin.'],['es','Hola, soy Kerwin.'],['ru','Привет, я Kerwin.'],['en',"Hi, I'm Kerwin."]] as const;
+ for(const [locale,greeting] of greetings){await menu.selectOption(locale);await expect(page.locator('html')).toHaveAttribute('lang',locale);await expect(page.locator('#window-workbench').getByRole('heading',{name:greeting,exact:true})).toBeVisible();await expect(page.locator('#window-workbench')).toHaveCount(1)}
+ await page.getByRole('button',{name:'Launch Notebook',exact:true}).click();await menu.selectOption('ja');await expect(page.getByRole('heading',{name:'モノリスではなくワークスペース'})).toBeVisible();
+ await menu.selectOption('fr');await expect(page.getByRole('heading',{name:'Un espace de travail, pas un monolithe'})).toBeVisible();
+ await menu.selectOption('system');await expect(page.locator('html')).toHaveAttribute('lang','en');await expect(page.getByRole('heading',{name:'A workspace, not a monolith'})).toBeVisible();
+ });
+ test.describe('Japanese browser locale',()=>{
+ test.use({locale:'ja-JP'});
+ test('follows system by default and persists explicit choice',async({page})=>{
+ await page.goto('/');await expect(page.getByRole('heading',{name:'こんにちは、Kerwin です。'})).toBeVisible();
+ const menu=page.getByRole('combobox',{name:'Language / 语言',exact:true});await menu.selectOption('de');await expect(page.locator('html')).toHaveAttribute('lang','de');await page.reload();await expect(page.getByRole('heading',{name:'Hallo, ich bin Kerwin.'})).toBeVisible();await menu.selectOption('system');await expect(page.locator('html')).toHaveAttribute('lang','ja');
+ });
+ });

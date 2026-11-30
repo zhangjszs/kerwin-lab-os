@@ -1,0 +1,13 @@
+# Reproduzierbare Robotikvalidierung
+
+ROS-2-Engineering umfasst mehr als die isolierte Implementierung von Wahrnehmung oder Planung. Nachrichtenverträge, deterministische Eingaben, Befehlsarbitrierung und Regressionsnachweise helfen, das Zusammenwirken von Komponenten zu verstehen.
+
+## Nachweisebenen trennen
+
+- Softwaretests belegen Verhalten für die getesteten Eingaben.
+- Geschlossene Simulationen können Integrationsfehler und Fehler bei Sicherheitsbefehlen aufdecken.
+- Sensorbasierte Wiedergabe, Hardwarekalibrierung und realer Streckenbetrieb benötigen separate Nachweise.
+
+Das öffentliche Projekt ROS2-LTS-Final beschreibt einen Arbeitsbereich für Wahrnehmung, Zustandsschätzung, Planung und Regelung mit geschlossener Simulation und Fehlerinjektion. Diese Notiz fasst die öffentliche Architektur zusammen und behauptet keine Validierung am realen Fahrzeug.
+
+[Öffentlicher ROS-2-Arbeitsbereich](https://github.com/zhangjszs/ROS2-LTS-Final) · [Projekthintergrund](https://zhangjszs.github.io/about/)

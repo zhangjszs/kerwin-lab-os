@@ -1,0 +1,22 @@
+# Ein Arbeitsbereich, kein Monolith
+
+Der Desktop ist ein schlanker, öffentlicher Arbeitsbereich. Unabhängige Entwicklungsprojekte behalten ihren eigenen Quellcode, ihre Abhängigkeiten, Release-Prozesse und direkten URLs.
+
+## Kernverträge
+
+- **App Registry** listet startbare Anwendungen und ihre Darstellungsmodi.
+- **Project Registry** erfasst technische Projekte, auch solche ohne ausführbare Anwendung.
+- **Window Manager** verwaltet Fokus, Grenzen, Minimieren, Maximieren und Schließen.
+- **Application Runtime** lädt native Inhalte und lokale Projektvorschauen bei Bedarf. Optionale unabhängige HTTPS-Einbettung erfordert eine separate Sicherheitsprüfung.
+
+## PhysVis
+
+PhysVis kombiniert eine unabhängige physikalische Berechnungs-Engine mit wissenschaftlicher Visualisierung. Öffentliche Demo und Quellrepository sind separat zugänglich. Der Desktop berechnet keinen physikalischen Zustand neu und steuert nicht die Simulationszeit.
+
+[Eigenständige Demo](https://zhangjszs.github.io/physical-modelvis/) · [Quellrepository](https://github.com/zhangjszs/physical-modelvis)
+
+## Grenzen des Arbeitsbereichs
+
+Besucher können Anwendungen starten, erkunden und lesen. Es gibt keine echte Shell, Fernausführung, privaten Daten oder Handelssteuerung. Eingebettete Apps können eine Bridge mit drei Ereignissen und Herkunftsprüfung nutzen; nicht unterstützte Apps bleiben über direkte Links verfügbar.
+
+Lokale Registry-Suche, Darstellungseinstellungen, drei Arbeitsbereiche und optionale Layoutwiederherstellung gehören zum öffentlichen Desktop. Der Fenster-Reducer bleibt rein; ein Browserdienst speichert und validiert die Daten vor der Wiederherstellung. Direkte Links haben Vorrang vor gespeichertem Fokus. App-Inhalte werden nicht wiederhergestellt.
