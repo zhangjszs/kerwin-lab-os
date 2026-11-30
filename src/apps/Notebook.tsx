@@ -13,7 +13,7 @@ function NoteLink(props:React.AnchorHTMLAttributes<HTMLAnchorElement>){const hre
 export default function Notebook({contentSelection,openContent}:AppContext){
  const {t,language}=useLanguage();
  const [query,setQuery]=React.useState(''),[category,setCategory]=React.useState('All notes'),[selected,setSelected]=React.useState<string>(contentSelection?.id??'architecture'),[tag,setTag]=React.useState('All tags');
- React.useEffect(()=>{if(contentSelection){setSelected(contentSelection.id);setQuery('');setCategory('All notes');setTag('All tags')}},[contentSelection]);
+ React.useEffect(()=>{if(contentSelection&&contentSelection.id!==selected){setSelected(contentSelection.id);setQuery('');setCategory('All notes');setTag('All tags')}},[contentSelection]);
  const words=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
  const matches=notes.filter(note=>(category==='All notes'||category===note.category)&&(tag==='All tags'||(note.tags as readonly string[]).includes(tag))&&words.every(word=>[note.title,note.category,note.summary,...note.tags,t(note.title),t(note.category),t(note.summary)].join(' ').toLowerCase().includes(word)));
  const note=matches.find(n=>n.id===selected)??matches[0];

@@ -56,7 +56,7 @@ export class Desktop extends React.Component<{},State>{
   };
   private change=(fn:(s:DesktopState)=>DesktopState,route=true)=>this.setState(s=>({desktop:fn(s.desktop)}),()=>{if(route)this.route(this.state.desktop.active);if(this.state.desktop.active&&route)this.focusFrame(this.state.desktop.active)});
   openApp=(id:string,updateRoute=true,selection?:ProjectSelection|null)=>{const app=appById(id);if(!app)return;if(app.mode==='external'){window.open(app.url,'_blank','noopener,noreferrer');this.setState({launcher:false,overview:false,menu:undefined,calendar:false,quickSettings:false});return}this.setState(s=>({desktop:openWindow(s.desktop,app,this.viewport()),launcher:false,query:'',quickSettings:false,overview:false,calendar:false,menu:undefined,selections:isContentApp(id)?{...s.selections,[id]:selection===null?undefined:selection??(s.desktop.windows.some(w=>w.appId===id)?s.selections[id]:undefined)}:s.selections}),()=>{if(updateRoute)this.route(id);this.focusFrame(id);});};
-  private openContent=(app:ContentAppId,id:string|null)=>{if(id===null||validContent(app,id))this.openApp(app,true,id===null?null:{id,request:++this.projectRequest});};
+  private openContent=(app:ContentAppId,id:string|null)=>{if(id!==null&&!validContent(app,id))return;const selection=id===null?null:{id,request:++this.projectRequest};if(this.state.desktop.active===app){this.setState(s=>({selections:{...s.selections,[app]:selection??undefined}}),()=>this.route(app));return}this.openApp(app,true,selection);};
   private openProject=(id:string)=>this.openContent('explorer',id);
   private focusFrame=(id:string)=>document.getElementById('window-'+id)?.focus({preventScroll:true});
   private languageRequest=0;

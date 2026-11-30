@@ -20,3 +20,11 @@ test('Lab registry fails closed for missing references, duplicate IDs and unsafe
  assert.throws(()=>validateLabRegistry({...labRegistry,nodes:[...labRegistry.nodes,{id:'resource:invalid',kind:'resource',title:'x',sources:['javascript:alert(1)']}]}));
  assert.throws(()=>validateLabRegistry({...labRegistry,nodes:[...labRegistry.nodes,{id:'project:invalid',kind:'project',title:'x',sources:['https://example.com'],target:{app:'notebook',id:'invalid'}}]}));
 });
+
+import {readContentId,contentHref} from '../src/registry/lab';
+test('precise content routes accept only indexed IDs and retain base path',()=>{
+ assert.equal(readContentId('notebook',new URLSearchParams('note=physics')),'physics');
+ assert.equal(readContentId('notebook',new URLSearchParams('note=../../private')),null);
+ const url=new URL(contentHref('graph','project:physvis','https://example.com/lab/?open=notebook&note=physics'));
+ assert.equal(url.pathname,'/lab/');assert.equal(url.searchParams.get('node'),'project:physvis');assert.equal(url.searchParams.has('note'),false);
+});
