@@ -5,4 +5,6 @@
 - Keep the shell lightweight. Lazy-load apps. Close releases resources; minimize retains state and notifies supported embeds. Focus is not a physics pause command. Never claim remote readiness without a validated message.
 - Public snapshot is generated at build time, not by committing daily data to main. Label stale and unavailable entries; commits are not deployment evidence.
 - Default to trunk-based development: coherent commits, local test/build and review before push, no force push or bypass of branch protections. Major architecture/security changes need independent review. Avoid noise-only issues/PRs.
-- Before delivery run `npm test`, `npm run build`, `npm run test:e2e` (after browser install). Report actual results and unverified conditions separately. Do not mark source-only, mock or local preview tests as production verification.
+- Before delivery run `npm test`, `npm run build`, `npm run capture:release`, `npm run test:e2e` (after browser install). Report actual results and unverified conditions separately. Do not mark source-only, mock or local preview tests as production verification.
+
+- Release acceptance: verify the exact deployed source revision, real screenshot assets and static share metadata; archive v1.0.0 only after all gates pass. Do not move an existing release tag. Repository About settings require owner/admin access, never a build token.

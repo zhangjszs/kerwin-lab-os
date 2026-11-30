@@ -1,6 +1,6 @@
 {
   "name": "kerwin-lab-os",
-  "version": "0.6.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,9 @@
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
     "snapshot": "node scripts/github-snapshot.mjs",
-    "capture:media": "node scripts/capture-project-media.mjs"
+    "capture:media": "node scripts/capture-project-media.mjs",
+    "capture:release": "node scripts/capture-release.mjs",
+    "verify:release": "node scripts/verify-release.mjs"
   },
   "dependencies": {
     "react": "18.3.1",
