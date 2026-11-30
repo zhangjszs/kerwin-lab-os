@@ -59,3 +59,51 @@ for(const width of [320,390])test('mobile Yaru layout '+width,async({page})=>{
  await page.getByRole('button',{name:'Close Projects'}).click();
  await expect(page.locator('#window-workbench')).toBeVisible();
 });
+
+for(const width of [1440,390,320])test('Suru icons and opaque dock in both themes at '+width,async({page})=>{
+ await page.setViewportSize({width,height:width===1440?900:844});
+ await page.goto('/');
+ const os=page.locator('.os'),dock=page.getByRole('navigation',{name:'Application dock'});
+ const trigger=page.getByRole('button',{name:'Quick settings',exact:true});
+ const names=['grid','folder','flask','note','terminal','settings','globe'];
+ for(const theme of ['Light','Dark']){
+   await trigger.click();
+   await page.getByRole('button',{name:'Yaru '+theme,exact:true}).click();
+   await page.keyboard.press('Escape');
+   await expect(os).toHaveClass(new RegExp('theme-'+theme.toLowerCase()));
+   await expect(trigger.locator('svg')).toHaveCount(2);
+   await expect(trigger.locator('[data-symbolic-icon="'+(theme==='Light'?'sun':'moon')+'"]')).toHaveCount(1);
+   await expect(trigger.locator('[data-symbolic-icon="chevron"]')).toHaveCount(1);
+   await expect(trigger.locator('svg').first()).toHaveCSS('width','16px');
+   await expect(trigger.locator('svg').last()).toHaveCSS('height','16px');
+   await expect(trigger).toHaveCSS('color','rgb(255, 255, 255)');
+   await expect(dock).toHaveCSS('background-color','rgb(29, 29, 29)');
+   await expect(dock).toHaveCSS('opacity','1');
+   const dockIcons=dock.locator('svg[data-app-icon]');
+   await expect(dockIcons).toHaveCount(6);
+   for(let i=0;i<6;i++)await expect(dockIcons.nth(i)).toHaveAttribute('data-app-icon',names[i]);
+   await expect(dock.locator('.dock-button.active')).toHaveCSS('background-color','rgb(65, 65, 65)');
+   expect(await dock.locator('.dock-button.active').evaluate(el=>getComputedStyle(el,'::before').backgroundColor)).toBe('rgb(233, 84, 32)');
+   await expect(page.locator('#window-workbench .window-title svg')).toHaveAttribute('data-app-icon','grid');
+   await expect(page.getByRole('button',{name:'Show applications'}).locator('.nine-dots i')).toHaveCount(9);
+   await page.getByRole('button',{name:'Show applications'}).click();
+   const launcher=page.getByRole('region',{name:'Application launcher'});
+   const icons=launcher.locator('svg[data-app-icon]');
+   await expect(icons).toHaveCount(7);
+   for(let i=0;i<7;i++)await expect(icons.nth(i)).toHaveAttribute('data-app-icon',names[i]);
+   const dimensions=await page.locator('.dock svg[data-app-icon],.app-grid svg[data-app-icon],.window-title svg[data-app-icon]').evaluateAll(nodes=>nodes.map(svg=>{
+     const b=svg.getBoundingClientRect(),parent=svg.parentElement!.getBoundingClientRect();
+     const gradient=svg.querySelector('linearGradient')!;
+     return {square:Math.abs(b.width-b.height)<1,positive:b.width>0,inside:b.left>=parent.left-1&&b.right<=parent.right+1&&b.top>=parent.top-1&&b.bottom<=parent.bottom+1,id:gradient.id,fill:svg.querySelector('path[fill^="url("]')?.getAttribute('fill')};
+   }));
+   expect(dimensions.every(x=>x.square&&x.positive&&x.inside&&x.fill==='url(#'+x.id+')')).toBeTruthy();
+   expect(new Set(dimensions.map(x=>x.id)).size).toBe(dimensions.length);
+   const positions=await trigger.locator('svg').evaluateAll(nodes=>nodes.map(svg=>({x:svg.getBoundingClientRect().x,y:svg.getBoundingClientRect().y,w:svg.getBoundingClientRect().width})));
+   expect(Math.abs(positions[0].y-positions[1].y)).toBeLessThanOrEqual(1);
+   expect(positions[0].x+positions[0].w).toBeLessThan(positions[1].x);
+   await page.keyboard.press('Escape');
+ }
+ await page.getByRole('button',{name:'Launch Projects',exact:true}).click();
+ await expect(page.locator('#window-explorer .window-title svg')).toHaveAttribute('data-app-icon','folder');
+ await expect(page).toHaveURL(/open=explorer/);
+});

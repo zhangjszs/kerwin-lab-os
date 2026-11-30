@@ -34,3 +34,7 @@ npm run test:e2e
 The authoring environment did not have npm registry access, so dependencies and a lockfile could not be installed/generated there. The real Vite/React 18/MDX production build, full TypeScript checking, hosted CI and live embed are pending. A local browser smoke test can use the environment's preinstalled React runtime and transpiled source; it is not production-build evidence. Generate and commit the dependency lockfile on a network-enabled machine, then switch CI to `npm ci`.
 
 Only the public PhysVis and original homepage entries are registered. No other projects or metrics are invented. The initial snapshot is explicitly unavailable until the first successful fetch.
+
+## Icon artwork
+
+Application icons are original, locally bundled SVG components inspired by Ubuntu Yaru / Suru. System glyphs are original GNOME Symbolic-inspired 16px drawings. Visual references: [Ubuntu Yaru](https://github.com/ubuntu/yaru) and [GNOME design guidelines](https://developer.gnome.org/hig/). No upstream SVG artwork was copied or redistributed; these are not official Ubuntu icons. The existing registry icon keys select the same artwork in Dock, launcher and window titles. Homepage remains an external launcher entry.

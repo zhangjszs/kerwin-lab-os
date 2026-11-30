@@ -11,3 +11,7 @@ Based on the owner-provided Ubuntu 26.04 / GNOME 50 / Yaru brief. This is an ori
 - Original unit and E2E cases remain. Additional tests exercise first-visit default, font loading, both palettes, theme persistence, quick settings, keyboard launcher and mobile 320/390px layout. Hosted build/test/deploy results are the release evidence.
  
 Known existing deployment limitation: the PhysVis adapter intentionally refuses same-origin iframes for sandbox safety. GitHub project sites under the same `zhangjszs.github.io` origin therefore use the standalone fallback; enabling the real embedded bridge requires a separate origin and an app-side bridge.
+
+## Icon polish
+
+`AppIcon.tsx` maps the existing seven registry icon keys to original full-color Suru-inspired drawings on a 64px master canvas, identical squircle silhouette, restrained highlight and lower edge shadow. `Icon.tsx` uses original monochrome 16px symbolic marks. SVG gradient IDs are unique per instance; no external paths or assets. The Dock is opaque #1D1D1D with a 6% white hairline border; focus backing and orange running dots remain. Quick settings shows one theme symbol and one chevron, including mobile. Homepage is still launcher-only because registry behavior is intentionally unchanged. All existing tests remain; added two-theme alignment/containment checks at 1440, 390 and 320px. Visual inspiration credited in README, no upstream SVG reuse.
