@@ -1,0 +1,12 @@
+import React from 'react';
+import type {AppContext,AppDefinition} from './contracts';
+import {Icon} from '../design-system/Icon';
+const nativeLoaders:Record<string,()=>Promise<{default:React.ComponentType<AppContext>}>>={workbench:()=>import('../apps/Workbench'),explorer:()=>import('../apps/Explorer'),notebook:()=>import('../apps/Notebook'),terminal:()=>import('../apps/Terminal'),settings:()=>import('../apps/Settings')};
+type Props=AppContext&{app:AppDefinition};
+export class AppRuntime extends React.Component<Props,{Component:React.ComponentType<any>|null;failed:boolean}>{
+  state={Component:null as React.ComponentType<any>|null,failed:false};private mounted=false;
+  componentDidMount(){this.mounted=true;const loader=this.props.app.mode==='embed'?()=>import('../adapters/EmbedApp'):nativeLoaders[this.props.app.id];if(!loader){this.setState({failed:true});return}loader().then(m=>{if(this.mounted)this.setState({Component:m.default})}).catch(()=>{if(this.mounted)this.setState({failed:true})});}
+  componentWillUnmount(){this.mounted=false;}
+  componentDidCatch(){this.setState({failed:true});}
+  render(){const C=this.state.Component;if(this.state.failed)return <div className="empty"><Icon name="info"/> Application could not be loaded. Close and reopen this window.{this.props.app.url&&<a href={this.props.app.url} target="_blank" rel="noreferrer">Open standalone</a>}</div>;return C?<C {...this.props}/>:<div className="empty"><div className="spinner"/>Loading application…</div>}
+}

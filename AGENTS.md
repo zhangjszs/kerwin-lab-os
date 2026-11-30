@@ -1,0 +1,8 @@
+# Kerwin Lab OS — agent contract
+
+- Scope: public browser desktop for independent engineering projects. Preserve independent repos, build processes and direct URLs. Never expose secrets, private repository metadata, live trading controls, or remote execution.
+- `core/` owns pure contracts, transitions, command interpretation and app runtime. `shell/` owns desktop presentation; `apps/` consumes AppContext. Apps must not mutate the window manager or import shell internals. `registry/` has separate app and project definitions. External apps use `adapters/`; protocol is documented in `docs/EMBED_PROTOCOL.md`.
+- Keep the shell lightweight. Lazy-load apps. Close releases resources; minimize retains state and notifies supported embeds. Focus is not a physics pause command. Never claim remote readiness without a validated message.
+- Public snapshot is generated at build time, not by committing daily data to main. Label stale and unavailable entries; commits are not deployment evidence.
+- Default to trunk-based development: coherent commits, local test/build and review before push, no force push or bypass of branch protections. Major architecture/security changes need independent review. Avoid noise-only issues/PRs.
+- Before delivery run `npm test`, `npm run build`, `npm run test:e2e` (after browser install). Report actual results and unverified conditions separately. Do not mark source-only, mock or local preview tests as production verification.

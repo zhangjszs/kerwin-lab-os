@@ -1,0 +1,4 @@
+import React from 'react';
+import type {AppContext} from '../core/contracts';
+import {Icon} from '../design-system/Icon';
+export default function Settings({theme,setTheme}:AppContext){return <div className="settings"><span className="eyebrow">SYSTEM PREFERENCES</span><h2>Appearance</h2><p className="muted">The desktop theme is saved on this browser.</p><div className="theme-options">{(['dark','light'] as const).map(t=><button key={t} aria-pressed={theme===t} className={'theme-option '+t+(theme===t?' chosen':'')} onClick={()=>setTheme(t)}><span className="theme-preview"><span/><span/><span/></span><span><Icon name={t==='dark'?'moon':'sun'} size={18}/> {t==='dark'?'Dark':'Light'} {theme===t&&<Icon name="check" size={15}/>}</span></button>)}</div><div className="settings-info"><Icon name="info"/><div><strong>Kerwin Lab OS 0.1.0</strong><p>Ubuntu-inspired public engineering workspace. No private or remote execution capabilities.</p></div></div></div>}

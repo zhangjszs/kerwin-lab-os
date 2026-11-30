@@ -1,0 +1,20 @@
+# A workspace, not a monolith
+
+The desktop is a lightweight public workspace. Independent engineering projects keep their own source, dependencies, release process and direct URL.
+
+## Core contracts
+
+- **App Registry** lists launchable applications and presentation modes.
+- **Project Registry** records engineering assets, including projects that have no executable app.
+- **Window Manager** owns focus, bounds, minimize, maximize and close transitions.
+- **Application Runtime** loads native content lazily or embeds an independent HTTPS project.
+
+## PhysVis
+
+PhysVis combines an independent physics computation engine with scientific visualization. Its public demo and source repository remain independently accessible. The desktop does not recompute physical state or control its simulation clock.
+
+[Open the standalone demo](https://zhangjszs.github.io/physical-modelvis/) · [Source repository](https://github.com/zhangjszs/physical-modelvis)
+
+## V0.1 limits
+
+A public visitor can launch, explore and read. No real shell, remote execution, private data or trading controls are exposed. Embedded apps can opt into a three-event, origin-checked message bridge; unsupported apps remain available via their direct links.

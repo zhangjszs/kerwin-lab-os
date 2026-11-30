@@ -1,0 +1,4 @@
+[
+  {"id":"physvis","name":"PhysVis","subtitle":"Scientific graphics & physical simulation","description":"An interactive physics simulation platform with an independent calculation engine and 2D / 3D visualization. Explore physical models and the engineering behind them.","category":"Simulation","tags":["TypeScript","React","Three.js"],"repo":"zhangjszs/physical-modelvis","url":"https://zhangjszs.github.io/physical-modelvis/","appId":"physvis","color":"violet"},
+  {"id":"homepage","name":"Personal homepage","subtitle":"Engineering portfolio & profile","description":"The original personal site. The Lab OS is a separate workspace, not a replacement for this entry point.","category":"Web","tags":["Portfolio"],"url":"https://zhangjszs.github.io/","color":"orange"}
+]
