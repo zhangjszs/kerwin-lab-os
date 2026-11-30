@@ -14,3 +14,10 @@ export function readRememberLayout(){return read(keys.remember)==='true'}
 export function saveRememberLayout(value:boolean){write(keys.remember,value?'true':null);if(!value)write(keys.layout,null)}
 export function readLayout(allowed:ReadonlySet<string>,viewport:Viewport){return decodeLayout(read(keys.layout),allowed,viewport)}
 export function saveLayout(desktop:DesktopState){write(keys.layout,encodeLayout(desktop))}
+
+// Dock preferences are independent of opt-in layout memory.
+export function readDockPins(defaults:string[],allowed:ReadonlySet<string>):string[]{
+ const raw=read('lab-os-dock-pins');if(!raw)return defaults;
+ try{const values:unknown=JSON.parse(raw);if(!Array.isArray(values))return defaults;return [...new Set(values.filter((id):id is string=>typeof id==='string'&&allowed.has(id)))];}catch{return defaults}
+}
+export function saveDockPins(ids:string[]){write('lab-os-dock-pins',JSON.stringify(ids))}

@@ -378,3 +378,50 @@ kbd { font: inherit; font-size: 11px; color: var(--muted); border: 1px solid var
 .entry-highlight svg { flex:none;color:var(--accent-text);margin-top:2px; }
 .preview-cover img { max-height:320px; }
 @container(max-width:480px){.showcase-evidence .architecture-flow li { padding:7px; }.project-links a { font-size:12px; }.preview-actions { margin-top:12px; }.preview-cover img { max-height:210px; }}
+
+/* V0.4 desktop experience. No duplicate application trees in the overview. */
+.workspace-indicator i:first-child { width:5px;background:#8B8B8B; }
+.workspace-indicator i.current { width:20px;background:#F2F2F2; }
+.calendar-trigger { height:28px;border-radius:14px;padding:0 9px; }
+.calendar-trigger:hover,.calendar-trigger[aria-expanded=true] { background:var(--chrome-hover); }
+.calendar-popover { position:absolute;z-index:1;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(340px,calc(100vw - 16px));padding:18px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-active); }
+.calendar-today { color:var(--muted);margin:0 0 10px;font-size:13px; }
+.calendar-heading { display:flex;align-items:center;justify-content:space-between;font-size:14px; }
+.calendar-heading .icon-button { font-size:24px; }
+.calendar-grid { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center;margin:12px 0; }
+.calendar-grid span { min-height:29px;display:grid;place-items:center;border-radius:50%;font-size:12px; }
+.calendar-grid .today { background:var(--accent);color:var(--accent-on);font-weight:700; }
+.overview-overlay { position:fixed;inset:var(--top-height) 0 0 var(--dock-width);z-index:900;background:rgba(19,19,19,.76);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:28px 20px; }
+.overview-panel { width:min(960px,100%);padding:22px;border-radius:16px;background:var(--bg);border:1px solid var(--line);box-shadow:var(--shadow-active); }
+.workspace-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px; }
+.overview-workspace { border:1px solid var(--line);background:var(--elevated);border-radius:12px;padding:9px;min-width:0; }
+.overview-workspace.selected { border-color:var(--accent); }
+.workspace-select { display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px;width:100%;text-align:left;font-weight:500;border-radius:8px;font-size:13px; }
+.workspace-select span { font-size:11px;color:var(--muted);font-weight:400; }
+.workspace-select:hover { background:var(--hover); }
+.overview-window-list { display:grid;gap:8px; }
+.overview-window { padding:0;width:100%;min-width:0;text-align:left;border:1px solid var(--line);border-radius:9px;background:var(--panel);overflow:hidden; }
+.overview-window:hover { border-color:var(--accent); }
+.overview-window-header { display:flex;align-items:center;gap:7px;background:var(--bar);padding:7px 9px; }
+.overview-window-header .app-icon { width:20px;height:20px; }
+.overview-window-header strong { font-size:12px; }
+.overview-window-body { display:flex;align-items:center;gap:10px;padding:12px;min-height:65px; }
+.overview-window-body .app-icon { width:38px;height:38px; }
+.overview-window-body small { color:var(--muted);line-height:1.4;font-size:12px; }
+.overview-empty { color:var(--muted);font-size:12px;text-align:center;padding:20px 4px; }
+.desktop-menu-dismiss { position:fixed;inset:0;z-index:2999;cursor:default; }
+.desktop-menu { position:fixed;z-index:3000;width:min(240px,calc(100vw - 12px));max-height:calc(100dvh - 44px);overflow:auto;padding:6px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);box-shadow:var(--shadow-active); }
+.desktop-menu button { display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;border-radius:7px;text-align:left;font-size:13px; }
+.desktop-menu button:hover,.desktop-menu button:focus-visible { background:var(--selected);color:var(--accent-text); }
+.snap-preview { position:absolute;z-index:99999;top:3px;bottom:3px;border:2px solid var(--accent);background:rgba(233,84,32,.13);border-radius:10px;pointer-events:none; }
+.snap-preview.left { left:3px;right:50%; }.snap-preview.right { left:50%;right:3px; }.snap-preview.max { left:3px;right:3px; }
+.resize-edge { position:absolute;z-index:4; }
+.resize-n,.resize-s { height:5px;left:12px;right:12px;cursor:ns-resize; }.resize-n { top:0; }.resize-s { bottom:0; }
+.resize-e,.resize-w { width:5px;top:12px;bottom:12px;cursor:ew-resize; }.resize-e { right:0; }.resize-w { left:0; }
+.resize-ne,.resize-nw,.resize-se,.resize-sw { width:13px;height:13px; }.resize-ne { top:0;right:0;cursor:nesw-resize; }.resize-nw { top:0;left:0;cursor:nwse-resize; }.resize-se { bottom:0;right:0;cursor:nwse-resize; }.resize-sw { bottom:0;left:0;cursor:nesw-resize; }
+.window.tiled { border-radius:8px; }
+@media(prefers-reduced-motion:no-preference){.overview-panel,.desktop-menu,.calendar-popover { animation:desktop-in .14s ease-out; }@keyframes desktop-in{from{opacity:0}to{opacity:1}}}
+.mobile .overview-overlay { inset:var(--top-height) 0 var(--mobile-dock-height);padding:12px; }
+.mobile .overview-panel { padding:14px; }
+.mobile .workspace-grid { grid-template-columns:1fr; }
+.mobile .clock { padding:0 3px; }

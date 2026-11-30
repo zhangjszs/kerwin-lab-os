@@ -48,3 +48,27 @@ test('terminal appearance commands are strictly allowlisted',()=>{
  assert.match(executeCommand('find three.js').text,/PhysVis/);
  assert.equal(executeCommand('find three.js').open,undefined);
 });
+
+import {currentWorkspace,workspaceOf,switchWorkspace,moveWindow,snapWindow,effectiveBounds,resizeBounds,cycleWindow} from '../src/core/windows';
+test('three workspaces isolate focus and retain one global instance',()=>{
+ let s=openWindow(initialDesktop,work,v);s=switchWorkspace(s,1);assert.equal(s.active,null);
+ s=openWindow(s,explorer,v);assert.equal(workspaceOf(s.windows[1]),1);
+ s=openWindow(s,work,v);assert.equal(currentWorkspace(s),0);assert.equal(s.windows.length,2);
+ s=moveWindow(s,'workbench',2);assert.equal(currentWorkspace(s),2);assert.equal(s.active,'workbench');
+ s=minimizeWindow(s,'workbench');assert.equal(s.active,null);
+ s=switchWorkspace(s,1);assert.equal(s.active,'explorer');s=switchWorkspace(s,0);assert.equal(s.active,null);
+});
+test('snap preserves floating geometry; resize and maximize stay bounded',()=>{
+ let s=openWindow(initialDesktop,work,v);const w=s.windows[0];
+ s=snapWindow(s,'workbench','right',v);assert.deepEqual(effectiveBounds(s.windows[0],v),{x:500,y:0,width:500,height:700});
+ s=toggleMaximize(s,'workbench');s=toggleMaximize(s,'workbench');assert.equal(s.windows[0].snap,'right');
+ s=snapWindow(s,'workbench',undefined,v);assert.deepEqual(effectiveBounds(s.windows[0],v),fitBounds(w,v));
+ const b={x:100,y:100,width:500,height:400};assert.deepEqual(resizeBounds(b,'nw',-200,500,v),{x:0,y:260,width:600,height:240});
+ assert.equal(snapWindow(s,'workbench','left',{width:600,height:700}),s);
+});
+test('workspace layout migration, snap and cycle semantics',()=>{
+ let s=openWindow(openWindow(initialDesktop,work,v),explorer,v);s=cycleWindow(s);assert.equal(s.active,'workbench');s=cycleWindow(s,true);assert.equal(s.active,'explorer');
+ s=moveWindow(s,'explorer',2);s=snapWindow(s,'explorer','left',v);
+ const decoded=decodeLayout(encodeLayout(s),new Set(['workbench','explorer']),v)!;assert.equal(currentWorkspace(decoded),2);assert.equal(decoded.active,'explorer');assert.equal(decoded.windows[1].snap,'left');
+ const old=decodeLayout(JSON.stringify({version:1,active:'workbench',windows:[{...s.windows[0],workspace:undefined}]}),new Set(['workbench']),v)!;assert.equal(currentWorkspace(old),0);assert.equal(old.active,'workbench');
+});
