@@ -273,5 +273,13 @@
   "Language could not be loaded. Try again.": "言語を読み込めません。再試行してください。",
   "This article is shown in English because a translation is not yet available.": "この言語の翻訳がまだないため、記事を英語で表示しています。",
   "Wallpaper {name}": "壁紙 {name}",
-  "Language is loading…": "言語を読み込み中…"
+  "Language is loading…": "言語を読み込み中…",
+  "Startup animation": "起動アニメーション",
+  "Startup style": "起動スタイル",
+  "Verbose": "詳細表示",
+  "Skip startup": "起動をスキップ",
+  "Starting workspace…": "ワークスペースを起動中…",
+  "Initializing desktop": "デスクトップを初期化中",
+  "Resolving language": "言語設定を解決中",
+  "Loading initial application": "最初のアプリを読み込み中"
 }

@@ -1,6 +1,6 @@
 {
   "name": "kerwin-lab-os",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,6 +13,7 @@
     "capture:media": "node scripts/capture-project-media.mjs",
     "capture:release": "node scripts/capture-release.mjs",
     "verify:release": "node scripts/verify-release.mjs",
+    "verify:browser": "node scripts/verify-production-browser.mjs",
     "i18n:check": "node scripts/check-i18n.mjs"
   },
   "dependencies": {

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.1 — Boot Experience
+
+- First-visit Plymouth-inspired startup and optional verbose view of actual pending desktop, language and initial application module initialization; no simulated Linux diagnostics or minimum delay.
+- Skip with a button or Escape; reduced-motion preference bypasses the splash. Startup preferences are browser-local and independent of window layout, language and theme.
+- Candidate release; CI, deployed revision and browser acceptance must be recorded before archiving.
+
 ## v1.1.0 — Internationalization
 
 - Nine locales: English, Simplified Chinese, Traditional Chinese, Japanese, Korean, German, French, Spanish and Russian, with a native selector and system-language preference.

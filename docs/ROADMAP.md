@@ -1,0 +1,34 @@
+# Kerwin Lab OS — roadmap
+
+Status is determined by the exact main SHA, CI, production manifest and archive, not version numbers alone.
+
+| Version | Scope | State |
+|---|---|---|
+| V0.1 | Desktop Foundation | Historical |
+| V0.2 | System Interaction | Historical |
+| V0.3 | Engineering Workspace | Historical |
+| V0.4 | Desktop Experience | Historical |
+| V0.5 | Application Ecosystem | Historical |
+| V0.6 | Experience Refinement | Historical |
+| V1.0.0 | Public Release | Archived |
+| V1.1.0 | Internationalization, nine locales | Pages verification passed at 3bd145b65a853326174d2fc148ff2abd7971a08b; no formal release found |
+| V1.1.1 | Boot Experience | Candidate; acceptance pending |
+| V1.2.0 | Engineering Graph | Planned |
+| V1.3.0 | Mission Control and Journey | Planned |
+| V1.4.0 | Virtual Files | Planned |
+| V1.5 | Lab Assistant | Deferred; no required paid API/backend |
+| V1.6 | Playground | Deferred |
+| V1.7 | Scope to be confirmed | Deferred |
+| V2.0 | Scientific visualization, engineering experiments and architecture/UX convergence | Deferred |
+| V2.x | Further scope to be confirmed | Deferred |
+
+## Ordered execution and acceptance
+
+1. V1.1.1: real initialization, first-visit policy, skip, settings, reduced motion, mobile and nine locales. No artificial dwell or kernel/hardware fiction.
+2. V1.2.0: aggregate Lab Registry over existing sources with stable typed IDs, provenance and validated references; graph search/filter/keyboard/pan/zoom/drag, details and exact links; Notebook tags/sections and evidence-based Workbench. Major contract changes require independent review.
+3. V1.3.0: extend allowlisted build-time GitHub snapshots with release/commit/CI/deployment/milestone provenance, freshness and failure states. Shared event model for Mission Control and Journey; distinguish deployment from activity.
+4. V1.4.0: read-only virtual directory tree derived from Lab Registry, navigation/history/views/search/preview/deep links; terminal pwd/ls/cd/cat/open confined to public virtual resources. No real shell or filesystem permissions. PDF preview cannot relax frame-src policy.
+
+No subsequent version starts before the preceding release gates pass. Preserve OS/application separation, Yaru attribution, core reducer, lazy app loading, nine languages, public-only evidence and default-deny iframe policy. Do not add a required backend or paid service.
+
+For each version: investigate, design, implement, self-review, tests and fixes, review, merge, deploy, verify exact revision, archive without moving old tags. Run i18n:check, npm test, npm run build, npm run capture:release, npm run test:e2e; verify real online browser behavior, mobile, themes, keyboard, direct links, layout and language. Record owner acceptance separately. Deferred version scope beyond known prior decisions is deliberately unconfirmed.

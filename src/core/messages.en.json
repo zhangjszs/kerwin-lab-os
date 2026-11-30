@@ -273,5 +273,13 @@
   "Language could not be loaded. Try again.",
   "This article is shown in English because a translation is not yet available.",
   "Wallpaper {name}",
-  "Language is loading…"
+  "Language is loading…",
+  "Startup animation",
+  "Startup style",
+  "Verbose",
+  "Skip startup",
+  "Starting workspace…",
+  "Initializing desktop",
+  "Resolving language",
+  "Loading initial application"
 ]

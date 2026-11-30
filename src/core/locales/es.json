@@ -273,5 +273,13 @@
   "Language could not be loaded. Try again.": "No se pudo cargar el idioma. Inténtalo de nuevo.",
   "This article is shown in English because a translation is not yet available.": "Este artículo se muestra en inglés porque aún no hay traducción disponible.",
   "Wallpaper {name}": "Fondo de pantalla {name}",
-  "Language is loading…": "Cargando idioma…"
+  "Language is loading…": "Cargando idioma…",
+  "Startup animation": "Animación de inicio",
+  "Startup style": "Estilo de inicio",
+  "Verbose": "Modo detallado",
+  "Skip startup": "Omitir inicio",
+  "Starting workspace…": "Iniciando el espacio de trabajo…",
+  "Initializing desktop": "Inicializando el escritorio",
+  "Resolving language": "Resolviendo el idioma",
+  "Loading initial application": "Cargando la primera aplicación"
 }
