@@ -403,3 +403,11 @@ test('V1.0 generated screenshots are real PNG assets tied to the manifest',async
   expect(manifest.files[path].sha256).toMatch(/^[a-f0-9]{64}$/);
  }
 });
+
+ test('language switches existing windows and project search; persists on reload',async({page})=>{
+ await page.goto('/');await expect(page.getByRole('heading',{name:"Hi, I'm Kerwin."})).toBeVisible();
+ const toggle=page.getByRole('button',{name:'Switch language / 切换语言'});
+ await toggle.click();await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');await expect(page.getByRole('heading',{name:'你好，我是 Kerwin。'})).toBeVisible();
+ await page.getByRole('button',{name:'打开项目',exact:true}).click();await page.getByRole('textbox',{name:'搜索项目'}).fill('微博舆情');await expect(page.getByRole('heading',{name:'微博舆情分析'})).toBeVisible();
+ await page.reload();await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');await toggle.click();await expect(page.locator('html')).toHaveAttribute('lang','en');
+ });

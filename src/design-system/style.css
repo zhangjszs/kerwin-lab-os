@@ -431,3 +431,7 @@ kbd { font: inherit; font-size: 11px; color: var(--muted); border: 1px solid var
 .empty-workspace .overview-empty { display:grid;place-items:center;flex:1;width:100%;min-height:76px; }
 .empty-workspace:hover { border-color:var(--accent);background:var(--hover); }
 .empty-workspace .workspace-select:hover { background:transparent; }
+
+.language-switch { color: inherit; background: transparent; border: 0; border-radius: 5px; padding: 3px 8px; min-height: 24px; font: inherit; cursor: pointer; white-space: nowrap; }
+.language-switch:hover, .language-switch:focus-visible { background: rgba(128,128,128,.25); }
+:lang(zh-CN) .os { font-family: Ubuntu, "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
