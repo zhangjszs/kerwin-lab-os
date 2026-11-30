@@ -65,7 +65,7 @@ for(const width of [1440,390,320])test('Suru icons and opaque dock in both theme
  await page.goto('/');
  const os=page.locator('.os'),dock=page.getByRole('navigation',{name:'Application dock'});
  const trigger=page.getByRole('button',{name:'Quick settings',exact:true});
- const names=['grid','folder','flask','note','terminal','settings','globe'];
+ const names=['grid','folder','flask','note','terminal','settings','globe','flask','globe','folder'];
  for(const theme of ['Light','Dark']){
    await trigger.click();
    await page.getByRole('button',{name:'Yaru '+theme,exact:true}).click();
@@ -89,8 +89,8 @@ for(const width of [1440,390,320])test('Suru icons and opaque dock in both theme
    await page.getByRole('button',{name:'Show applications'}).click();
    const launcher=page.getByRole('region',{name:'Application launcher'});
    const icons=launcher.locator('img[data-app-icon]');
-   await expect(icons).toHaveCount(7);
-   for(let i=0;i<7;i++)await expect(icons.nth(i)).toHaveAttribute('data-app-icon',names[i]);
+   await expect(icons).toHaveCount(10);
+   for(let i=0;i<10;i++)await expect(icons.nth(i)).toHaveAttribute('data-app-icon',names[i]);
    const dimensions=await page.locator('.dock img[data-app-icon],.app-grid img[data-app-icon],.window-title img[data-app-icon]').evaluateAll(async nodes=>Promise.all(nodes.map(async node=>{
      const img=node as HTMLImageElement;await img.decode();
      const b=img.getBoundingClientRect(),parent=img.parentElement!.getBoundingClientRect();
@@ -298,4 +298,32 @@ test('V0.4 calendar and mobile overview',async({page})=>{
  await page.getByRole('button',{name:'Activate Workbench'}).click();
  await expect(page.locator('#window-workbench')).toBeVisible();
  await expect(page.getByRole('region',{name:'Activities overview'})).toHaveCount(0);
+});
+
+test('V0.5 project application windows preserve link-first evidence',async({page})=>{
+ await page.goto('/?open=ros2');const ros=page.locator('#window-ros2');
+ await expect(ros.locator('.project-preview')).toHaveAttribute('data-showcase-type','engineering-case');
+ await expect(ros.getByRole('link',{name:'View GitHub source'})).toHaveAttribute('href','https://github.com/zhangjszs/ROS2-LTS-Final');
+ await page.getByRole('button',{name:'Show applications'}).click();
+ await page.locator('.app-grid').getByRole('button',{name:/Guidance Astro/}).click();
+ const guidance=page.locator('#window-guidance');
+ await expect(guidance.getByRole('link',{name:'Open online demo'})).toHaveAttribute('href','https://huat-fsac.eu.org/');
+ await expect(page).toHaveURL(/open=guidance/);
+ const dock=page.getByRole('button',{name:'Launch Guidance Astro',exact:true});
+ await dock.click({button:'right'});await page.getByRole('menuitem',{name:'Pin to Dock'}).click();
+ await page.getByRole('button',{name:'Close Guidance Astro'}).click();await expect(dock).toBeVisible();
+ await page.reload();await expect(dock).toBeVisible();await dock.click();
+ await expect(guidance.locator('.project-preview')).toBeVisible();await expect(guidance).toHaveCount(1);
+ await page.goto('/?open=weibo');const data=page.locator('#window-weibo');
+ await expect(data.locator('.project-preview')).toHaveAttribute('data-showcase-type','data-report');
+ await expect(data.getByRole('heading',{name:'Data dimensions'})).toBeVisible();
+ await expect(data.getByRole('link',{name:'Open online demo'})).toHaveCount(0);
+ await expect(page.locator('iframe')).toHaveCount(0);
+});
+test('V0.5 mobile project applications remain usable',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/?open=ros2');
+ await page.getByRole('button',{name:'Show applications'}).click();
+ await page.locator('.app-grid').getByRole('button',{name:/Weibo Sentiment Analysis/}).click();
+ await expect(page.locator('#window-weibo')).toBeVisible();await expect(page.locator('#window-ros2')).toBeHidden();
+ await expect(page.locator('iframe')).toHaveCount(0);
 });

@@ -30,13 +30,14 @@ export const apps: AppDefinition[] = [
   {id:'notebook',name:'Notebook',subtitle:'Architecture & notes',icon:'note',color:'blue',mode:'content',width:740,height:610,dock:true},
   {id:'terminal',name:'Terminal',subtitle:'Workspace commands',icon:'terminal',color:'dark',mode:'native',width:640,height:380,dock:true},
   {id:'settings',name:'Settings',subtitle:'Appearance & system',icon:'settings',color:'grey',mode:'native',width:570,height:470,dock:true},
-  {id:'homepage',name:'Homepage',subtitle:'Original personal website',icon:'globe',color:'blue',mode:'external',width:640,height:480,url:'https://zhangjszs.github.io/'}
+  {id:'homepage',name:'Homepage',subtitle:'Original personal website',icon:'globe',color:'blue',mode:'external',width:640,height:480,url:'https://zhangjszs.github.io/'},
+  ...projects.filter(p=>p.appId&&p.appId!=='physvis').map((p):AppDefinition=>({id:p.appId!,name:p.name,subtitle:p.subtitle,icon:p.category==='Robotics'?'flask':p.category==='Data'?'folder':'globe',color:p.color,mode:'project',width:920,height:680}))
 ];
 export const appById = (id:string) => apps.find(a=>a.id===id);
 export function validateRegistry(){
   if(new Set(apps.map(a=>a.id)).size!==apps.length || new Set(projects.map(p=>p.id)).size!==projects.length) throw new Error('Duplicate registry ID');
   for(const a of apps){if(!/^[a-z0-9-]+$/.test(a.id)) throw new Error('Invalid app ID');if((a.mode==='embed'||a.mode==='external')&&(!a.url||new URL(a.url).protocol!=='https:'))throw new Error('Invalid external URL');}
-  for(const p of projects){if(p.appId&&!appById(p.appId))throw new Error('Unknown project app: '+p.appId);if(p.embedUrl&&(!p.appId||appById(p.appId)?.mode!=='embed'))throw Error('Embed opt-in requires registered embed app: '+p.id);}
-  for(const a of apps.filter(a=>a.mode==='embed'))if(!projects.some(p=>p.appId===a.id))throw Error('Missing project metadata for embed app: '+a.id);
+  for(const p of projects){if(p.appId&&!['project','embed'].includes(appById(p.appId)?.mode??''))throw Error('Invalid project app: '+p.appId);if(p.embedUrl&&(!p.appId||appById(p.appId)?.mode!=='embed'))throw Error('Embed opt-in requires registered embed app: '+p.id);}
+  for(const a of apps.filter(a=>a.mode==='embed'||a.mode==='project'))if(projects.filter(p=>p.appId===a.id).length!==1)throw Error('Expected exactly one project for app: '+a.id);
 }
 validateRegistry();

@@ -93,6 +93,7 @@
   },
   {
     "id": "ros2",
+    "appId": "ros2",
     "name": "ROS2-LTS-Final",
     "subtitle": "FSAC autonomous vehicle workspace",
     "description": "ROS 2 Jazzy engineering framework for perception, planning, vehicle control and reproducible simulation. The public portfolio records system integration and offline localization comparison; real vehicle and sensor-driven validation remain separate.",
@@ -132,6 +133,7 @@
   },
   {
     "id": "guidance",
+    "appId": "guidance",
     "name": "Guidance Astro",
     "subtitle": "HUAT FSAC team portal & technical documentation",
     "description": "A team website and technical documentation platform with an interactive autonomous-driving showcase, multilingual content and independent deployment.",
@@ -179,6 +181,7 @@
   },
   {
     "id": "weibo",
+    "appId": "weibo",
     "name": "Weibo Sentiment Analysis",
     "subtitle": "Public-data analysis and visualization system",
     "description": "A Flask and Vue application for collecting public Weibo data, sentiment analysis, aggregate insights, alerts and report export. Only the public repository is presented here; no credentials or live operational data are exposed.",
