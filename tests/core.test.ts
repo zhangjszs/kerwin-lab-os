@@ -84,3 +84,14 @@ test('V0.5 project app registration preserves public preview delivery',()=>{
  assert.equal(appById('physvis')?.mode,'embed');assert.equal(appById('homepage')?.mode,'external');
  validateRegistry();
 });
+
+import manifest from '../package.json';
+import {APP_VERSION} from '../src/core/version';
+test('V0.6 runtime version is derived from the manifest',()=>{
+ assert.equal(APP_VERSION,manifest.version);
+ assert.equal(executeCommand('about').text,'Kerwin Lab OS v'+manifest.version+' · Public browser workspace. No shell or remote execution.');
+});
+test('V0.6 application icons are distinct',()=>{
+ assert.equal(new Set(apps.map(a=>a.icon)).size,apps.length);
+ assert.deepEqual(['ros2','guidance','weibo'].map(id=>appById(id)?.icon),['robotics','guidance','analytics']);
+});

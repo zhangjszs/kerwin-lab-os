@@ -25,3 +25,7 @@ Unmodified official rendered assets from the Ubuntu Yaru project and Yaru/Suru c
 | search-symbolic.svg | [icons/Yaru/scalable/actions/system-search-symbolic.svg](https://github.com/ubuntu/yaru/blob/f01c3e9a257296242806f8e0c5d4a660516f2181/icons/Yaru/scalable/actions/system-search-symbolic.svg) |
 | folder-symbolic.svg | [icons/Yaru/scalable/places/folder-symbolic.svg](https://github.com/ubuntu/yaru/blob/f01c3e9a257296242806f8e0c5d4a660516f2181/icons/Yaru/scalable/places/folder-symbolic.svg) |
 | info-symbolic.svg | [icons/Yaru/scalable/status/dialog-information-symbolic.svg](https://github.com/ubuntu/yaru/blob/f01c3e9a257296242806f8e0c5d4a660516f2181/icons/Yaru/scalable/status/dialog-information-symbolic.svg) |
+
+## V0.6 project artwork
+
+The robotics, guidance and analytics icons in `../AppIcon.tsx` are original local SVG drawings inspired by Yaru/Suru proportions and palette, not upstream Yaru icons or project logos. They do not copy upstream asset geometry. The official artwork and its attribution above remain unchanged.

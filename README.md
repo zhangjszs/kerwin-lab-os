@@ -1,4 +1,4 @@
-# Kerwin Lab OS · v0.5.0
+# Kerwin Lab OS
 
 Ubuntu/GNOME-inspired personal engineering workspace. A lightweight desktop shell with separate application and project registries. PhysVis stays in its own GitHub repository and deployment.
 
@@ -71,4 +71,11 @@ The registry separates three presentation types from executable app mode. See [P
 - ROS2-LTS-Final, Guidance Astro and Weibo Sentiment Analysis can open as independent, single-instance project windows from Applications, Projects, Terminal or direct links (`?open=ros2`, `?open=guidance`, `?open=weibo`). Pin any to the Dock if desired. Existing project details and external links remain available.
 - Project windows reuse the local evidence renderer and never start external servers, fetch private data or execute remote code. All three showcase types retain their link-first policy.
 - Optional app-side [Bridge SDK v1](docs/APP_SDK.md) is a small dependency-free module for independently hosted, explicitly reviewed HTTPS applications. No current project opts into embedding; no upstream repository is modified.
-- [V0.5 scope and acceptance](docs/V0.5.md). V0.6 refinement backlog: make the empty Activities workspace card body a keyboard-accessible switch target, preserving child-window interactions.
+- [V0.5 scope and acceptance](docs/V0.5.md).
+
+## V0.6 — Experience refinement
+
+- Runtime version labels (Workbench, Settings, Terminal and about command) derive from package.json.
+- Three original, locally inlined Yaru/Suru-inspired project icons distinguish robotics, Guidance and data analytics. The seven existing official Yaru assets stay unchanged.
+- Entire empty Activities cards are native workspace-switch buttons; occupied cards preserve window actions.
+- See [V0.6 scope and acceptance](docs/V0.6.md). The manifest is the release version authority; release is not complete until Pages deployment succeeds and the online version is checked.
