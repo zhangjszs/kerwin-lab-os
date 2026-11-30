@@ -32,7 +32,7 @@ export const apps: AppDefinition[] = [
   {id:'terminal',name:'Terminal',subtitle:'Workspace commands',icon:'terminal',color:'dark',mode:'native',width:640,height:380,dock:true},
   {id:'settings',name:'Settings',subtitle:'Appearance & system',icon:'settings',color:'grey',mode:'native',width:570,height:470,dock:true},
   {id:'homepage',name:'Homepage',subtitle:'Original personal website',icon:'globe',color:'blue',mode:'external',width:640,height:480,url:'https://zhangjszs.github.io/'},
-  {id:'graph',name:'Knowledge Graph',subtitle:'Engineering relationships',icon:'globe',color:'violet',mode:'native',width:1100,height:720},
+  {id:'graph',name:'Knowledge Graph',subtitle:'Engineering relationships',icon:'graph',color:'violet',mode:'native',width:1100,height:720},
   ...projects.filter(p=>p.appId&&p.appId!=='physvis').map((p):AppDefinition=>({id:p.appId!,name:p.name,subtitle:p.subtitle,icon:projectAppIcons[p.appId!]??(p.category==='Robotics'?'flask':p.category==='Data'?'folder':'globe'),color:p.color,mode:'project',width:920,height:680}))
 ];
 export const appById = (id:string) => apps.find(a=>a.id===id);

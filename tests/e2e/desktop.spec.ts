@@ -66,7 +66,7 @@ for(const width of [1440,390,320])test('Suru icons and opaque dock in both theme
  await page.goto('/');
  const os=page.locator('.os'),dock=page.getByRole('navigation',{name:'Application dock'});
  const trigger=page.getByRole('button',{name:'Quick settings',exact:true});
- const names=['grid','folder','flask','note','terminal','settings','globe','globe','robotics','guidance','analytics'];
+ const names=['grid','folder','flask','note','terminal','settings','globe','graph','robotics','guidance','analytics'];
  for(const theme of ['Light','Dark']){
    await trigger.click();
    await page.getByRole('button',{name:'Yaru '+theme,exact:true}).click();
