@@ -116,7 +116,7 @@ for(const width of [1440,390,320])test('Suru icons and opaque dock in both theme
 });
 
 test('V0.2 registry search and keyboard launch',async({page})=>{
- await page.goto('/');await page.keyboard.press('Control+k');
+ await page.goto('/');await expect(page.locator('#window-workbench')).toBeFocused();await page.keyboard.press('Control+k');
  const input=page.getByRole('textbox',{name:'Search applications'});
  await input.fill('three.js');await expect(page.locator('.launcher-projects').getByRole('button',{name:/PhysVis/})).toBeVisible();
  await input.fill('no-match-123');await expect(page.getByText('No matching applications or projects.')).toBeVisible();
@@ -238,7 +238,7 @@ for(const width of [1440,390])test('showcase links, evidence, contrast and layou
  }
 });
 test('project search opens engineering preview before external navigation',async({page})=>{
- await page.goto('/');await page.keyboard.press('Control+k');await page.getByRole('textbox',{name:'Search applications'}).fill('ROS2-LTS-Final');await page.locator('.launcher-projects').getByRole('button',{name:/ROS2-LTS-Final/}).click();
+ await page.goto('/');await expect(page.locator('#window-workbench')).toBeFocused();await page.keyboard.press('Control+k');await page.getByRole('textbox',{name:'Search applications'}).fill('ROS2-LTS-Final');await page.locator('.launcher-projects').getByRole('button',{name:/ROS2-LTS-Final/}).click();
  await expect(page.locator('#window-explorer .project-preview')).toHaveAttribute('data-showcase-type','engineering-case');await expect(page).toHaveURL(/open=explorer/);
 });
 
