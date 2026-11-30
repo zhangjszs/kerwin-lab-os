@@ -408,6 +408,15 @@ test('V1.0 generated screenshots are real PNG assets tied to the manifest',async
  await page.goto('/');await expect(page.getByRole('heading',{name:"Hi, I'm Kerwin."})).toBeVisible();
  const toggle=page.getByRole('button',{name:'Switch language / 切换语言'});
  await toggle.click();await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');await expect(page.getByRole('heading',{name:'你好，我是 Kerwin。'})).toBeVisible();
- await page.getByRole('button',{name:'打开项目',exact:true}).click();await page.getByRole('textbox',{name:'搜索项目'}).fill('微博舆情');await expect(page.getByRole('heading',{name:'微博舆情分析'})).toBeVisible();
- await page.reload();await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');await toggle.click();await expect(page.locator('html')).toHaveAttribute('lang','en');
+ await page.getByRole('button',{name:'打开项目',exact:true}).click();await page.getByRole('textbox',{name:'搜索项目'}).fill('微博舆情');await expect(page.locator('#window-explorer').getByRole('heading',{name:'微博舆情分析'})).toBeVisible();
+ await page.getByRole('button',{name:'打开笔记本',exact:true}).click();await expect(page.getByRole('heading',{name:'工作台，而非单体系统'})).toBeVisible();
+ await page.reload();await expect(page.locator('html')).toHaveAttribute('lang','zh-CN');await expect(page.getByRole('heading',{name:'工作台，而非单体系统'})).toBeVisible();await toggle.click();await expect(page.locator('html')).toHaveAttribute('lang','en');await expect(page.getByRole('heading',{name:'A workspace, not a monolith'})).toBeVisible();
+ });
+
+ test.describe('Chinese browser locale',()=>{
+ test.use({locale:'zh-CN'});
+ test('starts localized and honors explicit English preference on reload',async({page})=>{
+ await page.goto('/');await expect(page.getByRole('heading',{name:'你好，我是 Kerwin。'})).toBeVisible();
+ await page.getByRole('button',{name:'Switch language / 切换语言'}).click();await page.reload();await expect(page.getByRole('heading',{name:"Hi, I'm Kerwin."})).toBeVisible();
+ });
  });

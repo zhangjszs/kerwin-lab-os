@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.1.0 — Bilingual workspace
+
+- English / Simplified Chinese toggle in the top panel and Settings, persisted browser preference and locale-aware dates.
+- Localized desktop, project content, notebook articles, and bilingual search; preserve upstream commit messages, technical identifiers, and external sites.
+- Preserve the immutable v1.0.0 release tag and verified evidence.
+
 ## v1.0.0 — Public Release
 
 ### Public experience
