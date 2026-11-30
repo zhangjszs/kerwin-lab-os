@@ -1,4 +1,27 @@
 import React from 'react';
 import type {AppContext} from '../core/contracts';
 import {executeCommand} from '../core/commands';
-export default class Terminal extends React.Component<AppContext,{input:string;lines:{command:string;output:string}[]}>{state={input:'',lines:[] as {command:string;output:string}[]};private run=(e:React.FormEvent)=>{e.preventDefault();const input=this.state.input.trim();if(!input)return;const result=executeCommand(input);this.setState(s=>({input:'',lines:result.clear?[]:[...s.lines,{command:input,output:result.text}]}));if(result.open)this.props.openApp(result.open)};render(){return <div className="terminal"><p className="term-muted">Kerwin Lab OS 0.1.0 — workspace terminal</p><p className="term-muted">Type <b>help</b> to list supported commands. This is not a real shell.</p>{this.state.lines.map((line,i)=><div key={i}><p><span className="prompt">guest@kerwin-lab</span>:<span className="term-path">~</span>$ {line.command}</p><p className="term-output">{line.output}</p></div>)}<form onSubmit={this.run}><label htmlFor="terminal-input"><span className="prompt">guest@kerwin-lab</span>:<span className="term-path">~</span>$</label><input id="terminal-input" autoComplete="off" spellCheck={false} value={this.state.input} onChange={e=>this.setState({input:e.target.value})} aria-label="Terminal command"/></form></div>}}
+interface State{input:string;lines:{command:string;output:string}[];history:string[];cursor:number|null;draft:string;}
+export default class Terminal extends React.Component<AppContext,State>{
+ state:State={input:'',lines:[],history:[],cursor:null,draft:''};
+ private run=(e:React.FormEvent)=>{
+   e.preventDefault();const input=this.state.input.trim();if(!input)return;
+   const result=executeCommand(input);
+   this.setState(s=>({input:'',lines:result.clear?[]:[...s.lines,{command:input,output:result.text}].slice(-100),history:[...s.history,input].slice(-100),cursor:null,draft:''}));
+   if(result.open)this.props.openApp(result.open);
+   if(result.theme)this.props.setTheme(result.theme);
+   if(result.wallpaper)this.props.setWallpaper(result.wallpaper);
+ };
+ private historyKey=(e:React.KeyboardEvent<HTMLInputElement>)=>{
+   if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
+   if(!this.state.history.length)return;
+   e.preventDefault();
+   this.setState(s=>{
+     const n=s.history.length,index=s.cursor??n;
+     const next=e.key==='ArrowUp'?Math.max(0,index-1):Math.min(n,index+1);
+     const draft=s.cursor===null?s.input:s.draft;
+     return {input:next===n?draft:s.history[next],cursor:next===n?null:next,draft};
+   });
+ };
+ render(){return <div className="terminal"><p className="term-muted">Kerwin Lab OS 0.2.0 — workspace terminal</p><p className="term-muted">Type <b>help</b> for supported commands. Use ↑ / ↓ for session history. This is not a real shell.</p>{this.state.lines.map((line,i)=><div key={i}><p><span className="prompt">guest@kerwin-lab</span>:<span className="term-path">~</span>$ {line.command}</p><p className="term-output">{line.output}</p></div>)}<form onSubmit={this.run}><label htmlFor="terminal-input"><span className="prompt">guest@kerwin-lab</span>:<span className="term-path">~</span>$</label><input id="terminal-input" autoComplete="off" spellCheck={false} value={this.state.input} onKeyDown={this.historyKey} onChange={e=>this.setState({input:e.target.value,cursor:null,draft:''})} aria-label="Terminal command"/></form></div>}
+}

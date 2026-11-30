@@ -10,3 +10,41 @@ test('clamp offscreen and mobile bounds',()=>{assert.deepEqual(fitBounds({x:-20,
 test('terminal commands are allowlisted',()=>{assert.equal(executeCommand('open physvis').open,'physvis');assert.equal(executeCommand('rm -rf /').open,undefined);assert.equal(executeCommand('clear').clear,true);assert.match(executeCommand('ls projects').text,/physvis/);});
 test('embed URL preserves query, rejects non-HTTPS',()=>{assert.equal(embedURL('https://example.com/?a=1').href,'https://example.com/?a=1&embed=os');assert.throws(()=>embedURL('http://example.com'));});
 test('bridge rejects wrong origin, source, version and event',()=>{const w={} as Window;const valid={origin:'https://example.com',source:w,data:{type:'APP_READY',version:1}};assert.equal(isReadyMessage(valid,valid.origin,w),true);assert.equal(isReadyMessage({...valid,origin:'https://evil.example'},valid.origin,w),false);assert.equal(isReadyMessage({...valid,source:{} as Window},valid.origin,w),false);assert.equal(isReadyMessage({...valid,data:{type:'APP_READY',version:2}},valid.origin,w),false);assert.equal(isReadyMessage({...valid,data:{type:'unknown',version:1}},valid.origin,w),false);});
+
+import {decodeLayout,encodeLayout} from '../src/core/layout';
+import {searchWorkspace} from '../src/core/search';
+import {apps,projects} from '../src/registry/apps';
+test('search supports IDs, names, tags and project metadata',()=>{
+ assert.equal(searchWorkspace('',apps,projects).apps.length,7);
+ assert.equal(searchWorkspace('',apps,projects).projects.length,0);
+ assert.equal(searchWorkspace('physvis',apps,projects).apps[0].id,'physvis');
+ assert.equal(searchWorkspace('three.js',apps,projects).projects[0].id,'physvis');
+ assert.equal(searchWorkspace('scientific simulation',apps,projects).apps[0].id,'physvis');
+ assert.equal(searchWorkspace('not-a-match',apps,projects).apps.length,0);
+});
+test('layout round trip, stacking and bounds validation',()=>{
+ let state=openWindow(openWindow(initialDesktop,work,v),explorer,v);
+ state=minimizeWindow(state,'workbench');state=toggleMaximize(state,'explorer');
+ const decoded=decodeLayout(encodeLayout(state),new Set(['workbench','explorer']),v)!;
+ assert.equal(decoded.active,'explorer');assert.equal(decoded.windows.length,2);
+ assert.equal(decoded.windows[0].minimized,true);assert.equal(decoded.windows[1].maximized,true);
+ assert.equal(decoded.nextZ,3);
+ const tiny=decodeLayout(encodeLayout(state),new Set(['workbench','explorer']),{width:390,height:700})!;
+ assert.ok(tiny.windows.every(w=>w.x+w.width<=390));
+});
+test('layout rejects corrupt versions, external IDs, duplicate and invalid bounds',()=>{
+ const allowed=new Set(['workbench']);assert.equal(decodeLayout('broken',allowed,v),null);
+ assert.equal(decodeLayout('{"version":2,"windows":[]}',allowed,v),null);
+ const valid={...openWindow(initialDesktop,work,v).windows[0],z:50000};
+ const state=decodeLayout(JSON.stringify({version:1,active:'evil',windows:[{...valid,appId:'evil'},valid,valid,{...valid,width:-1}]}),allowed,v)!;
+ assert.equal(state.windows.length,1);assert.equal(state.active,'workbench');assert.equal(state.windows[0].z,1);
+ assert.equal(decodeLayout(JSON.stringify({version:1,windows:[{...valid,appId:'homepage'}]}),allowed,v),null);
+});
+test('terminal appearance commands are strictly allowlisted',()=>{
+ assert.equal(executeCommand('theme dark').theme,'dark');
+ assert.equal(executeCommand('theme system').theme,undefined);
+ assert.equal(executeCommand('wallpaper dune').wallpaper,'dune');
+ assert.equal(executeCommand('wallpaper https://example.com').wallpaper,undefined);
+ assert.match(executeCommand('find three.js').text,/PhysVis/);
+ assert.equal(executeCommand('find three.js').open,undefined);
+});

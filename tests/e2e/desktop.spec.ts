@@ -114,3 +114,45 @@ for(const width of [1440,390,320])test('Suru icons and opaque dock in both theme
  await expect(page.locator('#window-explorer .window-title img')).toHaveAttribute('data-app-icon','folder');
  await expect(page).toHaveURL(/open=explorer/);
 });
+
+test('V0.2 registry search and keyboard launch',async({page})=>{
+ await page.goto('/');await page.keyboard.press('Control+k');
+ const input=page.getByRole('textbox',{name:'Search applications'});
+ await input.fill('three.js');await expect(page.locator('.launcher-projects').getByRole('button',{name:/PhysVis/})).toBeVisible();
+ await input.fill('no-match-123');await expect(page.getByText('No matching applications or projects.')).toBeVisible();
+ await input.fill('notebook');await input.press('Enter');
+ await expect(page.locator('#window-notebook')).toBeVisible();await expect(page).toHaveURL(/open=notebook/);
+ await expect(page.locator('.launcher-panel')).toHaveCount(0);
+});
+test('V0.2 wallpaper, terminal commands and session history',async({page})=>{
+ await page.goto('/');await page.getByRole('button',{name:'Launch Settings',exact:true}).click();
+ await page.getByRole('button',{name:'Wallpaper Dune',exact:true}).click();
+ await expect(page.locator('.wallpaper')).toHaveAttribute('data-wallpaper','dune');
+ await page.reload();await expect(page.locator('.wallpaper')).toHaveAttribute('data-wallpaper','dune');
+ await page.getByRole('button',{name:'Launch Terminal',exact:true}).click();
+ const cmd=page.getByRole('textbox',{name:'Terminal command'});
+ await cmd.fill('theme dark');await cmd.press('Enter');await expect(page.locator('.os')).toHaveClass(/theme-dark/);
+ await cmd.fill('wallpaper aubergine');await cmd.press('Enter');await expect(page.locator('.wallpaper')).toHaveAttribute('data-wallpaper','aubergine');
+ await cmd.fill('draft');await cmd.press('ArrowUp');await expect(cmd).toHaveValue('wallpaper aubergine');
+ await cmd.press('ArrowUp');await expect(cmd).toHaveValue('theme dark');await cmd.press('ArrowDown');await cmd.press('ArrowDown');await expect(cmd).toHaveValue('draft');
+ await page.getByRole('button',{name:'Close Terminal'}).click();await page.getByRole('button',{name:'Launch Terminal',exact:true}).click();
+ await cmd.press('ArrowUp');await expect(cmd).toHaveValue('');
+});
+test('V0.2 opt-in desktop layout, deep link priority and mobile protection',async({page})=>{
+ await page.goto('/');await page.getByRole('button',{name:'Launch Settings',exact:true}).click();
+ const remember=page.getByRole('checkbox',{name:'Remember window layout'});
+ await expect(remember).not.toBeChecked();await remember.check();
+ await page.getByRole('button',{name:'Launch Projects',exact:true}).click();
+ await page.getByRole('button',{name:'Maximize Projects'}).click();
+ await page.reload();await expect(page.locator('#window-explorer')).toHaveClass(/maximized/);
+ await expect(page.locator('#window-workbench')).toHaveCount(1);
+ await page.goto('/?open=notebook');await expect(page.locator('#window-notebook')).toHaveClass(/focused/);
+ await expect(page.locator('#window-explorer')).toHaveClass(/maximized/);
+ const saved=await page.evaluate(()=>localStorage.getItem('lab-os-layout-v1'));
+ await page.setViewportSize({width:390,height:844});await page.getByRole('button',{name:'Launch Projects',exact:true}).click();
+ await expect(page.locator('#window-notebook')).toBeHidden();
+ expect(await page.evaluate(()=>localStorage.getItem('lab-os-layout-v1'))).toBe(saved);
+ await page.setViewportSize({width:1440,height:900});await page.getByRole('button',{name:'Launch Settings',exact:true}).click();
+ await remember.uncheck();expect(await page.evaluate(()=>localStorage.getItem('lab-os-layout-v1'))).toBeNull();
+ await page.goto('/');await expect(page.locator('#window-workbench')).toHaveClass(/focused/);await expect(page.locator('#window-explorer')).toHaveCount(0);
+});
