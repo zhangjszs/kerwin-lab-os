@@ -14,10 +14,10 @@ export function RepositorySummary({repo,entry,loading=false}:{repo:string;entry?
  return <div className="repository-summary">
   <div className="repository-metrics">
    {typeof entry.stars==='number'&&<span><strong>{entry.stars}</strong> stars</span>}
-   {entry.release&&<a href={'https://github.com/'+repo+'/releases/tag/'+encodeURIComponent(entry.release)} target="_blank" rel="noreferrer">Release <strong>{entry.release}</strong> <Icon name="external" size={12}/></a>}
+   {entry.release&&<a href={'https://github.com/'+repo+'/releases/tag/'+encodeURIComponent(entry.release)} target="_blank" rel="noopener noreferrer">Release <strong>{entry.release}</strong> <Icon name="external" size={12}/></a>}
    {entry.release===null&&<span>No published release reported</span>}
   </div>
-  {entry.commit&&<a className="repository-commit" href={entry.commit.url} target="_blank" rel="noreferrer"><Icon name="code" size={16}/><span><strong>{entry.commit.message.split('\n')[0]}</strong><small>{entry.commit.date.slice(0,10)} · {entry.commit.sha.slice(0,7)}</small></span><Icon name="external" size={12}/></a>}
+  {entry.commit&&<a className="repository-commit" href={entry.commit.url} target="_blank" rel="noopener noreferrer"><Icon name="code" size={16}/><span><strong>{entry.commit.message.split('\n')[0]}</strong><small>{entry.commit.date.slice(0,10)} · {entry.commit.sha.slice(0,7)}</small></span><Icon name="external" size={12}/></a>}
   <small className="muted snapshot-label">{entry.status==='stale'?'Cached snapshot':'Public GitHub snapshot'}{entry.fetchedAt?' · '+entry.fetchedAt.slice(0,10):''} · commits are not deployment evidence</small>
  </div>
 }

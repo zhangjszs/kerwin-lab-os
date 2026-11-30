@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "test": "tsx --test tests/*.test.ts",
     "test:e2e": "playwright test",
-    "snapshot": "node scripts/github-snapshot.mjs"
+    "snapshot": "node scripts/github-snapshot.mjs",
+    "capture:media": "node scripts/capture-project-media.mjs"
   },
   "dependencies": {
     "react": "18.3.1",

@@ -8,6 +8,6 @@ Host uses `sandbox="allow-scripts allow-same-origin"` only for cross-origin, tru
 
 PhysVis is linked but not modified. The existing live deployment's embed response and actual bridge are not verified in this checkout. Implement app-side contract in its own reviewed change if desired.
 
-## V0.3 visitor-first fallback
+## Link-first project integration (V0.3)
 
-A registered project carries presentation metadata separately from its executable app. Same-origin destinations never create an iframe and do not show Retry; they render the local project preview immediately with an online-demo link. A cross-origin iframe that does not produce a validated APP_READY within eight seconds is removed and replaced with the preview and optional inline retry. This is an unconfirmed readiness state, not proof that the remote website is down. The sandbox, explicit target origin and source/version checks are unchanged. To enable true inline PhysVis, use a distinct deployment origin, the reviewed app-side bridge, and framing policy; do not whitelist paths within the OS origin. The standalone URL must always remain available.
+See [PROJECT_SHOWCASE.md](PROJECT_SHOWCASE.md). The public URL is always the default. A registered embed app opens its project preview unless the project explicitly defines a separately reviewed embedUrl on an independent HTTPS origin. The production OS origin (including sibling GitHub Pages paths) and current runtime origin are both refused. Current registry entries do not opt in. Future optional embeds keep the existing sandbox, exact origin/source/version checks, eight-second readiness timeout and preview fallback with retry. No same-origin path whitelist.

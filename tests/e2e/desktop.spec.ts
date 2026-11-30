@@ -6,7 +6,7 @@ test('desktop explorer, lifecycle, terminal, theme and docs',async({page})=>{
  await page.getByRole('button',{name:'Launch Terminal',exact:true}).click();await page.getByRole('textbox',{name:'Terminal command'}).fill('open notebook');await page.getByRole('textbox',{name:'Terminal command'}).press('Enter');await expect(page.getByRole('heading',{name:'A workspace, not a monolith'})).toBeVisible();
  await page.getByRole('button',{name:'Launch Settings',exact:true}).click();await page.getByRole('button',{name:'Light',exact:true}).click();await expect(page.locator('.os')).toHaveClass(/theme-light/);await page.reload();await expect(page.locator('.os')).toHaveClass(/theme-light/);
 });
-test('deep link, sandbox, direct fallback and close',async({page})=>{await page.route('https://zhangjszs.github.io/physical-modelvis/**',r=>r.fulfill({contentType:'text/html',body:'<p>Fixture</p>'}));await page.goto('/?open=physvis');const frame=page.locator('iframe');await expect(frame).toHaveAttribute('src',/embed=os/);await expect(frame).toHaveAttribute('sandbox','allow-scripts allow-same-origin');await expect(page.getByRole('link',{name:'Open standalone'})).toBeVisible();await page.getByRole('button',{name:'Close PhysVis'}).click();await expect(frame).toHaveCount(0);});
+test('deep link, link-first preview and close',async({page})=>{let requests=0;await page.route('https://zhangjszs.github.io/physical-modelvis/**',r=>{requests++;return r.abort()});await page.goto('/?open=physvis');await expect(page.getByRole('link',{name:'Open online demo'})).toHaveAttribute('href','https://zhangjszs.github.io/physical-modelvis/');await expect(page.locator('iframe')).toHaveCount(0);expect(requests).toBe(0);await page.getByRole('button',{name:'Close PhysVis'}).click();await expect(page.locator('#window-physvis')).toHaveCount(0);});
 test('mobile single-window mode',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/');await expect(page.locator('.os')).toHaveClass(/mobile/);await page.getByRole('button',{name:'Launch Projects',exact:true}).click();await expect(page.locator('#window-workbench')).toBeHidden();await expect(page.locator('#window-explorer')).toBeVisible();await page.getByRole('button',{name:'Close Projects'}).click();await expect(page.locator('#window-workbench')).toBeVisible();});
 
 test('Yaru default, personal links, settings popover, persistence and launcher',async({page})=>{
@@ -182,22 +182,16 @@ test('V0.3 same-origin PhysVis preview, no iframe or remote request, mobile and 
  expect(bounds.scroll).toBeLessThanOrEqual(bounds.client+1);
  await page.getByRole('button',{name:'Close PhysVis'}).click();await expect(preview).toHaveCount(0);
 });
-test('V0.3 unconfirmed cross-origin bridge falls back; valid ready retains embed',async({page})=>{
- await page.route('https://zhangjszs.github.io/physical-modelvis/**',r=>r.fulfill({contentType:'text/html',body:'<p>No bridge fixture</p>'}));
- await page.goto('/?open=physvis');await expect(page.locator('iframe')).toBeVisible();
- await expect(page.getByRole('link',{name:'Open online demo'})).toBeVisible({timeout:13000});
- await expect(page.locator('iframe')).toHaveCount(0);
- await page.unroute('https://zhangjszs.github.io/physical-modelvis/**');
- await page.route('https://zhangjszs.github.io/physical-modelvis/**',r=>r.fulfill({contentType:'text/html',body:'<script>parent.postMessage({type:"APP_READY",version:1},"http://127.0.0.1:4173")</script><p>Ready fixture</p>'}));
- await page.getByRole('button',{name:'Try inline again'}).click();
- await expect(page.getByText('Bridge connected')).toBeVisible();await expect(page.locator('iframe')).toHaveAttribute('sandbox','allow-scripts allow-same-origin');
+test('V0.3 opt-in is required even when local OS origin differs from demo',async({page})=>{
+ let requests=0;await page.route('https://zhangjszs.github.io/physical-modelvis/**',r=>{requests++;return r.abort()});
+ await page.goto('/?open=physvis');await expect(page.locator('#window-physvis .project-preview')).toBeVisible();await expect(page.locator('iframe')).toHaveCount(0);await expect(page.getByRole('button',{name:'Try inline again'})).toHaveCount(0);expect(requests).toBe(0);
 });
 test('V0.3 project details, source-only link and searchable MDX library',async({page})=>{
  await page.goto('/');await expect(page.getByRole('heading',{name:'Background & experience'})).toBeVisible();
  await page.getByRole('button',{name:'Launch Projects',exact:true}).click();
  const search=page.getByRole('textbox',{name:'Search projects'});await search.fill('ROS2-LTS-Final');
  await page.getByRole('button',{name:'Details for ROS2-LTS-Final'}).click();
- await expect(page.getByRole('link',{name:'View source repository'})).toHaveAttribute('href','https://github.com/zhangjszs/ROS2-LTS-Final');
+ await expect(page.getByRole('link',{name:'View GitHub source'})).toHaveAttribute('href','https://github.com/zhangjszs/ROS2-LTS-Final');
  await expect(page.locator('.architecture-flow li')).toHaveCount(3);
  await page.getByRole('button',{name:'All results'}).click();await expect(search).toHaveValue('ROS2-LTS-Final');
  await page.getByRole('button',{name:'Launch Notebook',exact:true}).click();
@@ -205,4 +199,45 @@ test('V0.3 project details, source-only link and searchable MDX library',async({
  await page.getByRole('textbox',{name:'Search notes'}).fill('not-found-123');await expect(page.getByText('No matching notes.')).toBeVisible();
  await page.getByRole('textbox',{name:'Search notes'}).fill('');await page.getByRole('combobox',{name:'Note category'}).selectOption('Robotics');
  await expect(page.getByRole('heading',{name:'Reproducible robotics validation'})).toBeVisible();
+});
+
+const showcaseCases=[
+ ['PhysVis','live-web','https://zhangjszs.github.io/physical-modelvis/','zhangjszs/physical-modelvis'],
+ ['Personal homepage','live-web','https://zhangjszs.github.io/','zhangjszs/zhangjszs.github.io'],
+ ['Guidance Astro','live-web','https://huat-fsac.eu.org/','HUAT-FSAC/Guidance-Astro'],
+ ['Weibo Sentiment Analysis','data-report',null,'zhangjszs/-weibo-sentiment-analysis'],
+ ['ROS2-LTS-Final','engineering-case',null,'zhangjszs/ROS2-LTS-Final']
+] as const;
+for(const width of [1440,390])test('showcase links, evidence, contrast and layout in both themes at '+width,async({page})=>{
+ test.setTimeout(60000);
+ await page.setViewportSize({width,height:width===1440?900:844});await page.goto('/?open=explorer');
+ const explorer=page.locator('#window-explorer');
+ for(const theme of ['Light','Dark']){
+  await page.getByRole('button',{name:'Quick settings',exact:true}).click();await page.getByRole('button',{name:'Yaru '+theme,exact:true}).click();await page.keyboard.press('Escape');
+  for(const [name,type,demo,repo] of showcaseCases){
+   const search=explorer.getByRole('textbox',{name:'Search projects'});await search.fill(name);
+   const entry=explorer.locator('.project-entry').filter({has:page.getByRole('heading',{name,exact:true})});
+   const listLinks=entry.locator('.project-links a');
+   await expect(listLinks).toHaveCount(demo?2:1);await expect(listLinks.first()).toHaveAttribute('href',demo??'https://github.com/'+repo);
+   await entry.getByRole('button',{name:'Details for '+name}).click();
+   const preview=explorer.locator('.project-preview');
+   await expect(preview).toHaveAttribute('data-showcase-type',type);await expect(preview.getByRole('heading',{name,exact:true})).toBeVisible();
+   await expect(preview.locator('.preview-highlights')).toBeVisible();await expect(preview.locator('.tags').first()).toBeVisible();
+   const evidence=preview.locator('.showcase-evidence');await expect(evidence).toBeVisible();
+   const img=evidence.locator('img');if(await img.count()){expect(await img.evaluate(async el=>{const i=el as HTMLImageElement;await i.decode();return i.naturalWidth>0})).toBeTruthy()}else await expect(evidence.locator('.architecture-flow li').first()).toBeVisible();
+   const links=preview.locator('.project-links a');await expect(links).toHaveCount(demo?2:1);await expect(links.first()).toHaveClass(/primary/);await expect(links.first()).toHaveAttribute('href',demo??'https://github.com/'+repo);
+   if(demo){await expect(links.last()).toHaveClass(/quiet/);await expect(links.last()).toHaveAttribute('href','https://github.com/'+repo)}
+   for(const link of await preview.locator('a[href^="https://"]').all()){await expect(link).toHaveAttribute('target','_blank');await expect(link).toHaveAttribute('rel','noopener noreferrer')}
+   if(!demo)await expect(preview.getByRole('link',{name:'Open online demo'})).toHaveCount(0);
+   if(type==='data-report')await expect(preview.getByRole('heading',{name:'Data dimensions'})).toBeVisible();
+   if(type==='engineering-case')await expect(evidence.getByRole('heading',{name:'System modules'})).toBeVisible();
+   const ratios=await links.evaluateAll(nodes=>nodes.map(node=>{const css=getComputedStyle(node);const L=(str:string)=>{const nums=str.match(/[\d.]+/g)!.slice(0,3).map(Number).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*nums[0]+.7152*nums[1]+.0722*nums[2]};const fg=L(css.color),bg=L(css.backgroundColor);return (Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)}));expect(ratios.every(x=>x>=4.5)).toBeTruthy();
+   const size=await explorer.locator('.explorer-main').evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));expect(size.scroll).toBeLessThanOrEqual(size.client+1);
+   await explorer.getByRole('button',{name:'All results'}).click();
+  }
+ }
+});
+test('project search opens engineering preview before external navigation',async({page})=>{
+ await page.goto('/');await page.keyboard.press('Control+k');await page.getByRole('textbox',{name:'Search applications'}).fill('ROS2-LTS-Final');await page.locator('.launcher-projects').getByRole('button',{name:/ROS2-LTS-Final/}).click();
+ await expect(page.locator('#window-explorer .project-preview')).toHaveAttribute('data-showcase-type','engineering-case');await expect(page).toHaveURL(/open=explorer/);
 });

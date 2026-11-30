@@ -53,3 +53,7 @@ Seven application icons use official Ubuntu [Yaru](https://github.com/ubuntu/yar
 - Shared project previews contain an upstream PhysVis screenshot, technology tags, architecture overview, source links and an obvious standalone CTA. Same-origin embedding remains prohibited. Cross-origin attempts without a validated readiness message after eight seconds return to the preview; retry remains optional.
 - Notebook has three indexed MDX references with local category and metadata search. No remote Markdown or executable content is loaded.
 - See [V0.3 scope and provenance](docs/V0.3.md) and [external app integration](docs/EMBED_PROTOCOL.md).
+
+### Project showcase standard
+
+The registry separates three presentation types from executable app mode. See [PROJECT_SHOWCASE.md](docs/PROJECT_SHOWCASE.md). Public links and documented engineering evidence are primary; inline embedding is explicit opt-in on a reviewed separate origin, and no current project opts in. No backend is required to publish a source-only project.
