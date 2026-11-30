@@ -1,0 +1,22 @@
+# Un espacio de trabajo, no un monolito
+
+El escritorio es un espacio público ligero. Los proyectos de ingeniería independientes conservan su propio código, dependencias, proceso de publicación y URL directa.
+
+## Contratos principales
+
+- **App Registry** enumera las aplicaciones disponibles y sus modos de presentación.
+- **Project Registry** registra los proyectos técnicos, incluso los que no tienen una aplicación ejecutable.
+- **Window Manager** gestiona el foco, los límites, la minimización, maximización y cierre.
+- **Application Runtime** carga bajo demanda contenido nativo y vistas previas locales. La integración HTTPS independiente opcional requiere una revisión de seguridad separada.
+
+## PhysVis
+
+PhysVis combina un motor de cálculo físico independiente con visualización científica. La demostración pública y el repositorio se pueden visitar de forma independiente. El escritorio no recalcula el estado físico ni controla el reloj de simulación.
+
+[Abrir demo independiente](https://zhangjszs.github.io/physical-modelvis/) · [Repositorio](https://github.com/zhangjszs/physical-modelvis)
+
+## Límites del espacio de trabajo
+
+El público puede iniciar aplicaciones, explorar y leer. No se expone un shell real, ejecución remota, datos privados ni controles de trading. Las aplicaciones integradas pueden usar un puente de tres eventos con comprobación de origen; las demás siguen accesibles mediante enlaces directos.
+
+La búsqueda local, las preferencias de apariencia, tres espacios de trabajo y la restauración opcional de la disposición forman parte del escritorio público. El reductor de ventanas es puro; un servicio del navegador guarda y valida los datos antes de restaurarlos. Los enlaces directos tienen prioridad sobre el foco guardado. No se restaura el contenido de las aplicaciones.

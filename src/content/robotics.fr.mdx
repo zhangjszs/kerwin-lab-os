@@ -1,0 +1,13 @@
+# Validation robotique reproductible
+
+L’ingénierie ROS 2 va au-delà de l’implémentation isolée de la perception ou de la planification. Les contrats de messages, les entrées déterministes, l’arbitrage des commandes et les preuves de régression aident à établir les interactions entre composants.
+
+## Distinguer les niveaux de preuve
+
+- Les tests logiciels établissent le comportement pour les entrées testées.
+- La simulation en boucle fermée peut révéler des défaillances d’intégration et de commandes de sécurité.
+- La relecture de données capteurs, l’étalonnage matériel et l’exploitation réelle sur piste exigent des preuves distinctes.
+
+Le projet public ROS2-LTS-Final décrit un espace de perception, estimation d’état, planification et commande, avec simulation en boucle fermée et injection de défauts. Cette note résume son architecture publique sans prétendre à une validation sur véhicule réel.
+
+[Espace ROS 2 public](https://github.com/zhangjszs/ROS2-LTS-Final) · [Contexte du projet](https://zhangjszs.github.io/about/)

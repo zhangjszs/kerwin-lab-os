@@ -1,0 +1,13 @@
+# Validación robótica reproducible
+
+La ingeniería ROS 2 va más allá de implementar percepción o planificación de forma aislada. Los contratos de mensajes, entradas deterministas, arbitraje de comandos y evidencias de regresión ayudan a establecer cómo interactúan los componentes.
+
+## Separar niveles de evidencia
+
+- Las pruebas de software establecen el comportamiento con las entradas probadas.
+- La simulación de bucle cerrado puede revelar fallos de integración y de comandos de seguridad.
+- La reproducción de datos de sensores, la calibración de hardware y la operación real en pista requieren evidencias independientes.
+
+El proyecto público ROS2-LTS-Final describe un espacio de percepción, estimación de estado, planificación y control, con simulación de bucle cerrado e inyección de fallos. Esta nota resume su arquitectura pública y no afirma una validación en vehículos reales.
+
+[Espacio ROS 2 público](https://github.com/zhangjszs/ROS2-LTS-Final) · [Contexto del proyecto](https://zhangjszs.github.io/about/)

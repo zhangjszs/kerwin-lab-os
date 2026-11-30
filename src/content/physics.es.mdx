@@ -1,0 +1,13 @@
+# Motor físico y visualización
+
+PhysVis utiliza un núcleo físico TypeScript y una capa de visualización React independiente. El núcleo genera un resultado tipado; la visualización usa ese resultado en lugar de duplicar las ecuaciones físicas.
+
+## ¿Por qué separar las capas?
+
+Canvas 2D, escenas Three.js y gráficos tienen requisitos de renderizado diferentes. Mantener entradas físicas coherentes facilita comparar experimentos entre representaciones y probar por separado la precisión numérica.
+
+## Evidencias y límites
+
+El repositorio público documenta el motor de cálculo, el registro de modelos, el banco de trabajo visual y los gráficos sincronizados. Esta nota describe el diseño documentado; no afirma que Lab OS haya validado independientemente todos los modelos ni entornos de ejecución.
+
+[Arquitectura y README original](https://github.com/zhangjszs/physical-modelvis/blob/2da5438fd90712a83c3f2c2747a8205de4608afb/README.md) · [Demo en línea](https://zhangjszs.github.io/physical-modelvis/)
