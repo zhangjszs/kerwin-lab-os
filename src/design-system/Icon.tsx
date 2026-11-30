@@ -37,7 +37,8 @@ const paths:Record<IconName,string>={
   maximize:'M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4',
   robotics:'M3 10l2-5h6l2 5v3H3zM5 13v1M11 13v1M3 10h10M6 8h4',
   guidance:'M2 3h12v10H2zM2 6h12M5 9h3M5 11h6',
-  analytics:'M2 14h12M4 12V8M8 12V4M12 12V6'
+  analytics:'M2 14h12M4 12V8M8 12V4M12 12V6',
+  graph:'M8 8L3 3M8 8l5-5M8 8l5 5M8 8l-5 5M7 8a1 1 0 1 0 2 0 1 1 0 1 0-2 0'
 };
 export function Icon({name,size=16}:{name:IconName;size?:number}){
   const asset=official[name];
