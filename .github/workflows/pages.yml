@@ -96,7 +96,7 @@ jobs:
             echo "v1.0.0 already archived; do not move tag or overwrite assets."
             exit 0
           fi
-          existing="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/v1.0.0" --jq '.object.sha' 2>/dev/null || true)"
+          existing="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v1.0.0" --jq '.[] | select(.ref == "refs/tags/v1.0.0") | .object.sha')"
           if [ -n "$existing" ] && [ "$existing" != "$GITHUB_SHA" ]; then
             echo "::error::Existing tag points to a different revision; stop."
             exit 1
