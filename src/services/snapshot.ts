@@ -1,8 +1,11 @@
 import type {Snapshot} from '../core/contracts';
-export async function getSnapshot():Promise<Snapshot>{
-  const response=await fetch('./github-snapshot.json',{cache:'no-cache'});if(!response.ok)throw new Error('Snapshot unavailable');
-  const data:unknown=await response.json();
-  if(!data||typeof data!=='object'||!('entries' in data)||!Array.isArray(data.entries))throw new Error('Invalid snapshot');
-  const snapshot=data as Snapshot;
-  return {...snapshot,entries:snapshot.entries.filter(e=>e&&typeof e.repo==='string'&&['ok','stale','unavailable'].includes(e.status))};
+import {parseSnapshot} from '../core/snapshot';
+import {projects} from '../registry/apps';
+let pending:Promise<Snapshot>|null=null;
+export function getSnapshot():Promise<Snapshot>{
+ if(!pending)pending=fetch('./github-snapshot.json',{cache:'no-cache'}).then(async response=>{
+  if(!response.ok)throw Error('Snapshot unavailable');
+  return parseSnapshot(await response.json(),new Set(projects.flatMap(p=>p.repo?[p.repo]:[])));
+ }).catch(error=>{pending=null;throw error});
+ return pending;
 }

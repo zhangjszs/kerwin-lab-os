@@ -1,6 +1,28 @@
 import type {AppDefinition,ProjectDefinition} from '../core/contracts';
 import projectsData from './projects.json';
-export const projects: ProjectDefinition[] = projectsData;
+import type {ProjectMedia} from '../core/contracts';
+import {getProjectActions,isPublicHTTPS,resolveProjectEmbed,PUBLIC_OS_ORIGIN} from '../core/showcase';
+type RawProject=Omit<ProjectDefinition,'showcaseType'|'media'|'url'>&{showcaseType:string;media?:Omit<ProjectMedia,'kind'>&{kind:string}};
+export function parseProject(row:RawProject):ProjectDefinition{
+ const {showcaseType,media,...project}=row;
+ if(!['live-web','data-report','engineering-case'].includes(showcaseType))throw Error('Invalid showcase type: '+project.id);
+ if(!/^[a-z0-9-]+$/.test(project.id)||!/^[\w.-]+\/[\w.-]+$/.test(project.repo))throw Error('Invalid project ID or repository: '+project.id);
+ for(const url of [project.demoUrl,project.reportUrl,project.embedUrl,project.reference,media?.source])if(url!==undefined&&!isPublicHTTPS(url))throw Error('Invalid public project URL: '+project.id);
+ if(showcaseType==='live-web'&&!project.demoUrl)throw Error('Live website requires demoUrl: '+project.id);
+ if(showcaseType!=='data-report'&&project.reportUrl)throw Error('Report URL is only for data-report: '+project.id);
+ if(showcaseType==='engineering-case'&&(project.demoUrl||project.embedUrl))throw Error('Engineering case uses source-first delivery: '+project.id);
+ let normalized:ProjectMedia|undefined;
+ if(media){const {kind,...rest}=media;
+  if((kind!=='screenshot'&&kind!=='diagram')||!/^[a-z0-9-]+\.(png|jpg|jpeg|webp)$/.test(rest.file)||!rest.alt.trim()||!Number.isInteger(rest.width)||rest.width<=0||!Number.isInteger(rest.height)||rest.height<=0)throw Error('Invalid project media: '+project.id);
+  if(rest.captureText&&(showcaseType!=='live-web'||kind!=='screenshot'||rest.source!==project.demoUrl||rest.width!==1440||rest.height!==900))throw Error('Capture requires public live website: '+project.id);
+  normalized={...rest,kind};
+ }
+ const type=showcaseType as ProjectDefinition['showcaseType'];
+ const result:ProjectDefinition={...project,showcaseType:type,media:normalized,url:getProjectActions({...project,showcaseType:type})[0].href};
+ if(project.embedUrl&&!resolveProjectEmbed(result,PUBLIC_OS_ORIGIN))throw Error('Invalid independent embed origin: '+project.id);
+ return result;
+}
+export const projects:ProjectDefinition[]=projectsData.map(parseProject);
 export const apps: AppDefinition[] = [
   {id:'workbench',name:'Workbench',subtitle:'Engineering workspace',icon:'grid',color:'orange',mode:'native',width:880,height:710,dock:true},
   {id:'explorer',name:'Projects',subtitle:'Project Explorer',icon:'folder',color:'gold',mode:'native',width:800,height:550,dock:true},
@@ -14,6 +36,7 @@ export const appById = (id:string) => apps.find(a=>a.id===id);
 export function validateRegistry(){
   if(new Set(apps.map(a=>a.id)).size!==apps.length || new Set(projects.map(p=>p.id)).size!==projects.length) throw new Error('Duplicate registry ID');
   for(const a of apps){if(!/^[a-z0-9-]+$/.test(a.id)) throw new Error('Invalid app ID');if((a.mode==='embed'||a.mode==='external')&&(!a.url||new URL(a.url).protocol!=='https:'))throw new Error('Invalid external URL');}
-  for(const p of projects){if(p.appId&&!appById(p.appId))throw new Error('Unknown project app: '+p.appId);if(new URL(p.url).protocol!=='https:')throw new Error('Invalid project URL');}
+  for(const p of projects){if(p.appId&&!appById(p.appId))throw new Error('Unknown project app: '+p.appId);if(p.embedUrl&&(!p.appId||appById(p.appId)?.mode!=='embed'))throw Error('Embed opt-in requires registered embed app: '+p.id);}
+  for(const a of apps.filter(a=>a.mode==='embed'))if(!projects.some(p=>p.appId===a.id))throw Error('Missing project metadata for embed app: '+a.id);
 }
 validateRegistry();

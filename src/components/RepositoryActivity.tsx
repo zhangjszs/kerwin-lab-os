@@ -1,0 +1,23 @@
+import React from 'react';
+import type {Snapshot,SnapshotEntry} from '../core/contracts';
+import {getSnapshot} from '../services/snapshot';
+import {Icon} from '../design-system/Icon';
+
+export function useRepositorySnapshot(){
+ const [snapshot,setSnapshot]=React.useState<Snapshot|null>(null);
+ const [error,setError]=React.useState(false);
+ React.useEffect(()=>{let active=true;getSnapshot().then(s=>{if(active)setSnapshot(s)}).catch(()=>{if(active)setError(true)});return()=>{active=false}},[]);
+ return {snapshot,error};
+}
+export function RepositorySummary({repo,entry,loading=false}:{repo:string;entry?:SnapshotEntry;loading?:boolean}){
+ if(!entry||entry.status==='unavailable')return <p className="muted tiny">{loading?'Loading public repository data…':'Public repository data is unavailable.'}</p>;
+ return <div className="repository-summary">
+  <div className="repository-metrics">
+   {typeof entry.stars==='number'&&<span><strong>{entry.stars}</strong> stars</span>}
+   {entry.release&&<a href={'https://github.com/'+repo+'/releases/tag/'+encodeURIComponent(entry.release)} target="_blank" rel="noopener noreferrer">Release <strong>{entry.release}</strong> <Icon name="external" size={12}/></a>}
+   {entry.release===null&&<span>No published release reported</span>}
+  </div>
+  {entry.commit&&<a className="repository-commit" href={entry.commit.url} target="_blank" rel="noopener noreferrer"><Icon name="code" size={16}/><span><strong>{entry.commit.message.split('\n')[0]}</strong><small>{entry.commit.date.slice(0,10)} · {entry.commit.sha.slice(0,7)}</small></span><Icon name="external" size={12}/></a>}
+  <small className="muted snapshot-label">{entry.status==='stale'?'Cached snapshot':'Public GitHub snapshot'}{entry.fetchedAt?' · '+entry.fetchedAt.slice(0,10):''} · commits are not deployment evidence</small>
+ </div>
+}

@@ -5,20 +5,20 @@ import {searchWorkspace} from '../core/search';
 import {Icon} from '../design-system/Icon';
 import {AppIcon} from '../design-system/AppIcon';
 
-interface Props{query:string;onQuery:(query:string)=>void;onOpen:(id:string)=>void;onClose:()=>void}
-export function Launcher({query,onQuery,onOpen,onClose}:Props){
+interface Props{query:string;onQuery:(query:string)=>void;onOpen:(id:string)=>void;onProject:(id:string)=>void;onClose:()=>void}
+export function Launcher({query,onQuery,onOpen,onProject,onClose}:Props){
   const results=searchWorkspace(query,apps,projects);
   const openApp=(id:string)=>{onOpen(id);onClose()};
   const openProject=(project:ProjectDefinition)=>{
     if(project.appId){openApp(project.appId);return}
-    window.open(project.url,'_blank','noopener,noreferrer');onClose();
+    onProject(project.id);onClose();
   };
   return <div className="launcher-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}>
     <section className="launcher-panel" aria-label="Application launcher">
       <div className="section-title"><h2>Applications</h2><button className="icon-button" aria-label="Close launcher" onClick={onClose}><Icon name="close"/></button></div>
       <label className="search"><Icon name="search"/><input autoFocus aria-label="Search applications" placeholder="Search apps and projects…" value={query} onChange={e=>onQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.nativeEvent.isComposing){e.preventDefault();if(results.apps[0])openApp(results.apps[0].id);else if(results.projects[0])openProject(results.projects[0]);}}}/><kbd>Esc</kbd></label>
       {results.apps.length>0&&<div className="app-grid">{results.apps.map(a=><button key={a.id} onClick={()=>openApp(a.id)}><span className="dock-icon"><AppIcon name={a.icon}/></span><strong>{a.name}</strong><small>{a.subtitle}</small></button>)}</div>}
-      {results.projects.length>0&&<div className="launcher-projects"><h3>Projects</h3>{results.projects.map(p=><button key={p.id} className="launcher-project" onClick={()=>openProject(p)}><span className="project-icon"><AppIcon name={(p.appId&&appById(p.appId)?.icon)||'globe'}/></span><span><strong>{p.name}</strong><small>{p.subtitle}</small></span><Icon name={p.appId?'arrow':'external'} size={16}/></button>)}</div>}
+      {results.projects.length>0&&<div className="launcher-projects"><h3>Projects</h3>{results.projects.map(p=><button key={p.id} className="launcher-project" onClick={()=>openProject(p)}><span className="project-icon"><AppIcon name={(p.appId&&appById(p.appId)?.icon)||'globe'}/></span><span><strong>{p.name}</strong><small>{p.subtitle}</small></span><Icon name="arrow" size={16}/></button>)}</div>}
       {!results.apps.length&&!results.projects.length&&<p className="empty">No matching applications or projects.</p>}
       {query.trim()&&<p className="launcher-hint">Enter opens the first result · Esc closes search</p>}
     </section>

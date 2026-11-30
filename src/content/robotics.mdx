@@ -1,0 +1,13 @@
+# Reproducible robotics validation
+
+ROS 2 engineering is more than implementing perception or planning in isolation. Message contracts, deterministic inputs, command arbitration and regression evidence help establish how components interact.
+
+## Separate evidence levels
+
+- Software tests establish behavior under the inputs they exercise.
+- Closed-loop simulation can expose integration and safety-command failures.
+- Sensor-driven replay, hardware calibration and actual track operation require separate evidence.
+
+The ROS2-LTS-Final public project describes a workspace for perception, state estimation, planning and control, with closed-loop simulation and fault-injection tooling. This note summarizes the public architecture and does not claim real-vehicle validation.
+
+[Public ROS 2 workspace](https://github.com/zhangjszs/ROS2-LTS-Final) · [Personal project background](https://zhangjszs.github.io/about/)

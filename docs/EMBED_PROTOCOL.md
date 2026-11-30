@@ -7,3 +7,7 @@ Messages are JSON objects with `version: 1`. App → OS: `{type:'APP_READY',vers
 Host uses `sandbox="allow-scripts allow-same-origin"` only for cross-origin, trusted registered HTTPS apps; same-origin embeds are blocked. No top-level navigation, popups, forms or device permissions are granted. Each app must allow the OS origin in its own `frame-ancestors`/framing policy. Subdomains are distinct origins. No credentials, personal records or live trading controls are allowed. Deployment origin must be configured before enabling app-side bridge. `APP_READY` timeout signals unconfirmed bridge, not definitive frame failure. Standalone link is always available.
 
 PhysVis is linked but not modified. The existing live deployment's embed response and actual bridge are not verified in this checkout. Implement app-side contract in its own reviewed change if desired.
+
+## Link-first project integration (V0.3)
+
+See [PROJECT_SHOWCASE.md](PROJECT_SHOWCASE.md). The public URL is always the default. A registered embed app opens its project preview unless the project explicitly defines a separately reviewed embedUrl on an independent HTTPS origin. The production OS origin (including sibling GitHub Pages paths) and current runtime origin are both refused. Current registry entries do not opt in. Future optional embeds keep the existing sandbox, exact origin/source/version checks, eight-second readiness timeout and preview fallback with retry. No same-origin path whitelist.
