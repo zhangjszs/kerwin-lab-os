@@ -27,7 +27,7 @@ for(const id of notes){
  }
 }
 // Check literal calls and public project copy, not technical names/URLs.
-const allowed=new Set(keys);
+const allowed=new Set([...keys,'SimulationResult','Astro','GitHub Pages','Cloudflare Worker']); // invariant technical identifiers
 const check=(key,where)=>{if(!allowed.has(key))problems.push(where+': missing source message '+key)};
 async function walk(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const path=dir+'/'+entry.name;if(entry.isDirectory())await walk(path);else if(/\.tsx?$/.test(path)){const source=await read(path);for(const m of source.matchAll(/\bt\(\s*(["'])(.*?)\1\s*[,)]/g))check(m[2],path)}}}
 await walk('src');
