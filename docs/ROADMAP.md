@@ -13,7 +13,7 @@ Status is determined by the exact main SHA, CI, production manifest and archive,
 | V1.0.0 | Public Release | Archived |
 | V1.1.0 | Internationalization, nine locales | Pages verification passed at 3bd145b65a853326174d2fc148ff2abd7971a08b; no formal release found |
 | V1.1.1 | Boot Experience | Deployed and archived at aab53fb4caafc4901d6974196bdd3ec6747ccf56; owner acceptance separate |
-| V1.2.0 | Engineering Graph | Registry foundation in development; independent review required |
+| V1.2.0 | Engineering Graph | Implementation candidate; independent review and release gates pending |
 | V1.3.0 | Mission Control and Journey | Planned |
 | V1.4.0 | Virtual Files | Planned |
 | V1.5 | Lab Assistant | Deferred; no required paid API/backend |

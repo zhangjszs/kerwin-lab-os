@@ -98,3 +98,7 @@ The registry separates three presentation types from executable app mode. See [P
 ## V1.1 — Internationalization and startup
 
 Nine locales with lazy-loaded translations; V1.1.1 adds a first-visit, skippable startup view and Settings preferences. See [internationalization](docs/I18N.md), [boot design and acceptance](docs/V1.1.1.md) and [roadmap](docs/ROADMAP.md).
+
+## V1.2 — Engineering Graph
+
+The native Knowledge Graph aggregates public project, note, technology, resource and research relationships from existing sources. See [design and acceptance](docs/V1.2.md). Precise links: `?open=graph&node=project%3Aphysvis`, `?open=explorer&project=physvis`, `?open=notebook&note=physics`. The graph UI is lazy-loaded; no graph database or runtime API.
