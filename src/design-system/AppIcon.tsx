@@ -9,5 +9,42 @@ import settings from './yaru/settings.png';
 import globe from './yaru/globe.png';
 const artwork:Partial<Record<IconName,string>>={grid,folder,flask,note,terminal,settings,globe};
 export function AppIcon({name}:{name:IconName}){
+  if(name==='robotics'||name==='guidance'||name==='analytics')return <ProjectAppIcon name={name}/>;
   return <img className="app-icon" data-app-icon={name} src={artwork[name]??grid} width={96} height={96} alt="" aria-hidden="true" draggable={false}/>;
+}
+
+/** Original Yaru/Suru-inspired artwork. Inline geometry needs no image request,
+ * decoding, external font, or shared SVG IDs, including on the first launch. */
+function ProjectAppIcon({name}:{name:'robotics'|'guidance'|'analytics'}){
+ return <svg className="app-icon" data-app-icon={name} data-inline-project-icon="true" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true" focusable="false">
+  {name==='robotics'?<>
+    <rect x="9" y="10" width="78" height="80" rx="17" fill="#163d56"/>
+    <rect x="9" y="6" width="78" height="80" rx="17" fill="#246f94"/>
+    <path d="M17 23Q17 14 26 14H70Q79 14 79 23V37H17Z" fill="#328aad"/>
+    <path d="M29 40L35 28H61L67 40L76 48V66H20V48Z" fill="#f1f4f6"/>
+    <path d="M38 32H58L63 42H33Z" fill="#254359"/>
+    <path d="M22 58H74V66H22Z" fill="#b7cbd5"/>
+    <rect x="25" y="62" width="12" height="12" rx="3" fill="#182b39"/><rect x="59" y="62" width="12" height="12" rx="3" fill="#182b39"/>
+    <rect x="26" y="48" width="10" height="6" rx="2" fill="#f4a83b"/><rect x="60" y="48" width="10" height="6" rx="2" fill="#f4a83b"/>
+    <path d="M39 22Q48 14 57 22M44 25Q48 21 52 25" fill="none" stroke="#e2f6ff" strokeWidth="3" strokeLinecap="round"/>
+  </>:name==='guidance'?<>
+    <rect x="9" y="10" width="78" height="80" rx="17" fill="#944128"/>
+    <rect x="9" y="6" width="78" height="80" rx="17" fill="#d95b29"/>
+    <path d="M17 23Q17 14 26 14H70Q79 14 79 23V34H17Z" fill="#ec7946"/>
+    <rect x="20" y="24" width="56" height="48" rx="5" fill="#fff4e6"/>
+    <path d="M20 29Q20 24 25 24H71Q76 24 76 29V36H20Z" fill="#663c35"/>
+    <circle cx="27" cy="30" r="2" fill="#fff4e6"/><circle cx="34" cy="30" r="2" fill="#fff4e6"/>
+    <path d="M48 43L67 50L48 57L29 50Z" fill="#bf4e26"/>
+    <path d="M35 55V61Q48 69 61 61V55L48 60Z" fill="#7f382b"/>
+  </>:<>
+    <rect x="9" y="10" width="78" height="80" rx="17" fill="#4d356c"/>
+    <rect x="9" y="6" width="78" height="80" rx="17" fill="#7954a4"/>
+    <path d="M17 23Q17 14 26 14H70Q79 14 79 23V34H17Z" fill="#936cc0"/>
+    <rect x="19" y="22" width="58" height="50" rx="6" fill="#f5effb"/>
+    <path d="M28 62V33M28 62H69" fill="none" stroke="#a89bb8" strokeWidth="2" strokeLinecap="round"/>
+    <rect x="33" y="48" width="8" height="14" rx="1" fill="#a17ac5"/><rect x="45" y="40" width="8" height="22" rx="1" fill="#7852aa"/><rect x="57" y="31" width="8" height="31" rx="1" fill="#593b83"/>
+    <path d="M34 40L45 33L53 35L65 25" fill="none" stroke="#e66b38" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M61 25H65V29" fill="none" stroke="#e66b38" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+  </>}
+ </svg>;
 }

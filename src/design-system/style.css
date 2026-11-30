@@ -425,3 +425,9 @@ kbd { font: inherit; font-size: 11px; color: var(--muted); border: 1px solid var
 .mobile .overview-panel { padding:14px; }
 .mobile .workspace-grid { grid-template-columns:1fr; }
 .mobile .clock { padding:0 3px; }
+
+/* V0.6: empty cards are one native button, not nested click targets. */
+.empty-workspace { display:flex;flex-direction:column;width:100%;text-align:left;cursor:pointer; }
+.empty-workspace .overview-empty { display:grid;place-items:center;flex:1;width:100%;min-height:76px; }
+.empty-workspace:hover { border-color:var(--accent);background:var(--hover); }
+.empty-workspace .workspace-select:hover { background:transparent; }

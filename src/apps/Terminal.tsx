@@ -1,3 +1,4 @@
+import {APP_VERSION} from '../core/version';
 import React from 'react';
 import type {AppContext} from '../core/contracts';
 import {executeCommand} from '../core/commands';
@@ -23,5 +24,5 @@ export default class Terminal extends React.Component<AppContext,State>{
      return {input:next===n?draft:s.history[next],cursor:next===n?null:next,draft};
    });
  };
- render(){return <div className="terminal"><p className="term-muted">Kerwin Lab OS 0.4.0 — workspace terminal</p><p className="term-muted">Type <b>help</b> for supported commands. Use ↑ / ↓ for session history. This is not a real shell.</p>{this.state.lines.map((line,i)=><div key={i}><p><span className="prompt">guest@kerwin-lab</span>:<span className="term-path">~</span>$ {line.command}</p><p className="term-output">{line.output}</p></div>)}<form onSubmit={this.run}><label htmlFor="terminal-input"><span className="prompt">guest@kerwin-lab</span>:<span className="term-path">~</span>$</label><input id="terminal-input" autoComplete="off" spellCheck={false} value={this.state.input} onKeyDown={this.historyKey} onChange={e=>this.setState({input:e.target.value,cursor:null,draft:''})} aria-label="Terminal command"/></form></div>}
+ render(){return <div className="terminal"><p className="term-muted">Kerwin Lab OS {APP_VERSION} — workspace terminal</p><p className="term-muted">Type <b>help</b> for supported commands. Use ↑ / ↓ for session history. This is not a real shell.</p>{this.state.lines.map((line,i)=><div key={i}><p><span className="prompt">guest@kerwin-lab</span>:<span className="term-path">~</span>$ {line.command}</p><p className="term-output">{line.output}</p></div>)}<form onSubmit={this.run}><label htmlFor="terminal-input"><span className="prompt">guest@kerwin-lab</span>:<span className="term-path">~</span>$</label><input id="terminal-input" autoComplete="off" spellCheck={false} value={this.state.input} onKeyDown={this.historyKey} onChange={e=>this.setState({input:e.target.value,cursor:null,draft:''})} aria-label="Terminal command"/></form></div>}
 }

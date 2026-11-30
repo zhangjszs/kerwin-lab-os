@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import {test,expect} from '@playwright/test';
 test('desktop explorer, lifecycle, terminal, theme and docs',async({page})=>{
  await page.goto('/');await expect(page.getByRole('heading',{name:'Featured project'})).toBeVisible();
@@ -65,7 +66,7 @@ for(const width of [1440,390,320])test('Suru icons and opaque dock in both theme
  await page.goto('/');
  const os=page.locator('.os'),dock=page.getByRole('navigation',{name:'Application dock'});
  const trigger=page.getByRole('button',{name:'Quick settings',exact:true});
- const names=['grid','folder','flask','note','terminal','settings','globe','flask','globe','folder'];
+ const names=['grid','folder','flask','note','terminal','settings','globe','robotics','guidance','analytics'];
  for(const theme of ['Light','Dark']){
    await trigger.click();
    await page.getByRole('button',{name:'Yaru '+theme,exact:true}).click();
@@ -88,13 +89,15 @@ for(const width of [1440,390,320])test('Suru icons and opaque dock in both theme
    await expect(page.getByRole('button',{name:'Show applications'}).locator('[data-symbolic-icon="grid"][data-yaru-symbolic]')).toHaveCount(1);
    await page.getByRole('button',{name:'Show applications'}).click();
    const launcher=page.getByRole('region',{name:'Application launcher'});
-   const icons=launcher.locator('img[data-app-icon]');
+   const icons=launcher.locator('[data-app-icon]');
    await expect(icons).toHaveCount(10);
    for(let i=0;i<10;i++)await expect(icons.nth(i)).toHaveAttribute('data-app-icon',names[i]);
-   const dimensions=await page.locator('.dock img[data-app-icon],.app-grid img[data-app-icon],.window-title img[data-app-icon]').evaluateAll(async nodes=>Promise.all(nodes.map(async node=>{
-     const img=node as HTMLImageElement;await img.decode();
-     const b=img.getBoundingClientRect(),parent=img.parentElement!.getBoundingClientRect();
-     return {square:Math.abs(b.width-b.height)<1,positive:b.width>0,inside:b.left>=parent.left-1&&b.right<=parent.right+1&&b.top>=parent.top-1&&b.bottom<=parent.bottom+1,loaded:img.naturalWidth===96&&img.naturalHeight===96,local:img.src.startsWith('data:image/png')||new URL(img.src).origin===location.origin};
+   await expect(launcher.locator('svg[data-inline-project-icon]')).toHaveCount(3);
+   const dimensions=await page.locator('.dock [data-app-icon],.app-grid [data-app-icon],.window-title [data-app-icon]').evaluateAll(async nodes=>Promise.all(nodes.map(async node=>{
+     const img=node instanceof HTMLImageElement?node:null;if(img)await img.decode();
+     const b=node.getBoundingClientRect(),parent=node.parentElement!.getBoundingClientRect();
+     const inline=node instanceof SVGSVGElement&&node.getAttribute('viewBox')==='0 0 96 96'&&node.querySelectorAll('rect,path').length>0&&!node.querySelector('image,use');
+     return {square:Math.abs(b.width-b.height)<1,positive:b.width>0,inside:b.left>=parent.left-1&&b.right<=parent.right+1&&b.top>=parent.top-1&&b.bottom<=parent.bottom+1,loaded:img?img.naturalWidth===96&&img.naturalHeight===96:inline,local:img?img.src.startsWith('data:image/png')||new URL(img.src).origin===location.origin:inline};
    })));
    expect(dimensions.every(x=>x.square&&x.positive&&x.inside&&x.loaded&&x.local)).toBeTruthy();
    await expect(trigger.locator('[data-yaru-symbolic]')).toHaveCount(2);
@@ -326,4 +329,52 @@ test('V0.5 mobile project applications remain usable',async({page})=>{
  await page.locator('.app-grid').getByRole('button',{name:/Weibo Sentiment Analysis/}).click();
  await expect(page.locator('#window-weibo')).toBeVisible();await expect(page.locator('#window-ros2')).toBeHidden();
  await expect(page.locator('iframe')).toHaveCount(0);
+});
+
+test('V0.6 version surfaces all use the package manifest',async({page})=>{
+ await page.goto('/');const version=JSON.parse(readFileSync('package.json','utf8')).version as string;
+ await expect(page.locator('#window-workbench .app-footer')).toContainText('Kerwin Lab OS · '+version);
+ await page.getByRole('button',{name:'Launch Settings',exact:true}).click();
+ await expect(page.locator('#window-settings .settings-info')).toContainText('Kerwin Lab OS '+version);
+ await page.getByRole('button',{name:'Launch Terminal',exact:true}).click();
+ const terminal=page.locator('#window-terminal');
+ await expect(terminal.locator('.term-muted').first()).toContainText('Kerwin Lab OS '+version);
+ const input=terminal.getByRole('textbox',{name:'Terminal command'});
+ await input.fill('about');await input.press('Enter');
+ await expect(terminal.locator('.term-output')).toContainText('Kerwin Lab OS v'+version);
+});
+for(const width of [1440,390])test('V0.6 empty workspace body and keyboard switch at '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});await page.goto('/');
+ await expect(page.locator('#window-workbench')).toBeVisible();
+ const activities=page.getByRole('button',{name:'Activities',exact:true});
+ const overview=page.getByRole('region',{name:'Activities overview'});
+ await activities.click();
+ const empty2=overview.getByRole('button',{name:/Workspace 2/});
+ await expect(empty2).toContainText('Empty workspace');await empty2.getByText('Empty workspace').click();
+ await expect(overview).toHaveCount(0);await expect(page.locator('#window-workbench')).toBeHidden();
+ await page.getByRole('button',{name:'Launch Terminal',exact:true}).click();
+ await expect(page.locator('#window-terminal')).toHaveAttribute('data-workspace','2');
+ await activities.click();const empty3=overview.getByRole('button',{name:/Workspace 3/});
+ await empty3.focus();await empty3.press('Enter');
+ await expect(overview).toHaveCount(0);await expect(page.locator('#window-terminal')).toBeHidden();
+ await activities.click();await overview.getByRole('button',{name:'Activate Workbench'}).click();
+ await expect(page.locator('#window-workbench')).toBeVisible();
+ await expect(page.locator('#window-workbench')).toHaveAttribute('data-workspace','1');
+});
+test('V0.6 pinned project icons stay distinct and inline after reload',async({page})=>{
+ await page.goto('/?open=ros2');await expect(page.locator('#window-ros2')).toBeVisible();
+ const projects=[['ROS2-LTS-Final','robotics'],['Guidance Astro','guidance'],['Weibo Sentiment Analysis','analytics']];
+ for(const [name,icon] of projects){
+  await page.getByRole('button',{name:'Show applications'}).click();
+  const item=page.locator('.app-grid').getByRole('button',{name:new RegExp(name)});
+  await expect(item.locator('svg[data-app-icon="'+icon+'"]')).toBeVisible();
+  await item.click({button:'right'});await page.getByRole('menuitem',{name:'Pin to Dock'}).click();
+  await page.keyboard.press('Escape');
+ }
+ await page.reload();
+ for(const [name,icon] of projects){
+  const dock=page.getByRole('button',{name:'Launch '+name,exact:true});
+  await expect(dock.locator('svg[data-app-icon="'+icon+'"][data-inline-project-icon]')).toBeVisible();
+  await expect(dock.locator('img')).toHaveCount(0);
+ }
 });

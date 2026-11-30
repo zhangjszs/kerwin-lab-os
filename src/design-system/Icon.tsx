@@ -34,7 +34,10 @@ const paths:Record<IconName,string>={
   globe:'M14 8A6 6 0 1 1 2 8a6 6 0 1 1 12 0M2 8h12M8 2c-3 3-3 9 0 12M8 2c3 3 3 9 0 12',
   clock:'M14 8A6 6 0 1 1 2 8a6 6 0 1 1 12 0M8 4v4l3 1.5',
   check:'M3 8l3 3 7-7',
-  maximize:'M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4'
+  maximize:'M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4',
+  robotics:'M3 10l2-5h6l2 5v3H3zM5 13v1M11 13v1M3 10h10M6 8h4',
+  guidance:'M2 3h12v10H2zM2 6h12M5 9h3M5 11h6',
+  analytics:'M2 14h12M4 12V8M8 12V4M12 12V6'
 };
 export function Icon({name,size=16}:{name:IconName;size?:number}){
   const asset=official[name];

@@ -1,4 +1,4 @@
-import type {AppDefinition,ProjectDefinition} from '../core/contracts';
+import type {AppDefinition,ProjectDefinition,IconName} from '../core/contracts';
 import projectsData from './projects.json';
 import type {ProjectMedia} from '../core/contracts';
 import {getProjectActions,isPublicHTTPS,resolveProjectEmbed,PUBLIC_OS_ORIGIN} from '../core/showcase';
@@ -23,6 +23,7 @@ export function parseProject(row:RawProject):ProjectDefinition{
  return result;
 }
 export const projects:ProjectDefinition[]=projectsData.map(parseProject);
+const projectAppIcons:Partial<Record<string,IconName>>={ros2:'robotics',guidance:'guidance',weibo:'analytics'};
 export const apps: AppDefinition[] = [
   {id:'workbench',name:'Workbench',subtitle:'Engineering workspace',icon:'grid',color:'orange',mode:'native',width:880,height:710,dock:true},
   {id:'explorer',name:'Projects',subtitle:'Project Explorer',icon:'folder',color:'gold',mode:'native',width:800,height:550,dock:true},
@@ -31,7 +32,7 @@ export const apps: AppDefinition[] = [
   {id:'terminal',name:'Terminal',subtitle:'Workspace commands',icon:'terminal',color:'dark',mode:'native',width:640,height:380,dock:true},
   {id:'settings',name:'Settings',subtitle:'Appearance & system',icon:'settings',color:'grey',mode:'native',width:570,height:470,dock:true},
   {id:'homepage',name:'Homepage',subtitle:'Original personal website',icon:'globe',color:'blue',mode:'external',width:640,height:480,url:'https://zhangjszs.github.io/'},
-  ...projects.filter(p=>p.appId&&p.appId!=='physvis').map((p):AppDefinition=>({id:p.appId!,name:p.name,subtitle:p.subtitle,icon:p.category==='Robotics'?'flask':p.category==='Data'?'folder':'globe',color:p.color,mode:'project',width:920,height:680}))
+  ...projects.filter(p=>p.appId&&p.appId!=='physvis').map((p):AppDefinition=>({id:p.appId!,name:p.name,subtitle:p.subtitle,icon:projectAppIcons[p.appId!]??(p.category==='Robotics'?'flask':p.category==='Data'?'folder':'globe'),color:p.color,mode:'project',width:920,height:680}))
 ];
 export const appById = (id:string) => apps.find(a=>a.id===id);
 export function validateRegistry(){
