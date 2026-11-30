@@ -73,9 +73,12 @@ jobs:
         with:
           node-version: '22'
       - run: npm run verify:release
-  archive-v1:
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verify:browser
+  archive-release:
     needs: [build, verify]
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && needs.build.outputs.version == '1.0.0'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (needs.build.outputs.version == '1.0.0' || needs.build.outputs.version == '1.1.1')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -90,17 +93,24 @@ jobs:
       - name: Archive verified public release
         env:
           GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.build.outputs.version }}
         run: |
           set -euo pipefail
-          if gh release view v1.0.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "v1.0.0 already archived; do not move tag or overwrite assets."
+          case "$VERSION" in
+            1.0.0) title="Kerwin Lab OS v1.0.0 — Public Release" ;;
+            1.1.1) title="Kerwin Lab OS v1.1.1 — Boot Experience" ;;
+            *) echo "::error::Unapproved release version"; exit 1 ;;
+          esac
+          tag="v$VERSION"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "$tag already archived; do not move tag or overwrite assets."
             exit 0
           fi
-          existing="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/v1.0.0" --jq '.[] | select(.ref == "refs/tags/v1.0.0") | .object.sha')"
+          existing="$(gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/$tag" --jq '.[] | select(.ref == "refs/tags/'"$tag"'") | .object.sha')"
           if [ -n "$existing" ] && [ "$existing" != "$GITHUB_SHA" ]; then
             echo "::error::Existing tag points to a different revision; stop."
             exit 1
           fi
-          jq -e --arg sha "$GITHUB_SHA" '.version=="1.0.0" and .commit==$sha' release-evidence/release.json
-          gh release create v1.0.0 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Kerwin Lab OS v1.0.0 — Public Release" --notes-file CHANGELOG.md --latest \
+          jq -e --arg sha "$GITHUB_SHA" --arg version "$VERSION" '.version==$version and .commit==$sha' release-evidence/release.json
+          gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$title" --notes-file CHANGELOG.md --latest \
             release-evidence/social/yaru-light.png release-evidence/social/yaru-dark.png release-evidence/social/og-cover.png release-evidence/release.json
