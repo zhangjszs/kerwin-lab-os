@@ -9,8 +9,7 @@ import {AppIcon} from '../design-system/AppIcon';
 interface Props{query:string;onQuery:(query:string)=>void;onOpen:(id:string)=>void;onProject:(id:string)=>void;onClose:()=>void;onAppMenu:(e:React.MouseEvent,id:string)=>void}
 export function Launcher({query,onQuery,onOpen,onProject,onClose,onAppMenu}:Props){
  const {t}=useLanguage();
-  const indexed=searchWorkspace(query,apps.map(a=>({...a,name:a.name+' '+t(a.name),subtitle:a.subtitle+' '+t(a.subtitle)})),projects.map(p=>({...p,name:p.name+' '+t(p.name),subtitle:p.subtitle+' '+t(p.subtitle),description:p.description+' '+t(p.description)})));
-  const results={apps:indexed.apps.map(a=>appById(a.id)!),projects:indexed.projects.map(p=>projects.find(item=>item.id===p.id)!)};
+  const results=searchWorkspace(query,apps,projects,t);
   const openApp=(id:string)=>{onOpen(id);onClose()};
   const openProject=(project:ProjectDefinition)=>{
     if(project.appId&&appById(project.appId)?.mode==='embed'){openApp(project.appId);return}
