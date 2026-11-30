@@ -273,5 +273,13 @@
   "Language could not be loaded. Try again.": "語言載入失敗，請重試。",
   "This article is shown in English because a translation is not yet available.": "該筆記暫未提供此語言的譯文，當前顯示英文。",
   "Wallpaper {name}": "壁紙 {name}",
-  "Language is loading…": "正在載入語言…"
+  "Language is loading…": "正在載入語言…",
+  "Startup animation": "啟動動畫",
+  "Startup style": "啟動風格",
+  "Verbose": "詳細模式",
+  "Skip startup": "略過啟動",
+  "Starting workspace…": "正在啟動工作區…",
+  "Initializing desktop": "初始化桌面",
+  "Resolving language": "解析語言設定",
+  "Loading initial application": "載入初始應用程式"
 }

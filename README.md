@@ -94,3 +94,7 @@ The registry separates three presentation types from executable app mode. See [P
 - Public release identity, share metadata, favicon, actual browser screenshots and immutable GitHub release archive.
 - Public content verification, fail-closed snapshot cache, default-deny frame CSP and production revision verification.
 - See [V1.0 baseline](docs/V1.0.md) and [complete changelog](CHANGELOG.md).
+
+## V1.1 — Internationalization and startup
+
+Nine locales with lazy-loaded translations; V1.1.1 adds a first-visit, skippable startup view and Settings preferences. See [internationalization](docs/I18N.md), [boot design and acceptance](docs/V1.1.1.md) and [roadmap](docs/ROADMAP.md).

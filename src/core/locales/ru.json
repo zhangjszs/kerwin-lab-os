@@ -273,5 +273,13 @@
   "Language could not be loaded. Try again.": "Не удалось загрузить язык. Повторите попытку.",
   "This article is shown in English because a translation is not yet available.": "Статья показана на английском, так как перевод пока недоступен.",
   "Wallpaper {name}": "Обои {name}",
-  "Language is loading…": "Загрузка языка…"
+  "Language is loading…": "Загрузка языка…",
+  "Startup animation": "Анимация запуска",
+  "Startup style": "Стиль запуска",
+  "Verbose": "Подробный режим",
+  "Skip startup": "Пропустить запуск",
+  "Starting workspace…": "Запуск рабочего пространства…",
+  "Initializing desktop": "Инициализация рабочего стола",
+  "Resolving language": "Определение языка",
+  "Loading initial application": "Загрузка первого приложения"
 }

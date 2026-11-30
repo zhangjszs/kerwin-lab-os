@@ -273,5 +273,13 @@
   "Language could not be loaded. Try again.": "语言加载失败，请重试。",
   "This article is shown in English because a translation is not yet available.": "该笔记暂未提供此语言的译文，当前显示英文。",
   "Wallpaper {name}": "壁纸 {name}",
-  "Language is loading…": "正在加载语言…"
+  "Language is loading…": "正在加载语言…",
+  "Startup animation": "启动动画",
+  "Startup style": "启动风格",
+  "Verbose": "详细模式",
+  "Skip startup": "跳过启动",
+  "Starting workspace…": "正在启动工作区…",
+  "Initializing desktop": "初始化桌面",
+  "Resolving language": "解析语言设置",
+  "Loading initial application": "加载初始应用"
 }

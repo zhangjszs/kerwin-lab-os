@@ -1,0 +1,14 @@
+.boot-screen{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;box-sizing:border-box;background:#24121e;color:#fff;padding:24px;font-family:Ubuntu,system-ui,sans-serif}
+.boot-screen::backdrop{background:#24121e}
+.boot-screen[open]{display:grid;place-items:center}
+.boot-inner{display:grid;justify-items:center;gap:24px;width:min(100%,480px);text-align:center}
+.boot-brand{display:grid;justify-items:center;gap:12px;font-size:clamp(24px,5vw,34px)}
+.boot-mark{display:grid;place-items:center;width:68px;height:68px;background:#e95420;border-radius:20px;color:white;font-weight:700;font-size:44px}
+.boot-progress{display:flex;align-items:center;justify-content:center;gap:12px}
+.boot-spinner{width:20px;height:20px;border:3px solid #ffffff50;border-top-color:#e95420;border-radius:50%;animation:lab-boot-spin .8s linear infinite}
+.boot-log{width:100%;box-sizing:border-box;text-align:start;list-style:none;margin:0;padding:16px;border:1px solid #ffffff35;border-radius:8px;background:#171018;font-family:"Ubuntu Mono",monospace;overflow-wrap:anywhere}
+.boot-log li::before{content:"> ";color:#ff9e79}
+.boot-skip{padding:9px 18px;border:1px solid #ffffff80;border-radius:6px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+.boot-skip:focus-visible{outline:2px solid #ffad90;outline-offset:4px}
+@keyframes lab-boot-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.boot-spinner{animation:none}}

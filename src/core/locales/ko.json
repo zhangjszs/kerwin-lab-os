@@ -273,5 +273,13 @@
   "Language could not be loaded. Try again.": "언어를 불러올 수 없습니다. 다시 시도하세요.",
   "This article is shown in English because a translation is not yet available.": "아직 이 언어의 번역이 없어 영어로 표시합니다.",
   "Wallpaper {name}": "배경 화면 {name}",
-  "Language is loading…": "언어 불러오는 중…"
+  "Language is loading…": "언어 불러오는 중…",
+  "Startup animation": "시작 애니메이션",
+  "Startup style": "시작 스타일",
+  "Verbose": "상세 모드",
+  "Skip startup": "시작 화면 건너뛰기",
+  "Starting workspace…": "작업 공간 시작 중…",
+  "Initializing desktop": "데스크톱 초기화 중",
+  "Resolving language": "언어 설정 확인 중",
+  "Loading initial application": "첫 앱 불러오는 중"
 }
