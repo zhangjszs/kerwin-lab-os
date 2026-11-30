@@ -1,0 +1,57 @@
+/* Ubuntu-inspired design tokens. Light is the default; dark is opt-in.
+   Accent fill uses dark text for WCAG AA contrast, rather than white on orange. */
+:root {
+  --font-ui: Ubuntu, system-ui, -apple-system, "PingFang SC", "Noto Sans SC", sans-serif;
+  --font-mono: "Ubuntu Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  --accent: #E95420;
+  --accent-hover: #D34615;
+  --accent-on: #131313;
+  --accent-on-hover: #000000;
+  --top: #131313;
+  --dock: #1D1D1D;
+  --chrome-text: #FFFFFF;
+  --chrome-hover: rgba(255,255,255,.12);
+  --top-height: 32px;
+  --dock-width: 70px;
+  --mobile-dock-height: 68px;
+  --window-radius: 12px;
+  --popover-radius: 16px;
+  --control-radius: 8px;
+  --term: #242424;
+}
+.os {
+  color-scheme: light;
+  --bg: #FAFAFA;
+  --panel: #FFFFFF;
+  --elevated: #F6F5F4;
+  --bar: #EBEBEB;
+  --bar-inactive: #F3F2F1;
+  --text: #2E2E2E;
+  --muted: #666666;
+  --line: rgba(0,0,0,.10);
+  --line-strong: rgba(0,0,0,.20);
+  --hover: rgba(0,0,0,.055);
+  --selected: #FCE8E1;
+  --accent-text: #A33610;
+  --shadow: 0 2px 7px rgba(0,0,0,.12),0 12px 32px rgba(0,0,0,.19);
+  --shadow-active: 0 3px 12px rgba(0,0,0,.16),0 18px 48px rgba(0,0,0,.24);
+  --wallpaper-brightness: 1;
+}
+.os.theme-dark {
+  color-scheme: dark;
+  --bg: #242424;
+  --panel: #2C2C2C;
+  --elevated: #303030;
+  --bar: #303030;
+  --bar-inactive: #292929;
+  --text: #F2F2F2;
+  --muted: #A6A6A6;
+  --line: rgba(255,255,255,.08);
+  --line-strong: rgba(255,255,255,.17);
+  --hover: rgba(255,255,255,.075);
+  --selected: #493128;
+  --accent-text: #FFAE91;
+  --shadow: 0 2px 8px rgba(0,0,0,.28),0 12px 32px rgba(0,0,0,.26);
+  --shadow-active: 0 4px 14px rgba(0,0,0,.36),0 18px 48px rgba(0,0,0,.34);
+  --wallpaper-brightness: .72;
+}
