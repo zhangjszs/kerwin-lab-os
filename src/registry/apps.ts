@@ -1,6 +1,10 @@
 import type {AppDefinition,ProjectDefinition} from '../core/contracts';
 import projectsData from './projects.json';
-export const projects: ProjectDefinition[] = projectsData;
+export const projects: ProjectDefinition[] = projectsData.map(({status,cover,...project}):ProjectDefinition=>{
+  if(status!==undefined&&status!=='demo'&&status!=='source')throw new Error('Invalid project status: '+project.id);
+  if(cover!==undefined&&cover!=='physvis-overview')throw new Error('Invalid project cover: '+project.id);
+  return {...project,status,cover};
+});
 export const apps: AppDefinition[] = [
   {id:'workbench',name:'Workbench',subtitle:'Engineering workspace',icon:'grid',color:'orange',mode:'native',width:880,height:710,dock:true},
   {id:'explorer',name:'Projects',subtitle:'Project Explorer',icon:'folder',color:'gold',mode:'native',width:800,height:550,dock:true},
