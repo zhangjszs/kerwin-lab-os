@@ -8,7 +8,7 @@ export const profile={
   {title:'Data & engineering tools',description:'Data analysis workflows, public technical documentation and software verification.',tags:['Python','Web','CI']}
  ],
  background:[
-  {title:'Computer science & technology',detail:'Academic background; no degree or graduation date is asserted.'},
+  {title:'Computer science & technology',detail:'Computer science background with an interest in practical robotics and software engineering.'},
   {title:'FSAC autonomous-vehicle projects',detail:'Team project participation, workspace integration and simulation verification.'}
  ],
  about:'https://zhangjszs.github.io/about/',

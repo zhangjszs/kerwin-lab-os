@@ -15,3 +15,7 @@ Add a source-only project with id, name, subtitle, description, category, tags, 
 Use HTTPS links in new tabs with noopener noreferrer, no disabled demo buttons. App-side embedding is separately reviewed, off by default, and requires an independent origin and v1 bridge; see EMBED_PROTOCOL.md. A public repository link does not assert deployment or hardware validation. Snapshots retain public-repository allowlist and visibility checks.
 
 Run npm test, npm run build, npm run test:e2e before merging. Test three types, all five entries, source-only and optional report/demo branches, theme contrast and mobile geometry. Verify actual external URLs and screenshot provenance; browser tests cannot guarantee future availability of an external site.
+
+## 1.x baseline
+
+The five current public projects and their evidence are audited in [V1.0.md](V1.0.md). All external destinations use reviewed HTTPS links with explicit new-tab isolation (public email is a mailto link). No empty app entries or invented results. The three local project apps use ProjectPreview; direct query links preserve the same project URL and share a static portfolio-level social card. Cached repository metrics are published only after public visibility is re-confirmed and cached fields are allowlisted. Runtime rendering accepts only registered snapshot fields; no HTML or remote scripts from project metadata.

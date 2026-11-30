@@ -1,6 +1,14 @@
 # Kerwin Lab OS
 
-Ubuntu/GNOME-inspired personal engineering workspace. A lightweight desktop shell with separate application and project registries. PhysVis stays in its own GitHub repository and deployment.
+A public, Ubuntu/GNOME-inspired engineering desktop by Kerwin Zhang. Explore robotics, scientific visualization, data analysis and technical notes in a lightweight, interactive workspace.
+
+**[Launch Lab OS](https://zhangjszs.github.io/kerwin-lab-os/)** · [PhysVis](https://zhangjszs.github.io/kerwin-lab-os/?open=physvis) · [ROS2](https://zhangjszs.github.io/kerwin-lab-os/?open=ros2) · [Engineering notes](https://zhangjszs.github.io/kerwin-lab-os/?open=notebook) · [Changelog](CHANGELOG.md)
+
+| Yaru Light | Yaru Dark |
+|---|---|
+| ![Actual Lab OS desktop in Yaru Light](https://zhangjszs.github.io/kerwin-lab-os/social/yaru-light.png) | ![Actual Lab OS desktop in Yaru Dark](https://zhangjszs.github.io/kerwin-lab-os/social/yaru-dark.png) |
+
+Screenshots are generated from the real production build by Chromium. The formal release archives them as well.
 
 ## Run locally
 
@@ -12,6 +20,7 @@ npm run dev
 npm test
 npm run build
 npx playwright install chromium
+npm run capture:release
 npm run test:e2e
 ```
 
@@ -21,7 +30,7 @@ npm run test:e2e
 
 - Top bar, Ubuntu-like dock, original SVG wallpaper, launcher and Ctrl/Cmd+K.
 - Single-instance windows with focus stacking, mouse drag/resize, minimize/restore, maximize and close. Mobile uses one visible app, with other windows retained until closed.
-- Workbench, searchable Projects, one MDX architecture note, a limited local command interpreter, theme settings persisted in localStorage.
+- Workbench, five documented projects, three searchable MDX notes, a limited local command interpreter, theme settings persisted in localStorage.
 - Independent PhysVis embed adapter with direct fallback, explicit bridge status, source/origin/version checks. External site integration remains opt-in; no remote app code was changed.
 - Public repository snapshot generator and GitHub Actions CI/build artifact workflows. Configure `SNAPSHOT_PREVIOUS_URL` to reuse the previous deployed snapshot when a fetch fails. GitHub Pages deployment runs after all checks on main, scheduled daily, or manually. Select GitHub Actions under Settings → Pages → Source once. The expected project URL is https://zhangjszs.github.io/kerwin-lab-os/.
 
@@ -29,11 +38,11 @@ npm run test:e2e
 
 `registry → core contracts / runtime → shell + apps + adapters`; apps call `AppContext`, not internal window state. Project metadata is separate from launchable applications. A TypeScript pure reducer owns desktop transitions; Zustand is deferred, because v0.1 needs no shared state beyond this boundary. MDX compiles at build time, no remote script evaluation. `docs/EMBED_PROTOCOL.md` documents the three-event protocol.
 
-## Initial delivery caveats
+## Public release & verification
 
-The authoring environment did not have npm registry access, so dependencies and a lockfile could not be installed/generated there. The real Vite/React 18/MDX production build, full TypeScript checking, hosted CI and live embed are pending. A local browser smoke test can use the environment's preinstalled React runtime and transpiled source; it is not production-build evidence. Generate and commit the dependency lockfile on a network-enabled machine, then switch CI to `npm ci`.
+The V0.6 baseline passed hosted CI and Pages; V1.0 adds public-release checks. The source manifest is the runtime version authority. [Deployment revision](https://zhangjszs.github.io/kerwin-lab-os/release.json) identifies the deployed build. CI runs unit tests, production build, browser capture and E2E tests. Pages verifies the exact published revision and PNG hashes before release archiving. External project demos, mail delivery and social-platform previews are independent acceptance boundaries. GitHub Pages is the reference host; other static hosts may have different response-header policies.
 
-Only the public PhysVis and original homepage entries are registered. No other projects or metrics are invented. The initial snapshot is explicitly unavailable until the first successful fetch.
+The project currently uses npm install with pinned direct dependencies; transitive lockfile and npm ci migration remain follow-up work. See [V1.0 acceptance and boundaries](docs/V1.0.md), [project showcase](docs/PROJECT_SHOWCASE.md) and [embed protocol](docs/EMBED_PROTOCOL.md).
 
 ## Icon artwork
 
@@ -79,3 +88,9 @@ The registry separates three presentation types from executable app mode. See [P
 - Three original, locally inlined Yaru/Suru-inspired project icons distinguish robotics, Guidance and data analytics. The seven existing official Yaru assets stay unchanged.
 - Entire empty Activities cards are native workspace-switch buttons; occupied cards preserve window actions.
 - See [V0.6 scope and acceptance](docs/V0.6.md). The manifest is the release version authority; release is not complete until Pages deployment succeeds and the online version is checked.
+
+## V1.0 — Public Release
+
+- Public release identity, share metadata, favicon, actual browser screenshots and immutable GitHub release archive.
+- Public content verification, fail-closed snapshot cache, default-deny frame CSP and production revision verification.
+- See [V1.0 baseline](docs/V1.0.md) and [complete changelog](CHANGELOG.md).

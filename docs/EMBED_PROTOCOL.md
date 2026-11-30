@@ -15,3 +15,7 @@ See [PROJECT_SHOWCASE.md](PROJECT_SHOWCASE.md). The public URL is always the def
 ## App-side SDK (V0.5)
 
 See [APP_SDK.md](APP_SDK.md) for the dependency-free reference implementation. Protocol version, message types, host security policy, timeout and fallback remain unchanged. The SDK must be copied into the independent application's own reviewed source tree; no dynamic remote script loading or origin inference. SDK availability is not evidence of a live bridge.
+
+## 1.x security baseline
+
+V1.0 has no enabled embeds. The host HTML meta CSP and optional Cloudflare `_headers` both set `frame-src 'none'`; GitHub Pages does not implement arbitrary `_headers`, so only supported meta directives are enforced on Pages. The Cloudflare header separately denies framing of the host. Any future embed opt-in needs an independent reviewed HTTPS origin, explicit CSP allowlist change and actual source/origin/version handshake validation. Do not weaken CSP to same-origin or wildcard frames. SDK v1 remains unchanged; public release is not proof that any external bridge is live.

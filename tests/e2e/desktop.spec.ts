@@ -378,3 +378,28 @@ test('V0.6 pinned project icons stay distinct and inline after reload',async({pa
   await expect(dock.locator('img')).toHaveCount(0);
  }
 });
+
+test('V1.0 static share metadata and restrictive CSP survive direct links',async({page,request})=>{
+ for(const route of ['/','/?open=physvis','/?open=ros2','/?open=notebook']){
+  const res=await request.get(route);expect(res.ok()).toBeTruthy();
+  const html=await res.text();expect(html).toContain('Kerwin Lab OS — Engineering Workspace');
+  expect(html).toContain('property="og:image" content="https://zhangjszs.github.io/kerwin-lab-os/social/og-cover.png');
+  expect(html).toContain('name="twitter:card" content="summary_large_image"');
+  expect(html).toContain("frame-src 'none'");expect(html).toContain("script-src 'self'");
+ }
+ await page.goto('/?open=physvis');await expect(page.locator('#window-physvis .project-preview')).toBeVisible();
+ await expect(page.locator('iframe')).toHaveCount(0);
+ await expect(page.locator('link[rel=icon]')).toHaveAttribute('href',/favicon\.svg/);
+ const links=await page.locator('a[href^="https://"]').evaluateAll(nodes=>nodes.every(a=>a.getAttribute('target')==='_blank'&&a.getAttribute('rel')?.split(/\s+/).includes('noopener')&&a.getAttribute('rel')?.split(/\s+/).includes('noreferrer')));
+ expect(links).toBeTruthy();
+});
+test('V1.0 generated screenshots are real PNG assets tied to the manifest',async({request})=>{
+ const meta=await request.get('/release.json');expect(meta.ok()).toBeTruthy();
+ const manifest=await meta.json();const version=JSON.parse(readFileSync('package.json','utf8')).version;
+ expect(manifest.version).toBe(version);
+ for(const [path,w,h] of [['social/yaru-light.png',1440,900],['social/yaru-dark.png',1440,900],['social/og-cover.png',1200,630]] as const){
+  const res=await request.get('/'+path);expect(res.ok()).toBeTruthy();const data=await res.body();
+  expect(data.subarray(0,8).toString('hex')).toBe('89504e470d0a1a0a');expect(data.readUInt32BE(16)).toBe(w);expect(data.readUInt32BE(20)).toBe(h);
+  expect(manifest.files[path].sha256).toMatch(/^[a-f0-9]{64}$/);
+ }
+});
