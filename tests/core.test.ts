@@ -15,7 +15,7 @@ import {decodeLayout,encodeLayout} from '../src/core/layout';
 import {searchWorkspace} from '../src/core/search';
 import {apps,projects} from '../src/registry/apps';
 test('search supports IDs, names, tags and project metadata',()=>{
- assert.equal(searchWorkspace('',apps,projects).apps.length,7);
+ assert.equal(searchWorkspace('',apps,projects).apps.length,10);
  assert.equal(searchWorkspace('',apps,projects).projects.length,0);
  assert.equal(searchWorkspace('physvis',apps,projects).apps[0].id,'physvis');
  assert.equal(searchWorkspace('three.js',apps,projects).projects[0].id,'physvis');
@@ -71,4 +71,16 @@ test('workspace layout migration, snap and cycle semantics',()=>{
  s=moveWindow(s,'explorer',2);s=snapWindow(s,'explorer','left',v);
  const decoded=decodeLayout(encodeLayout(s),new Set(['workbench','explorer']),v)!;assert.equal(currentWorkspace(decoded),2);assert.equal(decoded.active,'explorer');assert.equal(decoded.windows[1].snap,'left');
  const old=decodeLayout(JSON.stringify({version:1,active:'workbench',windows:[{...s.windows[0],workspace:undefined}]}),new Set(['workbench']),v)!;assert.equal(currentWorkspace(old),0);assert.equal(old.active,'workbench');
+});
+
+test('V0.5 project app registration preserves public preview delivery',()=>{
+ for(const id of ['ros2','guidance','weibo']){
+  const a=appById(id)!;const p=projects.find(p=>p.id===id)!;
+  assert.equal(a.mode,'project');assert.equal(a.dock,undefined);assert.equal(a.id,p.appId);
+  assert.equal(p.embedUrl,undefined);assert.equal(a.url,undefined);
+  assert.equal(executeCommand('open '+id).open,id);
+  let s=openWindow(initialDesktop,a,v);s=openWindow(s,a,v);assert.equal(s.windows.length,1);
+ }
+ assert.equal(appById('physvis')?.mode,'embed');assert.equal(appById('homepage')?.mode,'external');
+ validateRegistry();
 });

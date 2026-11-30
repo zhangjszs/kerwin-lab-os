@@ -11,3 +11,7 @@ PhysVis is linked but not modified. The existing live deployment's embed respons
 ## Link-first project integration (V0.3)
 
 See [PROJECT_SHOWCASE.md](PROJECT_SHOWCASE.md). The public URL is always the default. A registered embed app opens its project preview unless the project explicitly defines a separately reviewed embedUrl on an independent HTTPS origin. The production OS origin (including sibling GitHub Pages paths) and current runtime origin are both refused. Current registry entries do not opt in. Future optional embeds keep the existing sandbox, exact origin/source/version checks, eight-second readiness timeout and preview fallback with retry. No same-origin path whitelist.
+
+## App-side SDK (V0.5)
+
+See [APP_SDK.md](APP_SDK.md) for the dependency-free reference implementation. Protocol version, message types, host security policy, timeout and fallback remain unchanged. The SDK must be copied into the independent application's own reviewed source tree; no dynamic remote script loading or origin inference. SDK availability is not evidence of a live bridge.

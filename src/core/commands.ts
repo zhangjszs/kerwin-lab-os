@@ -16,7 +16,7 @@ export function executeCommand(input:string):CommandResult{
     }
     case 'theme':return arg==='light'||arg==='dark'?{text:'Appearance: '+arg,theme:arg}:{text:'Usage: theme light | dark'};
     case 'wallpaper':return arg==='resolute'||arg==='aubergine'||arg==='dune'?{text:'Wallpaper: '+arg,wallpaper:arg}:{text:'Usage: wallpaper resolute | aubergine | dune'};
-    case 'about':return {text:'Kerwin Lab OS v0.4.0 · Public browser workspace. No shell or remote execution.'};
+    case 'about':return {text:'Kerwin Lab OS v0.5.0 · Public browser workspace. No shell or remote execution.'};
     case 'clear':return {text:'',clear:true};
     default:return {text:'Unknown command. Type help.'};
   }

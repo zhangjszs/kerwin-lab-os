@@ -1,4 +1,4 @@
-# Kerwin Lab OS · v0.4.0
+# Kerwin Lab OS · v0.5.0
 
 Ubuntu/GNOME-inspired personal engineering workspace. A lightweight desktop shell with separate application and project registries. PhysVis stays in its own GitHub repository and deployment.
 
@@ -65,3 +65,10 @@ The registry separates three presentation types from executable app mode. See [P
 - Dock favorites are persisted independently of optional session memory. Unpinned running apps remain visible; pin again from Applications via right-click. The clock opens a local calendar.
 - Shortcuts: Ctrl/Cmd+K search; Ctrl+Alt+O Activities; Ctrl+Alt+Left/Right workspace; Alt+Backquote cycle windows; Alt+Shift+Left/Right tile, Up maximize/restore, Down floating restore. Browser/OS shortcuts may take precedence. Mobile keeps one visible window and disables tiling/resizing.
 - See [V0.4 design and verification](docs/V0.4.md).
+
+## V0.5 — Application Ecosystem
+
+- ROS2-LTS-Final, Guidance Astro and Weibo Sentiment Analysis can open as independent, single-instance project windows from Applications, Projects, Terminal or direct links (`?open=ros2`, `?open=guidance`, `?open=weibo`). Pin any to the Dock if desired. Existing project details and external links remain available.
+- Project windows reuse the local evidence renderer and never start external servers, fetch private data or execute remote code. All three showcase types retain their link-first policy.
+- Optional app-side [Bridge SDK v1](docs/APP_SDK.md) is a small dependency-free module for independently hosted, explicitly reviewed HTTPS applications. No current project opts into embedding; no upstream repository is modified.
+- [V0.5 scope and acceptance](docs/V0.5.md). V0.6 refinement backlog: make the empty Activities workspace card body a keyboard-accessible switch target, preserving child-window interactions.

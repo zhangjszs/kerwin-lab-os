@@ -10,7 +10,7 @@ export function Launcher({query,onQuery,onOpen,onProject,onClose,onAppMenu}:Prop
   const results=searchWorkspace(query,apps,projects);
   const openApp=(id:string)=>{onOpen(id);onClose()};
   const openProject=(project:ProjectDefinition)=>{
-    if(project.appId){openApp(project.appId);return}
+    if(project.appId&&appById(project.appId)?.mode==='embed'){openApp(project.appId);return}
     onProject(project.id);onClose();
   };
   return <div className="launcher-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)onClose()}}>
