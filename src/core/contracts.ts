@@ -3,7 +3,8 @@ export type WallpaperChoice = 'resolute' | 'aubergine' | 'dune';
 export type AppMode = 'native' | 'content' | 'embed' | 'external';
 export type IconName = 'grid'|'folder'|'flask'|'note'|'terminal'|'settings'|'external'|'search'|'chevron'|'minus'|'square'|'restore'|'close'|'code'|'layers'|'github'|'sun'|'moon'|'info'|'arrow'|'globe'|'clock'|'check'|'maximize';
 export interface AppDefinition { id:string; name:string; subtitle:string; icon:IconName; color:string; mode:AppMode; width:number; height:number; dock?:boolean; url?:string; }
-export interface ProjectDefinition { id:string; name:string; subtitle:string; description:string; category:string; tags:string[]; repo?:string; url:string; appId?:string; color:string; }
+export type ProjectStatus = 'demo' | 'source';
+export interface ProjectDefinition { id:string; name:string; subtitle:string; description:string; category:string; tags:string[]; repo?:string; url:string; appId?:string; color:string; status?:ProjectStatus; role?:string; highlights?:string[]; architecture?:{label:string;detail:string}[]; cover?:'physvis-overview'; reference?:string; }
 export interface Bounds { x:number;y:number;width:number;height:number; }
 export interface WindowRecord extends Bounds { appId:string; z:number; minimized:boolean; maximized:boolean; }
 export interface DesktopState { windows:WindowRecord[]; active:string|null; nextZ:number; }

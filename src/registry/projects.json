@@ -1,4 +1,196 @@
 [
-  {"id":"physvis","name":"PhysVis","subtitle":"Scientific graphics & physical simulation","description":"An interactive physics simulation platform with an independent calculation engine and 2D / 3D visualization. Explore physical models and the engineering behind them.","category":"Simulation","tags":["TypeScript","React","Three.js"],"repo":"zhangjszs/physical-modelvis","url":"https://zhangjszs.github.io/physical-modelvis/","appId":"physvis","color":"violet"},
-  {"id":"homepage","name":"Personal homepage","subtitle":"Engineering portfolio & profile","description":"The original personal site. The Lab OS is a separate workspace, not a replacement for this entry point.","category":"Web","tags":["Portfolio"],"url":"https://zhangjszs.github.io/","color":"orange"}
+  {
+    "id": "physvis",
+    "name": "PhysVis",
+    "subtitle": "Scientific graphics & physical simulation",
+    "description": "An interactive physics simulation platform with an independent calculation engine and 2D / 3D visualization. Explore physical models and the engineering behind them.",
+    "category": "Simulation",
+    "tags": [
+      "TypeScript",
+      "React",
+      "Three.js"
+    ],
+    "repo": "zhangjszs/physical-modelvis",
+    "url": "https://zhangjszs.github.io/physical-modelvis/",
+    "appId": "physvis",
+    "color": "violet",
+    "status": "demo",
+    "role": "Personal project",
+    "cover": "physvis-overview",
+    "highlights": [
+      "Interactive 2D diagrams and Three.js experiments",
+      "Independent physics engine and synchronized plots",
+      "Parameter exploration and guided experiments"
+    ],
+    "architecture": [
+      {
+        "label": "Physics core",
+        "detail": "Typed physical models and numerical solvers"
+      },
+      {
+        "label": "SimulationResult",
+        "detail": "Single source of truth for calculated state"
+      },
+      {
+        "label": "Visualization",
+        "detail": "Canvas 2D, Three.js 3D and synchronized charts"
+      }
+    ],
+    "reference": "https://github.com/zhangjszs/physical-modelvis/blob/2da5438fd90712a83c3f2c2747a8205de4608afb/README.md"
+  },
+  {
+    "id": "homepage",
+    "name": "Personal homepage",
+    "subtitle": "Engineering portfolio & profile",
+    "description": "The original personal site. The Lab OS is a separate workspace, not a replacement for this entry point.",
+    "category": "Web",
+    "tags": [
+      "Portfolio",
+      "Astro",
+      "MDX"
+    ],
+    "url": "https://zhangjszs.github.io/",
+    "color": "orange",
+    "status": "demo",
+    "role": "Personal project",
+    "repo": "zhangjszs/zhangjszs.github.io",
+    "highlights": [
+      "Interactive driving-inspired homepage",
+      "Bilingual profile and project pages",
+      "Static publishing with RSS"
+    ],
+    "architecture": [
+      {
+        "label": "MDX content",
+        "detail": "Project and article metadata"
+      },
+      {
+        "label": "Astro",
+        "detail": "Static pages and content collections"
+      },
+      {
+        "label": "GitHub Pages",
+        "detail": "Independent public deployment"
+      }
+    ],
+    "reference": "https://github.com/zhangjszs/zhangjszs.github.io"
+  },
+  {
+    "id": "ros2",
+    "name": "ROS2-LTS-Final",
+    "subtitle": "FSAC autonomous vehicle workspace",
+    "description": "ROS 2 Jazzy engineering framework for perception, planning, vehicle control and reproducible simulation. The public portfolio records system integration and offline localization comparison; real vehicle and sensor-driven validation remain separate.",
+    "category": "Robotics",
+    "tags": [
+      "ROS 2",
+      "C++20",
+      "Python",
+      "LiDAR",
+      "PCL",
+      "Eigen"
+    ],
+    "repo": "zhangjszs/ROS2-LTS-Final",
+    "url": "https://github.com/zhangjszs/ROS2-LTS-Final",
+    "color": "blue",
+    "status": "source",
+    "role": "FSAC workspace contribution",
+    "highlights": [
+      "Cone perception and vehicle state",
+      "Multi-event planning and control",
+      "Closed-loop simulation and fault-injection tooling"
+    ],
+    "architecture": [
+      {
+        "label": "Perception / state",
+        "detail": "Point clouds and vehicle-state messages"
+      },
+      {
+        "label": "Planning",
+        "detail": "Event planners and velocity profiles"
+      },
+      {
+        "label": "Control / safety",
+        "detail": "Controller, command arbitration and stop handling"
+      }
+    ],
+    "reference": "https://zhangjszs.github.io/about/"
+  },
+  {
+    "id": "guidance",
+    "name": "Guidance Astro",
+    "subtitle": "HUAT FSAC team portal & technical documentation",
+    "description": "A team website and technical documentation platform with an interactive autonomous-driving showcase, multilingual content and independent deployment.",
+    "category": "Web",
+    "tags": [
+      "Astro",
+      "Starlight",
+      "TypeScript",
+      "Cloudflare Workers"
+    ],
+    "repo": "HUAT-FSAC/Guidance-Astro",
+    "url": "https://huat-fsac.eu.org/",
+    "color": "orange",
+    "status": "demo",
+    "role": "Team project",
+    "highlights": [
+      "Public team portal and technical archive",
+      "Browser-based autonomous-driving showcase",
+      "Server-rendered bilingual documentation"
+    ],
+    "architecture": [
+      {
+        "label": "Browser",
+        "detail": "Public portal and documentation"
+      },
+      {
+        "label": "Cloudflare Worker",
+        "detail": "Astro middleware and SSR"
+      },
+      {
+        "label": "Static assets",
+        "detail": "Published content and client resources"
+      }
+    ],
+    "reference": "https://github.com/HUAT-FSAC/Guidance-Astro"
+  },
+  {
+    "id": "weibo",
+    "name": "Weibo Sentiment Analysis",
+    "subtitle": "Public-data analysis and visualization system",
+    "description": "A Flask and Vue application for collecting public Weibo data, sentiment analysis, aggregate insights, alerts and report export. Only the public repository is presented here; no credentials or live operational data are exposed.",
+    "category": "Data",
+    "tags": [
+      "Python",
+      "Flask",
+      "Vue 3",
+      "ECharts",
+      "Celery",
+      "Redis"
+    ],
+    "repo": "zhangjszs/-weibo-sentiment-analysis",
+    "url": "https://github.com/zhangjszs/-weibo-sentiment-analysis",
+    "color": "violet",
+    "status": "source",
+    "role": "Personal project",
+    "highlights": [
+      "Data collection and configurable sentiment analysis",
+      "Aggregate visualization and report export",
+      "API boundaries and authentication"
+    ],
+    "architecture": [
+      {
+        "label": "Data collection",
+        "detail": "Public-data ingestion and async tasks"
+      },
+      {
+        "label": "Flask services",
+        "detail": "Analysis, API and repository layer"
+      },
+      {
+        "label": "Vue interface",
+        "detail": "Charts and reporting workflows"
+      }
+    ],
+    "reference": "https://github.com/zhangjszs/-weibo-sentiment-analysis"
+  }
 ]
