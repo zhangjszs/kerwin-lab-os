@@ -8,3 +8,5 @@
 - Before delivery run `npm test`, `npm run build`, `npm run capture:release`, `npm run test:e2e` (after browser install). Report actual results and unverified conditions separately. Do not mark source-only, mock or local preview tests as production verification.
 
 - Release acceptance: verify the exact deployed source revision, real screenshot assets and static share metadata; archive v1.0.0 only after all gates pass. Do not move an existing release tag. Repository About settings require owner/admin access, never a build token.
+
+- Internationalization: English source messages and English MDX are canonical. When editing user-facing text or technical notes, use the execution agent to generate and review translations for all supported locales in the same change; retain placeholders, technical identifiers, public links and evidence boundaries. Run `npm run i18n:check` before delivery. See `docs/I18N.md`. Do not add a runtime translation API or credentials.

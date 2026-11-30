@@ -432,6 +432,14 @@ kbd { font: inherit; font-size: 11px; color: var(--muted); border: 1px solid var
 .empty-workspace:hover { border-color:var(--accent);background:var(--hover); }
 .empty-workspace .workspace-select:hover { background:transparent; }
 
-.language-switch { color: inherit; background: transparent; border: 0; border-radius: 5px; padding: 3px 8px; min-height: 24px; font: inherit; cursor: pointer; white-space: nowrap; }
-.language-switch:hover, .language-switch:focus-visible { background: rgba(128,128,128,.25); }
 :lang(zh-CN) .os { font-family: Ubuntu, "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
+
+.language-select { position: relative; display: flex; align-items: center; min-width: 0; }
+.language-select select { max-width: 100%; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 5px 8px; cursor: pointer; }
+.language-select.compact select { color: var(--chrome-text); background: var(--top); border-color: transparent; padding: 2px 3px; max-width: 112px; font-size: 11px; }
+.language-select.compact select:focus-visible { outline: 2px solid #e95420; }
+.language-select.compact select option { color: var(--chrome-text); background: var(--top); }
+.language-error { position: absolute; top: 100%; right: 0; width: 210px; max-width: 70vw; padding: 8px; border-radius: 5px; background: #312121; color: white; z-index: 1100; }
+.mobile .language-select.compact select { max-width: 76px; }
+.mobile .clock { max-width: 42%; overflow: hidden; text-overflow: ellipsis; }
+:lang(zh-TW) .os, :lang(ja) .os, :lang(ko) .os { font-family: Ubuntu, "Noto Sans", "Microsoft YaHei", "PingFang TC", "Yu Gothic", "Malgun Gothic", sans-serif; }
