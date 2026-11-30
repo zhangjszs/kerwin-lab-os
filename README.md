@@ -1,4 +1,4 @@
-# Kerwin Lab OS · v0.3.0
+# Kerwin Lab OS · v0.4.0
 
 Ubuntu/GNOME-inspired personal engineering workspace. A lightweight desktop shell with separate application and project registries. PhysVis stays in its own GitHub repository and deployment.
 
@@ -41,7 +41,7 @@ Seven application icons use official Ubuntu [Yaru](https://github.com/ubuntu/yar
 
 ## V0.2 — System Interaction
 
-- Ctrl/Cmd+K / Activities: local app and project search by ID, title, description, category and tags. Enter opens the first result. Empty query shows all apps; external projects keep their standalone URL.
+- Ctrl/Cmd+K: local app and project search by ID, title, description, category and tags. Enter opens the first result. Empty query shows all apps; external projects keep their standalone URL.
 - Settings: three bundled original wallpapers, persisted alongside the existing theme preference. Optional window-layout memory defaults off to keep first visits on Workbench. Deep links take precedence over saved focus. Desktop geometry is not written from mobile. Disabling memory deletes the stored session. Window metadata is validated; content and terminal history are not persisted.
 - Terminal: allowlisted `find`, `theme`, `wallpaper` commands and in-memory up/down history. No real shell, no arbitrary code or network command execution.
 - Existing application assets, embed restrictions, registry, deployment workflow and pure window transition functions remain unchanged.
@@ -57,3 +57,11 @@ Seven application icons use official Ubuntu [Yaru](https://github.com/ubuntu/yar
 ### Project showcase standard
 
 The registry separates three presentation types from executable app mode. See [PROJECT_SHOWCASE.md](docs/PROJECT_SHOWCASE.md). Public links and documented engineering evidence are primary; inline embedding is explicit opt-in on a reviewed separate origin, and no current project opts in. No backend is required to publish a source-only project.
+
+## V0.4 — Desktop Experience
+
+- Activities opens a three-workspace overview with lightweight window summaries. Windows remain single-instance globally; switching workspaces hides rather than unmounts apps.
+- Drag a floating window to the left/right edge to tile, or top to maximize. Right-click a Dock icon or titlebar for window actions and workspace moves. Restore floating window recovers the stored floating size; eight edges/corners support resizing.
+- Dock favorites are persisted independently of optional session memory. Unpinned running apps remain visible; pin again from Applications via right-click. The clock opens a local calendar.
+- Shortcuts: Ctrl/Cmd+K search; Ctrl+Alt+O Activities; Ctrl+Alt+Left/Right workspace; Alt+Backquote cycle windows; Alt+Shift+Left/Right tile, Up maximize/restore, Down floating restore. Browser/OS shortcuts may take precedence. Mobile keeps one visible window and disables tiling/resizing.
+- See [V0.4 design and verification](docs/V0.4.md).

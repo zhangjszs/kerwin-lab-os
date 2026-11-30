@@ -8,8 +8,10 @@ export interface ProjectMedia { file:string; kind:'screenshot'|'diagram'; alt:st
 export interface ProjectDefinition { id:string; name:string; subtitle:string; description:string; category:string; tags:string[]; repo:string; showcaseType:ShowcaseType; demoUrl?:string; reportUrl?:string; embedUrl?:string; url:string; appId?:string; color:string; role?:string; highlights?:string[]; architecture?:{label:string;detail:string}[]; media?:ProjectMedia; dataDimensions?:string[]; reference?:string; }
 export interface ProjectSelection {id:string;request:number;}
 export interface Bounds { x:number;y:number;width:number;height:number; }
-export interface WindowRecord extends Bounds { appId:string; z:number; minimized:boolean; maximized:boolean; }
-export interface DesktopState { windows:WindowRecord[]; active:string|null; nextZ:number; }
+export type WorkspaceId = 0|1|2;
+export type SnapSide = 'left'|'right';
+export interface WindowRecord extends Bounds { workspace?:WorkspaceId; snap?:SnapSide; appId:string; z:number; minimized:boolean; maximized:boolean; }
+export interface DesktopState { workspace?:WorkspaceId; windows:WindowRecord[]; active:string|null; nextZ:number; }
 export interface Viewport { width:number;height:number; }
 export interface AppContext { openApp:(id:string)=>void; theme:Theme; setTheme:(theme:Theme)=>void; wallpaper:WallpaperChoice; setWallpaper:(wallpaper:WallpaperChoice)=>void; rememberLayout:boolean; setRememberLayout:(remember:boolean)=>void; visible:boolean; active:boolean; projectSelection?:ProjectSelection; }
 export interface SnapshotEntry { repo:string; status:'ok'|'stale'|'unavailable'; fetchedAt?:string; stars?:number; release?:string|null; commit?:{sha:string;message:string;date:string;url:string}|null; }
