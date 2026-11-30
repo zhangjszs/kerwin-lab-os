@@ -1,5 +1,10 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {Desktop} from './shell/Desktop';
+import '@fontsource/ubuntu/latin-400.css';
+import '@fontsource/ubuntu/latin-500.css';
+import '@fontsource/ubuntu/latin-700.css';
+import '@fontsource/ubuntu-mono/latin-400.css';
+import '@fontsource/ubuntu-mono/latin-700.css';
 import './design-system/style.css';
 createRoot(document.getElementById('root')!).render(<Desktop/>);
