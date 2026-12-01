@@ -1,11 +1,12 @@
 import {test,expect} from '@playwright/test';
-import {projects} from '../../src/registry/apps';
+import {readFileSync} from 'node:fs';
+const projects=JSON.parse(readFileSync(new URL('../../src/registry/projects.json',import.meta.url),'utf8')) as {id:string;demoUrl?:string}[];
 test('Playground renders computed paths, unreachable state and navigates shared evidence',async({page})=>{
  await page.goto('/?open=playground&experiment=astar');
  const app=page.locator('#window-playground');
  await expect(app.getByRole('heading',{name:'A* path planning'})).toBeVisible();
  const physvis=projects.find(p=>p.id==='physvis')!;
- await expect(app.getByRole('link',{name:'Open online demo'})).toHaveAttribute('href',physvis.demoUrl??physvis.url);
+ await expect(app.getByRole('link',{name:'Open online demo'})).toHaveAttribute('href',physvis.demoUrl!);
  await expect(app.locator('[data-metric="path"]')).toHaveText('13');
  await app.getByRole('combobox',{name:'Algorithm'}).selectOption('uniform');
  await expect(app.locator('[data-metric="path"]')).toHaveText('13');
