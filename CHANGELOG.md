@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.0 — Mission Control and Journey
+
+- Native Mission Control and Journey apps share a typed, build-time public GitHub event model; recent commits, releases, repository creation, default-branch CI and actual GitHub deployment status have source links and independent freshness.
+- Journey filters by project, event type and time range; project evidence opens through validated Explorer navigation.
+- Supplementary public endpoints use anonymous requests, allowlisted fields and fail-closed permission checks. Empty, stale and unavailable feeds are distinct; CI is not deployment or live system health evidence.
+- Nine locales, no new runtime dependency, backend, API credential or external repository modification. History is bounded; no invented personal milestones or performance metrics.
+
 ## v1.2.0 — Engineering Graph
 
 - Typed Lab Registry derived from existing project, notebook and public profile sources; stable IDs, source URLs and validated relationships.

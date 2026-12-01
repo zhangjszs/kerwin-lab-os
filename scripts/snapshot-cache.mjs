@@ -1,3 +1,4 @@
+import {sanitizeActivity} from '../src/core/activity.mjs';
 // A failed public-visibility check must never publish cached data.
 export function cachedEntry(repo,row,confirmedPublic,errorMessage=''){
  if(!confirmedPublic||/HTTP (401|403|404|451)/.test(errorMessage))return null;
@@ -9,5 +10,6 @@ export function cachedEntry(repo,row,confirmedPublic,errorMessage=''){
  const c=row.commit;
  if(c&&typeof c.sha==='string'&&/^[a-f0-9]{40}$/i.test(c.sha)&&typeof c.message==='string'&&typeof c.date==='string'&&Number.isFinite(Date.parse(c.date))&&c.url==='https://github.com/'+repo+'/commit/'+c.sha)e.commit={sha:c.sha,message:c.message.slice(0,4000),date:c.date,url:c.url};
  else if(c===null)e.commit=null;
+ if(row.activity)e.activity=sanitizeActivity(repo,row.activity,true);
  return e;
 }

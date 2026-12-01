@@ -33,6 +33,8 @@ export const apps: AppDefinition[] = [
   {id:'settings',name:'Settings',subtitle:'Appearance & system',icon:'settings',color:'grey',mode:'native',width:570,height:470,dock:true},
   {id:'homepage',name:'Homepage',subtitle:'Original personal website',icon:'globe',color:'blue',mode:'external',width:640,height:480,url:'https://zhangjszs.github.io/'},
   {id:'graph',name:'Knowledge Graph',subtitle:'Engineering relationships',icon:'graph',color:'violet',mode:'native',width:1100,height:720},
+  {id:'mission',name:'Mission Control',subtitle:'Public engineering activity',icon:'mission',color:'blue',mode:'native',width:1080,height:730},
+  {id:'journey',name:'Journey',subtitle:'Engineering timeline',icon:'journey',color:'orange',mode:'native',width:1000,height:710},
   ...projects.filter(p=>p.appId&&p.appId!=='physvis').map((p):AppDefinition=>({id:p.appId!,name:p.name,subtitle:p.subtitle,icon:projectAppIcons[p.appId!]??(p.category==='Robotics'?'flask':p.category==='Data'?'folder':'globe'),color:p.color,mode:'project',width:920,height:680}))
 ];
 export const appById = (id:string) => apps.find(a=>a.id===id);
