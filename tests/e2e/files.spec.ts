@@ -21,7 +21,7 @@ test('virtual files navigate, preview bundled notes, history, direct links and t
 });
 test('mobile invalid file path falls back to public root',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/?open=files&path=%2Fetc%2Fpasswd');
- const files=page.locator('#window-files');await expect(files.locator('.files-location code')).toHaveText('/');await expect(files.locator('.file-item')).toHaveCount(6);
+ const files=page.locator('#window-files');await expect(files.locator('.files-location code')).toHaveText('/');await expect(files.locator('.file-item')).toHaveCount(7);
  await files.locator('[data-virtual-path="/notes"]').click();await files.getByRole('button',{name:'Open folder'}).click();await expect(files.locator('.files-location code')).toHaveText('/notes');
 });
 

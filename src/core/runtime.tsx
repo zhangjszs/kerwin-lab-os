@@ -2,7 +2,7 @@ import {LanguageContext,translate} from './i18n';
 import React from 'react';
 import type {AppContext,AppDefinition} from './contracts';
 import {Icon} from '../design-system/Icon';
-const nativeLoaders:Record<string,()=>Promise<{default:React.ComponentType<AppContext>}>>={workbench:()=>import('../apps/Workbench'),explorer:()=>import('../apps/Explorer'),notebook:()=>import('../apps/Notebook'),terminal:()=>import('../apps/Terminal'),settings:()=>import('../apps/Settings'),graph:()=>import('../apps/KnowledgeGraph'),mission:()=>import('../apps/MissionControl'),journey:()=>import('../apps/Journey'),files:()=>import('../apps/Files'),assistant:()=>import('../apps/LabAssistant')};
+const nativeLoaders:Record<string,()=>Promise<{default:React.ComponentType<AppContext>}>>={workbench:()=>import('../apps/Workbench'),explorer:()=>import('../apps/Explorer'),notebook:()=>import('../apps/Notebook'),terminal:()=>import('../apps/Terminal'),settings:()=>import('../apps/Settings'),graph:()=>import('../apps/KnowledgeGraph'),mission:()=>import('../apps/MissionControl'),journey:()=>import('../apps/Journey'),files:()=>import('../apps/Files'),assistant:()=>import('../apps/LabAssistant'),playground:()=>import('../apps/Playground')};
 type Props=AppContext&{app:AppDefinition;onInitialLoadSettled?:(id:string)=>void};
 // Native apps consume AppContext; project/embed adapters additionally require app metadata.
 type RuntimeComponent=React.ComponentType<AppContext>|React.ComponentType<AppContext&{app:AppDefinition}>;

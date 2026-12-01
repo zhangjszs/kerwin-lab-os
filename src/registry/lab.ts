@@ -2,15 +2,16 @@ import {projects} from './apps';
 import {notes} from './notes';
 import {profile} from './profile';
 import {buildLabRegistry} from '../core/lab';
+import {experimentLab,isExperimentId} from './experiments';
 import {buildVirtualFiles} from '../core/virtual-files';
-export const labRegistry=buildLabRegistry(projects,notes,profile.interests,profile.about,'https://github.com/zhangjszs/kerwin-lab-os/blob/main/src/content/');
+export const labRegistry=buildLabRegistry(projects,notes,profile.interests,profile.about,'https://github.com/zhangjszs/kerwin-lab-os/blob/main/src/content/',experimentLab);
 export const virtualFiles=buildVirtualFiles(labRegistry,projects);
 export const labById=(id:string)=>labRegistry.nodes.find(node=>node.id===id);
 import type {ContentAppId} from '../core/contracts';
-export const isContentApp=(id:string|null):id is ContentAppId=>id==='explorer'||id==='notebook'||id==='graph'||id==='files';
-export const contentParam:Record<ContentAppId,string>={explorer:'project',notebook:'note',graph:'node',files:'path'};
+export const isContentApp=(id:string|null):id is ContentAppId=>id==='explorer'||id==='notebook'||id==='graph'||id==='files'||id==='playground';
+export const contentParam:Record<ContentAppId,string>={explorer:'project',notebook:'note',graph:'node',files:'path',playground:'experiment'};
 export function validContent(app:ContentAppId,id:string){
- return app==='files'?virtualFiles.has(id):app==='graph'?!!labById(id):app==='explorer'?projects.some(p=>p.id===id):notes.some(n=>n.id===id);
+ return app==='playground'?isExperimentId(id):app==='files'?virtualFiles.has(id):app==='graph'?!!labById(id):app==='explorer'?projects.some(p=>p.id===id):notes.some(n=>n.id===id);
 }
 export function readContentId(app:string|null,params:URLSearchParams):string|null{
  if(!isContentApp(app))return null;

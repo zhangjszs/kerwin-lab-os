@@ -39,6 +39,7 @@ export const apps: AppDefinition[] = [
   {id:'journey',name:'Journey',subtitle:'Engineering timeline',icon:'journey',color:'orange',mode:'native',width:1000,height:710},
   {id:'files',name:'Files',subtitle:'Read-only virtual resources',icon:'files',color:'gold',mode:'native',width:980,height:690},
   {id:'assistant',name:'Lab Assistant',subtitle:'Local knowledge and navigation',icon:'assistant',color:'violet',mode:'native',width:920,height:690},
+  {id:'playground',name:'Playground',subtitle:'Interactive engineering experiments',icon:'playground',color:'orange',mode:'native',width:980,height:740},
   ...projects.filter(p=>p.appId&&p.appId!=='physvis').map((p):AppDefinition=>({id:p.appId!,name:p.name,subtitle:p.subtitle,icon:projectAppIcons[p.appId!]??(p.category==='Robotics'?'flask':p.category==='Data'?'folder':'globe'),color:p.color,mode:'project',width:920,height:680}))
 ];
 export const appById = (id:string) => apps.find(a=>a.id===id);

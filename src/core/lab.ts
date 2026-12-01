@@ -4,7 +4,7 @@ export const labKinds=['project','skill','note','research','resource','experimen
 export type LabKind=typeof labKinds[number];
 export interface LabNode {
  id:string; kind:LabKind; title:string; summary?:string; sources:readonly string[];
- target?:{app:'explorer'|'notebook';id:string}; tags?:readonly string[];
+ target?:{app:'explorer'|'notebook'|'playground';id:string}; tags?:readonly string[];
  resource?:{ownerTitle:string;label:string};
 }
 export interface LabEdge {from:string;to:string;relation:'technology'|'documentation'|'resource'|'research'|'evidence'}
@@ -17,7 +17,7 @@ export function validateLabRegistry(registry:LabRegistry):void{
  const ids=new Set<string>();
  for(const node of registry.nodes){
   if(!labKinds.includes(node.kind)||!node.id.startsWith(node.kind+':')||node.id.length<=node.kind.length+1||ids.has(node.id)||!node.title.trim()||!node.sources.length||node.sources.some(url=>!isPublicHTTPS(url)))throw Error('Invalid Lab node: '+node.id);
-  if(node.target&&((node.kind==='project'&&node.target.app==='explorer'&&node.id==='project:'+node.target.id)||(node.kind==='note'&&node.target.app==='notebook'&&node.id==='note:'+node.target.id))===false)throw Error('Invalid Lab target: '+node.id);
+  if(node.target&&((node.kind==='project'&&node.target.app==='explorer'&&node.id==='project:'+node.target.id)||(node.kind==='note'&&node.target.app==='notebook'&&node.id==='note:'+node.target.id)||(node.kind==='experiment'&&node.target.app==='playground'&&node.id==='experiment:'+node.target.id))===false)throw Error('Invalid Lab target: '+node.id);
   ids.add(node.id);
  }
  const edges=new Set<string>();

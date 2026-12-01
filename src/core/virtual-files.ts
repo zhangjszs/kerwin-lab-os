@@ -4,7 +4,7 @@ import {isPublicHTTPS} from './showcase';
 export type VirtualKind='directory'|'markdown'|'link'|'image';
 export interface VirtualEntry {
  path:string; name:string; title:string; kind:VirtualKind; node?:LabNode;
- target?:{app:'explorer'|'notebook'|'graph';id:string}; sources?:readonly string[];
+ target?:{app:'explorer'|'notebook'|'graph'|'playground';id:string}; sources?:readonly string[];
  noteId?:string; mediaProjectId?:string;
 }
 export type VirtualTree=ReadonlyMap<string,VirtualEntry>;
@@ -19,7 +19,7 @@ export function buildVirtualFiles(registry:LabRegistry,projects:readonly Project
   map.set(path,{...extra,path,name:name(path),title,kind});
  };
  add('/','Files','directory');
- for(const [dir,title] of [['projects','Projects'],['notes','Notes'],['research','Research'],['skills','Skills'],['resources','Resources'],['media','Media']])add('/'+dir,title,'directory');
+ for(const [dir,title] of [['projects','Projects'],['notes','Notes'],['research','Research'],['skills','Skills'],['resources','Resources'],['media','Media'],['experiments','Experiments']])add('/'+dir,title,'directory');
  for(const node of registry.nodes){
   const key=node.id.slice(node.kind.length+1);
   const extras={node,sources:node.sources,target:node.target??{app:'graph' as const,id:node.id}};
@@ -28,6 +28,7 @@ export function buildVirtualFiles(registry:LabRegistry,projects:readonly Project
    const project=projects.find(p=>p.id===key);
    if(project){const source='https://github.com/'+project.repo;add(dir+'/source.url','View GitHub source','link',{sources:[source]});if(project.media){const mediaDir='/media/'+slug(key);add(mediaDir,node.title,'directory');add(mediaDir+'/'+slug(project.media.file),project.media.alt,'image',{mediaProjectId:key,sources:[project.media.source],target:node.target});}}
   }else if(node.kind==='note')add('/notes/'+slug(key)+'.mdx',node.title,'markdown',{...extras,noteId:key});
+  else if(node.kind==='experiment')add('/experiments/'+slug(key)+'.md',node.title,'markdown',extras);
   else if(node.kind==='resource')add('/resources/'+slug(key)+'.url',node.title,'link',extras);
   else if(node.kind==='research'||node.kind==='skill')add('/'+(node.kind==='skill'?'skills':'research')+'/'+slug(key)+'.md',node.title,'markdown',extras);
  }
