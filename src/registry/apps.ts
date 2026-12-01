@@ -2,6 +2,8 @@ import type {AppDefinition,ProjectDefinition,IconName} from '../core/contracts';
 import projectsData from './projects.json';
 import type {ProjectMedia} from '../core/contracts';
 import {getProjectActions,isPublicHTTPS,resolveProjectEmbed,PUBLIC_OS_ORIGIN} from '../core/showcase';
+import {validateEmbedApprovals} from '../core/embed-policy';
+import {embedApprovals} from './embed-approvals';
 type RawProject=Omit<ProjectDefinition,'showcaseType'|'media'|'url'>&{showcaseType:string;media?:Omit<ProjectMedia,'kind'>&{kind:string}};
 export function parseProject(row:RawProject):ProjectDefinition{
  const {showcaseType,media,...project}=row;
@@ -41,6 +43,7 @@ export const apps: AppDefinition[] = [
 ];
 export const appById = (id:string) => apps.find(a=>a.id===id);
 export function validateRegistry(){
+  validateEmbedApprovals(projects,embedApprovals);
   if(new Set(apps.map(a=>a.id)).size!==apps.length || new Set(projects.map(p=>p.id)).size!==projects.length) throw new Error('Duplicate registry ID');
   for(const a of apps){if(!/^[a-z0-9-]+$/.test(a.id)) throw new Error('Invalid app ID');if((a.mode==='embed'||a.mode==='external')&&(!a.url||new URL(a.url).protocol!=='https:'))throw new Error('Invalid external URL');}
   for(const p of projects){if(p.appId&&!['project','embed'].includes(appById(p.appId)?.mode??''))throw Error('Invalid project app: '+p.appId);if(p.embedUrl&&(!p.appId||appById(p.appId)?.mode!=='embed'))throw Error('Embed opt-in requires registered embed app: '+p.id);}

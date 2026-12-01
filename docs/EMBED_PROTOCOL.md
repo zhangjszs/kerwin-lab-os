@@ -19,3 +19,11 @@ See [APP_SDK.md](APP_SDK.md) for the dependency-free reference implementation. P
 ## 1.x security baseline
 
 V1.0 has no enabled embeds. The host HTML meta CSP and optional Cloudflare `_headers` both set `frame-src 'none'`; GitHub Pages does not implement arbitrary `_headers`, so only supported meta directives are enforced on Pages. The Cloudflare header separately denies framing of the host. Any future embed opt-in needs an independent reviewed HTTPS origin, explicit CSP allowlist change and actual source/origin/version handshake validation. Do not weaken CSP to same-origin or wildcard frames. SDK v1 remains unchanged; public release is not proof that any external bridge is live.
+
+## V1.6 host readiness (candidate)
+
+The production approval manifest is empty. Registry validation rejects any embedUrl without an exact project/URL review record. Tests compare both production CSP frame-src directives against the reviewed origins. A review record links to a PR; this is configuration evidence, not automatic proof of independent approval. No wildcard, credential-bearing URL, same-origin path exception or user-configurable origin. No production CSP changes or upstream repository edits.
+
+The public project preview remains the default even after future approval; entering an inline frame requires an explicit user action. Each frame attempt has a separate bridge session. Synchronization requires validated APP_READY from the exact current frame and origin. A subsequent frame load invalidates prior readiness and must establish a fresh handshake; a document sending APP_READY before a subsequent load may require explicit retry under protocol v1. Timeout, return to preview and close dispose the session. Visibility clamps focused to false when invisible. Theme and window visibility are hints, not simulation controls.
+
+CI exercises the real browser bridge over test-only intercepted HTTPS origins; these are not public deployments and never enter the production registry or CSP. A separately reviewed independent PhysVis deployment and real production handshake remain mandatory for full V1.6 acceptance.

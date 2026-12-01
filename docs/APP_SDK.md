@@ -27,3 +27,7 @@ The host must explicitly opt in a registered cross-origin live-web project, inde
 ## Adding a project window
 
 Register its public evidence and optional unique `appId` in `src/registry/projects.json`. V0.5 derives a local project-mode application from that binding unless the app already has the existing explicit PhysVis adapter. Application windows are lazy-loaded and share the ProjectPreview renderer. The home page continues to be an explicit external app. The launcher project-result row still opens Explorer details (except existing PhysVis); the application tile opens its own window. No install, account, private metadata, or backend is required.
+
+## V1.6 readiness gate
+
+The host now requires an exact reviewed project/embed URL record in the static approval manifest and an origin matching production frame-src. The manifest remains empty. The app-side SDK v1 contract is unchanged. Test-only cross-origin browser handshake evidence does not establish live deployment approval. After a subsequent frame navigation, readiness must be re-established or the user must retry. No production external embed is enabled.

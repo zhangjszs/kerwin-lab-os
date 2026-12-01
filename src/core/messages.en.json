@@ -402,5 +402,11 @@
   "Explore projects, technical notes, files and related engineering topics. Use explicit Open commands for exact destinations.",
   "Session history",
   "Clear history",
-  "Queries stay in this window. No external AI requests, private data or shell execution."
+  "Queries stay in this window. No external AI requests, private data or shell execution.",
+  "Open inline",
+  "Return to preview",
+  "Inline viewing is not approved.",
+  "Reviewed inline option; connection is not yet verified.",
+  "Standalone only: shared origin is not eligible for embedding.",
+  "Standalone only: no reviewed inline origin is registered."
 ]
