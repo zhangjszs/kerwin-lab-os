@@ -10,7 +10,7 @@ test('Lab Assistant discovers evidence and opens only explicit registered destin
  await page.goto('/?open=assistant');
  await input.fill('Find notes: SimulationResult');await input.press('Enter');
  await assistant.locator('[data-resource-id="note:physics"]').getByRole('button',{name:'Open in OS'}).click();
- await expect(page.getByRole('heading',{name:'Physics engine & visualization'})).toBeVisible();
+ await expect(page.locator('#window-notebook').getByRole('heading',{name:'Physics engine & visualization',level:1})).toBeVisible();await expect(page).toHaveURL(/note=physics/);
  await page.goto('/?open=assistant');await input.fill('open /etc/passwd');await input.press('Enter');
  await expect(assistant.getByText('No matching public resource. Try a project name, technology, note or virtual path.')).toBeVisible();
  await expect(assistant.locator('.assistant-result')).toHaveCount(0);
