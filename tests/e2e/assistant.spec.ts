@@ -1,0 +1,34 @@
+import {test,expect} from '@playwright/test';
+test('Lab Assistant discovers evidence and opens only explicit registered destinations',async({page})=>{
+ await page.goto('/?open=assistant');
+ const assistant=page.locator('#window-assistant'),input=assistant.getByRole('textbox',{name:'Ask Lab Assistant'});
+ await expect(assistant.getByRole('heading',{name:'Lab Assistant'})).toBeVisible();
+ await assistant.getByRole('button',{name:'Recommend projects: LiDAR',exact:true}).click();
+ const project=assistant.locator('[data-resource-id="project:ros2"]');
+ await expect(project).toBeVisible();await expect(project.getByRole('link',{name:/Source/}).first()).toHaveAttribute('href','https://github.com/zhangjszs/ROS2-LTS-Final');
+ await project.getByRole('button',{name:'Open in OS'}).click();await expect(page.locator('#window-explorer .project-preview')).toBeVisible();await expect(page).toHaveURL(/project=ros2/);
+ await page.goto('/?open=assistant');
+ await input.fill('Find notes: SimulationResult');await input.press('Enter');
+ await assistant.locator('[data-resource-id="note:physics"]').getByRole('button',{name:'Open in OS'}).click();
+ await expect(page.getByRole('heading',{name:'Physics engine & visualization'})).toBeVisible();
+ await page.goto('/?open=assistant');await input.fill('open /etc/passwd');await input.press('Enter');
+ await expect(assistant.getByText('No matching public resource. Try a project name, technology, note or virtual path.')).toBeVisible();
+ await expect(assistant.locator('.assistant-result')).toHaveCount(0);
+ await input.fill('open /notes/physics.mdx');await input.press('Enter');
+ await assistant.locator('[data-resource-id="file:/notes/physics.mdx"]').getByRole('button',{name:'Open in OS'}).click();
+ await expect(page.locator('#window-files .files-preview pre')).toContainText('# Physics engine & visualization');
+ await page.goto('/?open=assistant');await input.fill('open settings');await input.press('Enter');
+ await assistant.locator('[data-resource-id="app:settings"]').getByRole('button',{name:'Open in OS'}).click();await expect(page.locator('#window-settings')).toBeVisible();
+});
+test('mobile assistant recognizes localized query and clears window-local history',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.addInitScript(()=>localStorage.setItem('lab-os-language','zh-CN'));
+ await page.goto('/?open=assistant');
+ const assistant=page.locator('#window-assistant');
+ await expect(assistant.getByRole('heading',{name:'实验室助手'})).toBeVisible();
+ const input=assistant.getByRole('textbox',{name:'询问实验室助手'});
+ await input.fill('推荐项目：LiDAR');await input.press('Enter');
+ await expect(assistant.locator('[data-resource-id="project:ros2"]')).toBeVisible();
+ await expect(assistant.locator('.assistant-history')).toBeVisible();
+ await assistant.getByRole('button',{name:'清除历史'}).click();await expect(assistant.locator('.assistant-history')).toHaveCount(0);await expect(input).toHaveValue('');
+ await expect(page.locator('.os')).toHaveClass(/mobile/);await expect(page.locator('iframe')).toHaveCount(0);
+});
