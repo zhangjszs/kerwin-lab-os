@@ -42,3 +42,17 @@ test('registered experiments are actual navigable public evidence nodes',()=>{
  }
  assert.equal(readContentId('playground',new URLSearchParams('experiment=../../bad')),null);
 });
+
+test('A* prefers deeper nodes on equal f and deterministically avoids the open-grid plateau',()=>{
+ const scenario={width:12,height:9,start:{x:1,y:1},goal:{x:10,y:7},blocked:[]};
+ const a=planGrid(scenario),d=planGrid(scenario,false);
+ assert.equal(a.cost,15);assert.equal(d.cost,15);
+ assert.equal(a.visited.length,16);
+ assert.equal(a.visited.length,a.path.length);
+ assert.ok(a.visited.length<d.visited.length);
+ assert.deepEqual(a.path[1],{x:2,y:1});
+ assert.deepEqual(a,planGrid(scenario));
+ assert.deepEqual(d,planGrid(scenario,false));
+ // Equal g (and f) in uniform-cost search still uses y then x.
+ assert.deepEqual(d.visited.slice(0,5),[{x:1,y:1},{x:1,y:0},{x:0,y:1},{x:2,y:1},{x:1,y:2}]);
+});

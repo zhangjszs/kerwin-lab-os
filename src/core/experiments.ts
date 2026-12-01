@@ -14,7 +14,9 @@ export function planGrid(s:GridScenario,heuristic=true):PathResult{
  const open=new Map<string,{p:GridPoint;g:number;f:number}>([[key(start),{p:start,g:0,f:heuristic?dist(start,goal):0}]]);
  const best=new Map<string,number>([[key(start),0]]),parent=new Map<string,GridPoint>(),visited:GridPoint[]=[];
  while(open.size){
-  const next=[...open.values()].sort((a,b)=>a.f-b.f||a.g-b.g||a.p.y-b.p.y||a.p.x-b.p.x)[0],id=key(next.p);
+  // With a consistent Manhattan heuristic, prefer larger g (smaller h) on equal f.
+  // Uniform-cost search retains its ascending cost order; coordinates break remaining ties.
+  const next=[...open.values()].sort((a,b)=>a.f-b.f||(heuristic?b.g-a.g:a.g-b.g)||a.p.y-b.p.y||a.p.x-b.p.x)[0],id=key(next.p);
   open.delete(id);visited.push(next.p);
   if(id===key(goal)){const path=[next.p];while(key(path[0])!==key(start))path.unshift(parent.get(key(path[0]))!);return {path,visited,cost:next.g}}
   for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
