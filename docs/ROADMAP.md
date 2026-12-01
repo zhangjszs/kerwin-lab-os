@@ -15,8 +15,8 @@ Status is determined by the exact main SHA, CI, production manifest and archive,
 | V1.1.1 | Boot Experience | Deployed and archived at aab53fb4caafc4901d6974196bdd3ec6747ccf56; owner acceptance separate |
 | V1.2.0 | Engineering Graph | Deployed and archived at 9a32f9f75baad474ad040795cb77574e7bc60952; Owner authorized merge without independent review |
 | V1.3.0 | Mission Control and Journey | Deployed and archived at d651a81eeab6ef9f6f273e0ed48d940cf58602bf; Owner review deferred |
-| V1.4.0 | Virtual Files | Development candidate |
-| V1.5 | Lab Assistant | Planned; no required paid API/backend |
+| V1.4.0 | Virtual Files | Archived at 5fc3da9962d5eeea2655849f4fe75c713aea8dc7; production hardening verified at 7fe8f7d23d5aa3375e8f0654d83dc61552a4cccd |
+| V1.5.0 | Lab Assistant | Development candidate; no required paid API/backend |
 | V1.6 | Cross-Origin Embedded Apps | Planned |
 | V1.7 | Playground | Planned |
 | V2.0 | Interactive Engineering Lab | Planned; scientific visualization, experiments and architecture/UX convergence |
@@ -28,6 +28,8 @@ Status is determined by the exact main SHA, CI, production manifest and archive,
 2. V1.2.0: aggregate Lab Registry over existing sources with stable typed IDs, provenance and validated references; graph search/filter/keyboard/pan/zoom/drag, details and exact links; Notebook tags/sections and evidence-based Workbench. Major contract changes require independent review.
 3. V1.3.0: extend allowlisted build-time GitHub snapshots with release/commit/CI/deployment/milestone provenance, freshness and failure states. Shared event model for Mission Control and Journey; distinguish deployment from activity.
 4. V1.4.0: read-only virtual directory tree derived from Lab Registry, navigation/history/views/search/preview/deep links; terminal pwd/ls/cd/cat/open confined to public virtual resources. No real shell or filesystem permissions. PDF preview cannot relax frame-src policy.
+
+5. V1.5.0: local deterministic Lab Assistant, registry-derived search, multilingual explicit intent phrases, evidence-linked project recommendations and knowledge discovery, validated user-activated app/file/content navigation, explicit no-match states. No generative service, credentials, backend, or runtime dependency.
 
 No subsequent version starts before the preceding release gates pass. Preserve OS/application separation, Yaru attribution, core reducer, lazy app loading, nine languages, public-only evidence and default-deny iframe policy. Do not add a required backend or paid service.
 
