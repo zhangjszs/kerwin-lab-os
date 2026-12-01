@@ -24,3 +24,23 @@ test('mobile mission remains useful with unavailable snapshot',async({page})=>{
  await expect(page.locator('#window-mission').getByText('Public repository data is unavailable.')).toBeVisible();
  await expect(page.locator('.os')).toHaveClass(/mobile/);
 });
+
+test('deployment links are public GitHub pages, partial results are labeled and releases are not duplicated',async({page})=>{
+ const fixture=structuredClone(data);
+ const activity=fixture.entries[0].activity;
+ Object.assign(activity,{deployment:{...feed([{id:'12/23',date,sha,state:'success',environment_url:'https://secret.example',url:'https://api.github.com/repos/'+repo+'/deployments/12/statuses/23'}]),partial:true}});
+ activity.release=feed([{id:'v1.0.0',date,label:'v1.0.0',prerelease:false},{id:'v0.9.0',date,label:'v0.9.0',prerelease:false}]);
+ await page.route('**/github-snapshot.json',route=>route.fulfill({json:fixture}));
+ await page.goto('/?open=mission');const mission=page.locator('#window-mission');
+ await mission.getByRole('combobox',{name:'Project'}).selectOption('physvis');
+ await expect(mission.getByRole('link',{name:'GitHub deployment status · Success'})).toHaveAttribute('href','https://github.com/'+repo+'/deployments');
+ await expect(mission.locator('[data-feed-kind="deployment"] [data-feed-status]')).toContainText('Partial results');
+ await expect(mission.getByRole('link',{name:'v1.0.0',exact:true})).toHaveCount(1);
+ await expect(mission.getByRole('heading',{name:'Other published releases'})).toBeVisible();
+ await expect(mission.getByRole('link',{name:'v0.9.0',exact:true})).toBeVisible();
+ await mission.getByRole('button',{name:'Journey',exact:true}).click();
+ const journey=page.locator('#window-journey');
+ await journey.getByRole('combobox',{name:'Project'}).selectOption('physvis');
+ await journey.getByRole('combobox',{name:'Event type'}).selectOption('deployment');
+ await expect(journey.getByRole('link',{name:'GitHub deployment status · Success'})).toHaveAttribute('href','https://github.com/'+repo+'/deployments');
+});

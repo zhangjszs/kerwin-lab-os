@@ -1,4 +1,5 @@
 import {sanitizeActivity,sanitizeFeed,unavailableFeed} from '../src/core/activity.mjs';
+import {isAccessDenied} from './github-http.mjs';
 // New evidence endpoints are fetched anonymously: never publish token-only workflow/deployment metadata.
 // All caller repos must already pass the public repository visibility check.
 export async function collectActivity(repo,info,previous,fetchPublic){
@@ -8,12 +9,12 @@ export async function collectActivity(repo,info,previous,fetchPublic){
  const id=value=>Number.isSafeInteger(value)&&value>0?String(value):'';
  async function feed(kind,load){
   try{
-   const events=await load();
-   return sanitizeFeed(repo,kind,{status:'ok',fetchedAt:observed(),events});
+   const result=await load();
+   const events=Array.isArray(result)?result:result.events;
+   return sanitizeFeed(repo,kind,{status:'ok',fetchedAt:observed(),events,partial:!Array.isArray(result)&&result.partial===true});
   }catch(error){
    // Do not reuse cached evidence after permission/visibility denial. Rate limits explicitly degrade.
-   const message=String(error?.message??error);
-   if(/HTTP (401|403|404|451)/.test(message))return unavailableFeed();
+   if(isAccessDenied(error))return unavailableFeed();
    const cached=prior[kind];
    return cached.status==='unavailable'?cached:{...cached,status:'stale'};
   }
@@ -26,14 +27,18 @@ export async function collectActivity(repo,info,previous,fetchPublic){
   feed('ci',async()=>array((await fetchPublic(base+'/actions/runs?per_page=5&branch='+encodeURIComponent(info.default_branch))).workflow_runs).map(run=>row(id(run.id),run.updated_at,{label:run.name?.slice(0,200),sha:run.head_sha,state:run.status,conclusion:run.conclusion}))),
   feed('deployment',async()=>{
    const deployments=array(await fetchPublic(base+'/deployments?per_page=3'));
-   const events=await Promise.all(deployments.map(async d=>{
+   const results=await Promise.allSettled(deployments.map(async d=>{
     const deploymentId=id(d.id);if(!deploymentId)throw Error('Invalid deployment id');
     const statuses=array(await fetchPublic(base+'/deployments/'+deploymentId+'/statuses?per_page=1'));
     const s=statuses[0];
     // Deployment object alone is not a deployment outcome; no status means no outcome event.
     return s?[row(deploymentId+'/'+id(s.id),s.created_at,{sha:d.sha,state:s.state})]:[];
    }));
-   return events.flat();
+   const successes=results.filter(result=>result.status==='fulfilled');
+   const failures=results.filter(result=>result.status==='rejected');
+   // If nothing succeeded, never revive denied evidence; otherwise keep only fresh successful rows.
+   if(failures.length&&!successes.length)throw (failures.find(result=>isAccessDenied(result.reason))??failures[0]).reason;
+   return {events:successes.flatMap(result=>result.value),partial:failures.length>0};
   })
  ]);
  return {creation,commit,release,ci,deployment};

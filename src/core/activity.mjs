@@ -30,7 +30,7 @@ export function sanitizeEvent(repo,kind,row){
   case 'deployment': {
    const [deployment,status,extra]=row.id.split('/');
    if(extra!==undefined||!numberPattern.test(deployment??'')||!numberPattern.test(status??'')||!shaPattern.test(row.sha??'')||!deploymentStates.includes(row.state))return null;
-   return {...event,sha:row.sha,state:row.state,url:'https://api.github.com/repos/'+repo+'/deployments/'+deployment+'/statuses/'+status};
+   return {...event,sha:row.sha,state:row.state,url:base+'/deployments'};
   }
   default:return null;
  }
@@ -47,7 +47,7 @@ export function sanitizeFeed(repo,kind,value){
  }
  // Invalid upstream rows must not turn an unknown feed into a confirmed empty feed.
  if(value.events.length>0&&!events.length)return unavailableFeed();
- return {status:value.status,fetchedAt:value.fetchedAt,events:events.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))};
+ return {status:value.status,fetchedAt:value.fetchedAt,events:events.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)),...(kind==='deployment'&&value.partial===true?{partial:true}:{})};
 }
 export function sanitizeActivity(repo,activity,forceStale=false){
  const result={};

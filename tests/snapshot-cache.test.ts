@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {cachedEntry} from '../scripts/snapshot-cache.mjs';
+import {githubHttpError} from '../scripts/github-http.mjs';
 const repo='owner/public-repo';
 const row={repo,status:'ok',stars:10,release:'v1',privateField:'must not publish',commit:{sha:'a'.repeat(40),message:'public',date:'2026-11-30T00:00:00Z',url:'https://github.com/'+repo+'/commit/'+'a'.repeat(40),secretField:'omit'}};
 test('snapshot cache fails closed if visibility is unconfirmed or denied',()=>{
@@ -13,4 +14,11 @@ test('confirmed public snapshot cache retains only allowlisted fields',()=>{
  assert.equal(old?.status,'stale');assert.equal(old?.stars,10);
  assert.equal('privateField' in old!,false);assert.equal('secretField' in old!.commit!,false);
  assert.equal(cachedEntry(repo,{...row,commit:{...row.commit,url:'javascript:alert(1)'}},true)?.commit,undefined);
+});
+
+test('rate-limited summary cache still requires current public visibility',async()=>{
+ const error=await githubHttpError(new Response('Forbidden',{status:403,headers:{'x-ratelimit-remaining':'0'}}));
+ assert.equal(cachedEntry(repo,row,false,error),null);
+ assert.equal(cachedEntry(repo,row,true,error)?.status,'stale');
+ assert.equal(cachedEntry(repo,row,true,await githubHttpError(new Response('Forbidden',{status:403}))),null);
 });
