@@ -21,7 +21,7 @@ export default function Files({contentSelection,openContent}:AppContext){
  const noteKey=entry?.noteId?entry.noteId+':'+language:'';
  React.useEffect(()=>{if(!entry?.noteId)return;let active=true;readBundledNote(entry.noteId,language).then(text=>{if(active)setNote({key:noteKey,text})}).catch(()=>{if(active)setNote({key:noteKey,failed:true})});return()=>{active=false}},[noteKey]);
  const title=(e:VirtualEntry)=>e.node?labTitle(e.node,t):t(e.title);
- const select=(path:string|null)=>{setSelected(path);openContent('files',path??directory)};
+ const select=(path:string|null)=>{setSelected(path);if(path&&virtualFiles.get(path)?.kind==='directory')return;openContent('files',path??directory)};
  const navigate=(path:string,selection:string|null=null)=>{if(virtualFiles.get(path)?.kind!=='directory')return;setHistory(h=>h.paths[h.index]===path?h:{paths:[...h.paths.slice(0,h.index+1),path],index:h.index+1});setSelected(selection);setQuery('');openContent('files',selection??path)};
  React.useEffect(()=>{if(!contentSelection)return;const next=virtualFiles.get(contentSelection.id);if(!next)return;const dir=next.kind==='directory'?next.path:virtualParent(next.path),sel=next.kind==='directory'?null:next.path;if(dir!==directory){setHistory(h=>({paths:[...h.paths.slice(0,h.index+1),dir],index:h.index+1}));setQuery('')}if(sel!==selected)setSelected(sel)},[contentSelection]);
  const shiftHistory=(delta:number)=>{const index=history.index+delta;if(index<0||index>=history.paths.length)return;setHistory({...history,index});setSelected(null);setQuery('');openContent('files',history.paths[index])};

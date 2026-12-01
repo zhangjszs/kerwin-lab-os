@@ -10,6 +10,7 @@ export default class Terminal extends React.Component<AppContext,State>{
  declare context:React.ContextType<typeof LanguageContext>;
  state:State={input:'',lines:[],history:[],cursor:null,draft:'',cwd:'/',busy:false};
  private mounted=true;
+ componentDidMount(){this.mounted=true}
  componentWillUnmount(){this.mounted=false}
  private run=async(e:React.FormEvent)=>{
    e.preventDefault();const input=this.state.input.trim(),cwd=this.state.cwd;if(!input||this.state.busy)return;
@@ -17,7 +18,7 @@ export default class Terminal extends React.Component<AppContext,State>{
    let output=result.text;
    if(result.readNote){
     this.setState({busy:true});
-    try{output=await readBundledNote(result.readNote,this.context.language)}catch{output='Bundled note unavailable.'}
+    try{output=await readBundledNote(result.readNote,this.context.language)}catch{output=translate(this.context.language,'Bundled note unavailable.')}
     if(!this.mounted)return;
    }
    this.setState(s=>({input:'',lines:result.clear?[]:[...s.lines,{command:input,output,cwd}].slice(-100),history:[...s.history,input].slice(-100),cursor:null,draft:'',cwd:result.cwd??s.cwd,busy:false}));
