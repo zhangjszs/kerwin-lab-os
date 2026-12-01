@@ -3,9 +3,11 @@ import type {AppContext} from '../core/contracts';
 import {useLanguage} from '../core/i18n';
 import {experiments,isExperimentId,type ExperimentId} from '../registry/experiments';
 import {contentHref} from '../registry/lab';
+import {projects} from '../registry/apps';
 import {planGrid,gridScenarios,simulatePID,defaultPID,type PIDParams} from '../core/experiments';
 import './playground.css';
 
+const physvis=projects.find(p=>p.id==='physvis');
 const gridLabels={corridor:'Wall with opening',open:'Open grid',blocked:'Blocked grid'} as const;
 const pidKeys=['kp','ki','kd','target'] as const;
 function GridExperiment(){
@@ -56,6 +58,6 @@ export default function Playground({contentSelection,openContent}:AppContext){
   <nav className="experiment-tabs" aria-label={t('Experiments')}>{experiments.map(e=><button className={id===e.id?'primary':'quiet'} aria-pressed={id===e.id} key={e.id} onClick={()=>openContent('playground',e.id)}>{t(e.title)}</button>)}</nav>
   <article key={id} data-experiment-id={id}><header><h3>{t(experiment.title)}</h3><p>{t(experiment.summary)}</p></header>{id==='astar'?<GridExperiment/>:<PIDExperiment/>}
   <section className="experiment-evidence"><h4>{t('Published evidence')}</h4><a href={experiment.source} target="_blank" rel="noopener noreferrer">{t('Source')}</a><button className="quiet" onClick={()=>openContent('explorer',experiment.projectId)}>{t('Projects')}</button><button className="quiet" onClick={()=>openContent('notebook',experiment.noteId)}>{t('Notebook')}</button><button className="quiet" onClick={()=>openContent('graph','experiment:'+id)}>{t('Knowledge Graph')}</button><a href={contentHref('playground',id)} target="_blank" rel="noopener noreferrer">{t('Direct link')}</a></section></article>
-  <section className="experiment-evidence"><h4>PhysVis</h4><a href="https://zhangjszs.github.io/physical-modelvis/" target="_blank" rel="noopener noreferrer">{t('Open online demo')}</a></section>
+  {physvis&&<section className="experiment-evidence"><h4>{physvis.name}</h4><a href={physvis.demoUrl??physvis.url} target="_blank" rel="noopener noreferrer">{t('Open online demo')}</a></section>}
  </div>;
 }
