@@ -1,0 +1,26 @@
+import {test,expect} from '@playwright/test';
+const date='2026-12-01T00:00:00Z',sha='a'.repeat(40),repo='zhangjszs/physical-modelvis';
+const feed=(events:unknown[])=>({status:'ok',fetchedAt:date,events});
+const data={generatedAt:date,entries:[{repo,status:'ok',fetchedAt:date,release:'v1.0.0',activity:{creation:feed([{id:'repository',date}]),commit:feed([{id:sha,date,label:'Public commit'}]),release:feed([{id:'v1.0.0',date,label:'v1.0.0',prerelease:false}]),ci:feed([{id:'42',date,label:'CI',sha,state:'completed',conclusion:'success'}]),deployment:{status:'unavailable',events:[]}}}]};
+test('mission and journey share snapshot, distinguish CI from deployment, filter and open project',async({page})=>{
+ let fetches=0;await page.route('**/github-snapshot.json',route=>{fetches++;return route.fulfill({json:data})});
+ await page.goto('/?open=mission');
+ const mission=page.locator('#window-mission');await expect(mission.getByRole('heading',{name:'Mission Control'})).toBeVisible();
+ await mission.getByRole('combobox',{name:'Project'}).selectOption('physvis');
+ await expect(mission.getByRole('link',{name:'CI · Success'})).toHaveAttribute('href',/actions\/runs\/42$/);
+ await expect(mission.locator('[data-feed-kind="deployment"] [data-feed-status]')).toHaveText('Data unavailable');
+ await mission.getByRole('button',{name:'Journey',exact:true}).click();
+ const journey=page.locator('#window-journey');await journey.getByRole('combobox',{name:'Project'}).selectOption('physvis');
+ await journey.getByRole('combobox',{name:'Event type'}).selectOption('ci');
+ await expect(journey.getByRole('link',{name:'CI · Success'})).toBeVisible();
+ await expect(journey.getByRole('link',{name:'Public commit'})).toHaveCount(0);
+ await journey.getByRole('button',{name:'Open in OS'}).click();await expect(page.locator('#window-explorer .project-preview')).toBeVisible();
+ expect(fetches).toBe(1);
+});
+test('mobile mission remains useful with unavailable snapshot',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.route('**/github-snapshot.json',route=>route.fulfill({status:503}));
+ await page.goto('/?open=mission');
+ await expect(page.locator('#window-mission').getByText('Public repository data is unavailable.')).toBeVisible();
+ await expect(page.locator('.os')).toHaveClass(/mobile/);
+});
