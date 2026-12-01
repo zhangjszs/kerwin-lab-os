@@ -15,5 +15,5 @@ export interface WindowRecord extends Bounds { workspace?:WorkspaceId; snap?:Sna
 export interface DesktopState { workspace?:WorkspaceId; windows:WindowRecord[]; active:string|null; nextZ:number; }
 export interface Viewport { width:number;height:number; }
 export interface AppContext { openApp:(id:string)=>void; openContent:(app:ContentAppId,id:string|null)=>void; contentSelection?:ProjectSelection; theme:Theme; setTheme:(theme:Theme)=>void; wallpaper:WallpaperChoice; setWallpaper:(wallpaper:WallpaperChoice)=>void; rememberLayout:boolean; setRememberLayout:(remember:boolean)=>void; visible:boolean; active:boolean; projectSelection?:ProjectSelection; }
-export interface SnapshotEntry { repo:string; status:'ok'|'stale'|'unavailable'; fetchedAt?:string; stars?:number; release?:string|null; commit?:{sha:string;message:string;date:string;url:string}|null; }
+export interface SnapshotEntry { activity?:import('./activity.mjs').Activity;  repo:string; status:'ok'|'stale'|'unavailable'; fetchedAt?:string; stars?:number; release?:string|null; commit?:{sha:string;message:string;date:string;url:string}|null; }
 export interface Snapshot { generatedAt:string|null; entries:SnapshotEntry[]; }

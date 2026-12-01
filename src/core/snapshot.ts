@@ -1,3 +1,4 @@
+import {sanitizeActivity} from './activity.mjs';
 import type {Snapshot,SnapshotEntry} from './contracts';
 function record(x:unknown):x is Record<string,unknown>{return !!x&&typeof x==='object'&&!Array.isArray(x)}
 function date(x:unknown):x is string{return typeof x==='string'&&Number.isFinite(Date.parse(x))}
@@ -15,6 +16,7 @@ export function parseSnapshot(value:unknown,allowed:ReadonlySet<string>):Snapsho
   const c=row.commit;
   if(record(c)&&typeof c.sha==='string'&&/^[a-f0-9]{40}$/i.test(c.sha)&&typeof c.message==='string'&&date(c.date)&&c.url==='https://github.com/'+row.repo+'/commit/'+c.sha)entry.commit={sha:c.sha,message:c.message.slice(0,4000),date:c.date,url:c.url};
   else if(c===null)entry.commit=null;
+  if(row.activity)entry.activity=sanitizeActivity(row.repo,row.activity);
   entries.push(entry);
  }
  return {generatedAt:date(value.generatedAt)?value.generatedAt:null,entries};
