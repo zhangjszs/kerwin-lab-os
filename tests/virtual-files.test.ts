@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {virtualFiles} from '../src/registry/lab';
-import {resolveVirtualPath,virtualChildren,virtualText} from '../src/core/virtual-files';
+import {virtualFiles,labRegistry} from '../src/registry/lab';
+import {projects} from '../src/registry/apps';
+import {buildVirtualFiles,resolveVirtualPath,virtualChildren,virtualText} from '../src/core/virtual-files';
 import {executeCommand} from '../src/core/commands';
 test('virtual tree is derived from registered evidence and supports safe navigation',()=>{
  assert.ok(virtualChildren(virtualFiles,'/').some(e=>e.path==='/notes'));
@@ -18,4 +19,25 @@ test('terminal commands resolve only virtual paths, never real files or arbitrar
  assert.equal(executeCommand('cat /etc/passwd').readNote,undefined);
  assert.equal(executeCommand('rm /notes/physics.mdx').content,undefined);
  assert.equal(executeCommand('cd /notes/physics.mdx').cwd,undefined);
+});
+
+test('ls always resolves paths relative to cwd; app listing is a separate command',()=>{
+ const listing=executeCommand('ls /projects').text;
+ assert.match(listing,/physvis\//);
+ assert.equal(executeCommand('ls projects','/').text,listing);
+ assert.equal(executeCommand('ls projects','/media').text,'Virtual path not found.');
+ assert.equal(executeCommand('ls ../projects','/media').text,listing);
+ assert.equal(executeCommand('ls /projects','/media').text,listing);
+ assert.equal(executeCommand('ls','/projects').text,listing);
+ assert.equal(executeCommand('ls apps','/media').text,'Virtual path not found.');
+ assert.equal(executeCommand('ls apps','/').text,'Virtual path not found.');
+ assert.match(executeCommand('apps','/media').text,/terminal/);
+});
+test('media filenames are encoded as opaque virtual segments without weakening registry validation',()=>{
+ const project=projects.find(p=>p.id==='physvis')!;
+ const tree=buildVirtualFiles(labRegistry,projects.map(p=>p.id===project.id?{...p,media:{...p.media!,file:'overview image.png'}}:p));
+ const path='/media/physvis/overview%20image.png';
+ assert.equal(tree.get(path)?.mediaProjectId,'physvis');
+ assert.equal(resolveVirtualPath(tree,'/media/physvis','overview%20image.png')?.path,path);
+ assert.equal(resolveVirtualPath(tree,'/media/physvis','overview image.png'),undefined);
 });
