@@ -368,5 +368,9 @@
   "Bundled note unavailable.": "同梱ノートを利用できません。",
   "Open folder": "フォルダーを開く",
   "Open source": "ソースを開く",
-  "This is a virtual public resource tree, not your device filesystem.": "これは公開リソースの仮想ツリーであり、端末のファイルシステムではありません。"
+  "This is a virtual public resource tree, not your device filesystem.": "これは公開リソースの仮想ツリーであり、端末のファイルシステムではありません。",
+  "Loading preview…": "プレビューを読み込み中…",
+  "Partial results": "一部の結果",
+  "Other published releases": "その他の公開リリース",
+  "No other releases reported": "他のリリースは報告されていません"
 }

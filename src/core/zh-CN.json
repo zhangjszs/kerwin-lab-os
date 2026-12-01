@@ -368,5 +368,9 @@
   "Bundled note unavailable.": "内置笔记不可用。",
   "Open folder": "打开文件夹",
   "Open source": "打开来源",
-  "This is a virtual public resource tree, not your device filesystem.": "这是公开资源的虚拟文件树，不是你的设备文件系统。"
+  "This is a virtual public resource tree, not your device filesystem.": "这是公开资源的虚拟文件树，不是你的设备文件系统。",
+  "Loading preview…": "正在加载预览…",
+  "Partial results": "部分结果",
+  "Other published releases": "其他已发布版本",
+  "No other releases reported": "未报告其他版本"
 }

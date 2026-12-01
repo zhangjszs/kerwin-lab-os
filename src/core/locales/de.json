@@ -368,5 +368,9 @@
   "Bundled note unavailable.": "Mitgelieferte Notiz nicht verfügbar.",
   "Open folder": "Ordner öffnen",
   "Open source": "Quelle öffnen",
-  "This is a virtual public resource tree, not your device filesystem.": "Dies ist ein virtueller öffentlicher Ressourcenbaum, nicht das Dateisystem Ihres Geräts."
+  "This is a virtual public resource tree, not your device filesystem.": "Dies ist ein virtueller öffentlicher Ressourcenbaum, nicht das Dateisystem Ihres Geräts.",
+  "Loading preview…": "Vorschau wird geladen…",
+  "Partial results": "Teilergebnisse",
+  "Other published releases": "Weitere veröffentlichte Releases",
+  "No other releases reported": "Keine weiteren Releases gemeldet"
 }
