@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.5.0 — Lab Assistant
+
+- Local rule-based search of registered projects, notes, graph nodes, virtual files and applications with public evidence links.
+- Multilingual explicit intent phrases, metadata-based project recommendations, deterministic ranking and explicit no-match responses.
+- User-activated allowlisted navigation; window-local history, no external AI, runtime keys, private data or shell execution.
+- V1.3/V1.4 review fixes: rate-limit classification, partial deployment results, release deduplication, virtual paths and terminal focus.
+
 ## v1.4.0 — Virtual Files
 
 - Read-only virtual filesystem derived from Lab Registry, project metadata and bundled public notes; no real filesystem or execution access.

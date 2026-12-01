@@ -110,3 +110,7 @@ The native Mission Control (`?open=mission`) and Journey (`?open=journey`) consu
 ## V1.4 — Virtual Files
 
 Open `?open=files` or a validated virtual path, e.g. `?open=files&path=%2Fnotes%2Fphysics.mdx`. Browse public Lab Registry resources, preview bundled notes and evidence, and use `pwd`, `ls`, `cd`, `cat`, `open` in Terminal. No real filesystem or arbitrary execution. [Design and scope](docs/V1.4.md).
+
+## V1.5 — Lab Assistant
+
+Open `?open=assistant` for local rule-based public resource retrieval. Try `Recommend projects: LiDAR`, `Find notes: SimulationResult` or `Open: /notes/physics.mdx`. Results cite existing sources and require explicit selection to navigate. Queries remain in the current window; no external AI or private data access. [Scope and acceptance](docs/V1.5.md).
