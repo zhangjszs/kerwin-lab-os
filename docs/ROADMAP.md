@@ -18,7 +18,7 @@ Status is determined by the exact main SHA, CI, production manifest and archive,
 | V1.4.0 | Virtual Files | Archived at 5fc3da9962d5eeea2655849f4fe75c713aea8dc7; production hardening verified at 7fe8f7d23d5aa3375e8f0654d83dc61552a4cccd |
 | V1.5.0 | Lab Assistant | Deployed and archived at ecad0cbef3eb4f6314175aed9e8fad2e1dbe880f; Owner review deferred |
 | V1.6 | Cross-Origin Embedded Apps | Host readiness candidate; independent PhysVis origin, upstream opt-in, real handshake and security review remain required |
-| V1.7 | Playground | Planned |
+| V1.7 | Playground | Stacked development candidate; release blocked by V1.6 integration/security gate |
 | V2.0 | Interactive Engineering Lab | Planned; scientific visualization, experiments and architecture/UX convergence |
 | V2.x | Further scope to be confirmed | Deferred |
 
@@ -33,6 +33,6 @@ Status is determined by the exact main SHA, CI, production manifest and archive,
 
 6. V1.6: independently hosted PhysVis origin, upstream explicit opt-in, exact reviewed URL and origin allowlist, production Bridge SDK v1, theme/window visibility/lifecycle sync, ready handshake, timeout and link-first fallback. Test fixtures are not live integration evidence. Keep production frame-src none until a separately approved change; no upstream repository edits.
 
-No subsequent version starts before the preceding release gates pass. Preserve OS/application separation, Yaru attribution, core reducer, lazy app loading, nine languages, public-only evidence and default-deny iframe policy. Do not add a required backend or paid service.
+Owner requested continuous development through V2.0. Isolated stacked development candidates may be prepared without merging or publishing while a prerequisite is blocked; the preceding release gates remain mandatory before release. Preserve OS/application separation, Yaru attribution, core reducer, lazy app loading, nine languages, public-only evidence and default-deny iframe policy. Do not add a required backend or paid service.
 
 For each version: investigate, design, implement, self-review, tests and fixes, review, merge, deploy, verify exact revision, archive without moving old tags. Run i18n:check, npm test, npm run build, npm run capture:release, npm run test:e2e; verify real online browser behavior, mobile, themes, keyboard, direct links, layout and language. Record owner acceptance separately. Deferred version scope beyond known prior decisions is deliberately unconfirmed.

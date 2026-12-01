@@ -90,7 +90,7 @@ try{
    const filesURL=new URL(root);filesURL.searchParams.set('open','files');filesURL.searchParams.set('path','/etc/passwd');filesURL.searchParams.set('revision',commit);
    assert.ok((await page.goto(filesURL.href,{waitUntil:'domcontentloaded'}))?.ok());
    await expect(page.locator('#window-files .files-location code')).toHaveText('/');
-   await expect(page.locator('#window-files .file-item')).toHaveCount(6);
+   await expect(page.locator('#window-files .file-item')).toHaveCount(7);
   }
   if(version==='1.5.0'){
    const assistantURL=new URL(root);assistantURL.searchParams.set('open','assistant');assistantURL.searchParams.set('revision',commit);
