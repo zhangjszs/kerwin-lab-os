@@ -15,13 +15,16 @@ document.querySelector('#unknown').addEventListener('click',()=>parent.postMessa
 window.addEventListener('pagehide',()=>bridge.dispose());`;
 test.beforeAll(async()=>{
  // Bundle the actual production EmbeddedFrame component; never modify the production CSP or dist.
- const output=await build({configFile:false,publicDir:false,logLevel:'silent',esbuild:{jsx:'automatic'},build:{write:false,minify:false,lib:{entry:fileURLToPath(new URL('../fixtures/embed-host.tsx',import.meta.url)),formats:['es'],fileName:'host'},rollupOptions:{output:{inlineDynamicImports:true}}}});
+ const output=await build({configFile:false,publicDir:false,logLevel:'silent',esbuild:{jsx:'automatic'},define:{'process.env.NODE_ENV':JSON.stringify('production')},build:{write:false,minify:false,modulePreload:false,rollupOptions:{input:fileURLToPath(new URL('../fixtures/embed-host.tsx',import.meta.url)),output:{format:'es',inlineDynamicImports:true}}}}});
  const groups=Array.isArray(output)?output:[output];
  const chunks=groups.flatMap(group=>'output' in group?group.output:[]).filter(chunk=>chunk.type==='chunk');
  if(chunks.length!==1||chunks[0].type!=='chunk')throw Error('Expected a single test-only bundle');
  bundle=chunks[0].code;sdk=await readFile(new URL('../../public/sdk/bridge-v1.mjs',import.meta.url),'utf8');
 });
 async function fixture(page:Page){
+ const errors:string[]=[];
+ page.on('pageerror',error=>errors.push(error.message));
+ page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
  await page.route(host+'/**',async route=>{
   const url=new URL(route.request().url());
   if(url.pathname==='/host.js')return route.fulfill({contentType:'text/javascript',body:bundle});
@@ -36,7 +39,7 @@ async function fixture(page:Page){
   return route.fulfill({status:404,body:''});
  });
  await page.goto(host+'/');
- await expect(page.locator('.embed-bar [role="status"]')).toHaveText('Frame loaded · awaiting bridge');
+ try{await expect(page.locator('.embed-bar [role="status"]')).toHaveText('Frame loaded · awaiting bridge')}catch(error){console.error('Fixture browser diagnostics:',JSON.stringify({errors,html:(await page.content()).slice(0,3000)}));throw error}
 }
 test('actual cross-origin iframe handshake, exact sender, theme, visibility, navigation, retry and close',async({page})=>{
  await fixture(page);
