@@ -402,5 +402,11 @@
   "Explore projects, technical notes, files and related engineering topics. Use explicit Open commands for exact destinations.": "Explora proyectos, notas técnicas, archivos y temas relacionados. Usa comandos Abrir explícitos para destinos exactos.",
   "Session history": "Historial de sesión",
   "Clear history": "Borrar historial",
-  "Queries stay in this window. No external AI requests, private data or shell execution.": "Las consultas permanecen en esta ventana. Sin solicitudes de IA externa, datos privados ni ejecución de shell."
+  "Queries stay in this window. No external AI requests, private data or shell execution.": "Las consultas permanecen en esta ventana. Sin solicitudes de IA externa, datos privados ni ejecución de shell.",
+  "Open inline": "Abrir en el espacio de trabajo",
+  "Return to preview": "Volver a la vista previa",
+  "Inline viewing is not approved.": "La vista integrada no está autorizada.",
+  "Reviewed inline option; connection is not yet verified.": "Opción integrada revisada; conexión aún no verificada.",
+  "Standalone only: shared origin is not eligible for embedding.": "Solo acceso independiente: el origen compartido no permite la integración.",
+  "Standalone only: no reviewed inline origin is registered.": "Solo acceso independiente: no hay un origen de integración revisado registrado."
 }

@@ -402,5 +402,11 @@
   "Explore projects, technical notes, files and related engineering topics. Use explicit Open commands for exact destinations.": "プロジェクト、技術ノート、ファイル、関連する工学分野を探索します。明示的な開くコマンドで場所を指定できます。",
   "Session history": "セッション履歴",
   "Clear history": "履歴を消去",
-  "Queries stay in this window. No external AI requests, private data or shell execution.": "クエリはこのウィンドウ内に留まります。外部 AI へのリクエスト、非公開データへのアクセス、シェル実行はありません。"
+  "Queries stay in this window. No external AI requests, private data or shell execution.": "クエリはこのウィンドウ内に留まります。外部 AI へのリクエスト、非公開データへのアクセス、シェル実行はありません。",
+  "Open inline": "ワークスペース内で開く",
+  "Return to preview": "プレビューに戻る",
+  "Inline viewing is not approved.": "埋め込み表示は承認されていません。",
+  "Reviewed inline option; connection is not yet verified.": "埋め込みオプションは審査済みですが、接続は未確認です。",
+  "Standalone only: shared origin is not eligible for embedding.": "単独表示のみ：同一オリジンのため埋め込み対象外です。",
+  "Standalone only: no reviewed inline origin is registered.": "単独表示のみ：審査済みの埋め込みオリジンは未登録です。"
 }

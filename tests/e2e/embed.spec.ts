@@ -36,11 +36,11 @@ async function fixture(page:Page){
   return route.fulfill({status:404,body:''});
  });
  await page.goto(host+'/');
- await expect(page.getByRole('status')).toHaveText('Frame loaded · awaiting bridge');
+ await expect(page.locator('.embed-bar [role="status"]')).toHaveText('Frame loaded · awaiting bridge');
 }
 test('actual cross-origin iframe handshake, exact sender, theme, visibility, navigation, retry and close',async({page})=>{
  await fixture(page);
- const iframe=page.locator('.embed-body iframe'),frame=page.frameLocator('.embed-body iframe'),status=page.getByRole('status');
+ const iframe=page.locator('.embed-body iframe'),frame=page.frameLocator('.embed-body iframe'),status=page.locator('.embed-bar [role="status"]');
  await expect(iframe).toHaveAttribute('sandbox','allow-scripts allow-same-origin');
  await expect(iframe).toHaveAttribute('referrerpolicy','no-referrer');
  await expect(iframe).toHaveAttribute('allow',/camera 'none'/);
@@ -80,9 +80,9 @@ test('real browser timeout removes frame and retries with fresh handshake',async
  await expect(page.locator('.embed-body iframe')).toHaveCount(0);
  await expect(page.locator('#fallback a')).toHaveAttribute('href',app+'/');
  await page.getByRole('button',{name:'Retry fixture'}).click();
- await expect(page.getByRole('status')).toHaveText('Frame loaded · awaiting bridge');
+ await expect(page.locator('.embed-bar [role="status"]')).toHaveText('Frame loaded · awaiting bridge');
  await page.frameLocator('.embed-body iframe').locator('#ready').click();
- await expect(page.getByRole('status')).toHaveText('Bridge connected');
+ await expect(page.locator('.embed-bar [role="status"]')).toHaveText('Bridge connected');
 });
 test('production build stays link-first and CSP denies all frames even with query flags',async({page})=>{
  await page.goto('/?open=physvis&embed=os&url=https%3A%2F%2Fapp.lab-os.test');

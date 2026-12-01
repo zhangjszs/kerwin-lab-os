@@ -402,5 +402,11 @@
   "Explore projects, technical notes, files and related engineering topics. Use explicit Open commands for exact destinations.": "探索專案、技術筆記、檔案及相關工程主題。使用明確的開啟指令定位目標。",
   "Session history": "工作階段記錄",
   "Clear history": "清除記錄",
-  "Queries stay in this window. No external AI requests, private data or shell execution.": "查詢僅保留於此視窗。不傳送外部 AI 請求、不存取私有資料或執行 Shell。"
+  "Queries stay in this window. No external AI requests, private data or shell execution.": "查詢僅保留於此視窗。不傳送外部 AI 請求、不存取私有資料或執行 Shell。",
+  "Open inline": "在工作台內開啟",
+  "Return to preview": "返回預覽",
+  "Inline viewing is not approved.": "尚未核准內嵌瀏覽。",
+  "Reviewed inline option; connection is not yet verified.": "已審查內嵌選項；連線尚未驗證。",
+  "Standalone only: shared origin is not eligible for embedding.": "僅獨立存取：共用來源不符合內嵌條件。",
+  "Standalone only: no reviewed inline origin is registered.": "僅獨立存取：尚未註冊通過審查的內嵌來源。"
 }

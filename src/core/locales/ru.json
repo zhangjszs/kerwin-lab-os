@@ -402,5 +402,11 @@
   "Explore projects, technical notes, files and related engineering topics. Use explicit Open commands for exact destinations.": "Изучайте проекты, технические заметки, файлы и связанные темы. Используйте явные команды открытия для точных целей.",
   "Session history": "История сеанса",
   "Clear history": "Очистить историю",
-  "Queries stay in this window. No external AI requests, private data or shell execution.": "Запросы остаются в этом окне. Нет внешних запросов к ИИ, доступа к частным данным или исполнения shell."
+  "Queries stay in this window. No external AI requests, private data or shell execution.": "Запросы остаются в этом окне. Нет внешних запросов к ИИ, доступа к частным данным или исполнения shell.",
+  "Open inline": "Открыть в рабочем пространстве",
+  "Return to preview": "Вернуться к предпросмотру",
+  "Inline viewing is not approved.": "Встроенный просмотр не одобрен.",
+  "Reviewed inline option; connection is not yet verified.": "Встроенный вариант проверен; соединение пока не подтверждено.",
+  "Standalone only: shared origin is not eligible for embedding.": "Только отдельный доступ: общий источник не допускает встраивания.",
+  "Standalone only: no reviewed inline origin is registered.": "Только отдельный доступ: проверенный источник встраивания не зарегистрирован."
 }

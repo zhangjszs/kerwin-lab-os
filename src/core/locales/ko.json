@@ -402,5 +402,11 @@
   "Explore projects, technical notes, files and related engineering topics. Use explicit Open commands for exact destinations.": "프로젝트, 기술 노트, 파일 및 관련 엔지니어링 주제를 탐색합니다. 명시적인 열기 명령으로 대상을 지정하세요.",
   "Session history": "세션 기록",
   "Clear history": "기록 지우기",
-  "Queries stay in this window. No external AI requests, private data or shell execution.": "질의는 이 창에만 남습니다. 외부 AI 요청, 비공개 데이터 접근 및 셸 실행은 없습니다."
+  "Queries stay in this window. No external AI requests, private data or shell execution.": "질의는 이 창에만 남습니다. 외부 AI 요청, 비공개 데이터 접근 및 셸 실행은 없습니다.",
+  "Open inline": "작업 공간 안에서 열기",
+  "Return to preview": "미리 보기로 돌아가기",
+  "Inline viewing is not approved.": "인라인 보기가 승인되지 않았습니다.",
+  "Reviewed inline option; connection is not yet verified.": "검토된 인라인 옵션이며 연결은 아직 확인되지 않았습니다.",
+  "Standalone only: shared origin is not eligible for embedding.": "독립 실행만 가능: 동일 출처는 임베드할 수 없습니다.",
+  "Standalone only: no reviewed inline origin is registered.": "독립 실행만 가능: 검토된 임베드 출처가 등록되지 않았습니다."
 }
