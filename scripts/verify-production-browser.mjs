@@ -23,7 +23,7 @@ try{
   assert.ok((await page.goto(url.href,{waitUntil:'domcontentloaded'}))?.ok());
   await expect(page.getByRole('heading',{name:"Hi, I'm Kerwin."})).toBeVisible({timeout:20000});
   await expect(page.locator('#window-workbench .app-footer')).toContainText(version);
-  if(version==='1.1.1'){
+  if(['1.1.1','1.2.0'].includes(version)){
    await expect(page.getByRole('dialog',{name:'Starting workspace…'})).toHaveCount(0);
    assert.equal(await page.evaluate(()=>localStorage.getItem('lab-os-boot-seen')),'true');
    await page.getByRole('button',{name:'Launch Settings',exact:true}).click();
@@ -33,6 +33,15 @@ try{
    await page.reload();
    await expect(page.getByRole('checkbox',{name:'Startup animation'})).not.toBeChecked();
    await expect(page.getByRole('dialog',{name:'Starting workspace…'})).toHaveCount(0);
+  }
+  if(version==='1.2.0'){
+   const graphURL=new URL(root);graphURL.searchParams.set('open','graph');graphURL.searchParams.set('node','project:physvis');graphURL.searchParams.set('revision',commit);
+   assert.ok((await page.goto(graphURL.href,{waitUntil:'domcontentloaded'}))?.ok());
+   const graph=page.locator('#window-graph');await expect(graph.getByRole('heading',{name:'PhysVis',exact:true})).toBeVisible({timeout:20000});
+   await graph.getByRole('button',{name:'Open in OS'}).click();await expect(page.locator('#window-explorer .project-preview')).toBeVisible();await expect(page).toHaveURL(/project=physvis/);
+   const noteURL=new URL(root);noteURL.searchParams.set('open','notebook');noteURL.searchParams.set('note','physics');noteURL.searchParams.set('revision',commit);
+   assert.ok((await page.goto(noteURL.href,{waitUntil:'domcontentloaded'}))?.ok());
+   await expect(page.getByRole('heading',{name:'Physics engine & visualization'})).toBeVisible();
   }
   assert.deepEqual(errors,[]);
  }finally{await desktop.close()}

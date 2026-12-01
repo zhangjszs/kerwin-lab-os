@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.0 — Engineering Graph
+
+- Typed Lab Registry derived from existing project, notebook and public profile sources; stable IDs, source URLs and validated relationships.
+- Lazy native Knowledge Graph with SVG drag, pan, zoom, search/type filtering, keyboard navigation, related evidence and precise deep links.
+- Notebook tag filters and localized table of contents; project and note direct links; public Workbench background references.
+- No new runtime dependencies, backend or external repository changes; no unsupported experiment/milestone entries or fabricated résumé data.
+
 ## v1.1.1 — Boot Experience
 
 - First-visit Plymouth-inspired startup and optional verbose view of actual pending desktop, language and initial application module initialization; no simulated Linux diagnostics or minimum delay.

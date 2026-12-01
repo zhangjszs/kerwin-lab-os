@@ -78,7 +78,7 @@ jobs:
       - run: npm run verify:browser
   archive-release:
     needs: [build, verify]
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (needs.build.outputs.version == '1.0.0' || needs.build.outputs.version == '1.1.1')
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (needs.build.outputs.version == '1.0.0' || needs.build.outputs.version == '1.1.1' || needs.build.outputs.version == '1.2.0')
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -99,6 +99,7 @@ jobs:
           case "$VERSION" in
             1.0.0) title="Kerwin Lab OS v1.0.0 — Public Release" ;;
             1.1.1) title="Kerwin Lab OS v1.1.1 — Boot Experience" ;;
+            1.2.0) title="Kerwin Lab OS v1.2.0 — Engineering Graph" ;;
             *) echo "::error::Unapproved release version"; exit 1 ;;
           esac
           tag="v$VERSION"

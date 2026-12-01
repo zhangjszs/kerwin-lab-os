@@ -9,6 +9,7 @@ import settings from './yaru/settings.png';
 import globe from './yaru/globe.png';
 const artwork:Partial<Record<IconName,string>>={grid,folder,flask,note,terminal,settings,globe};
 export function AppIcon({name}:{name:IconName}){
+  if(name==='graph')return <GraphIcon/>;
   if(name==='robotics'||name==='guidance'||name==='analytics')return <ProjectAppIcon name={name}/>;
   return <img className="app-icon" data-app-icon={name} src={artwork[name]??grid} width={96} height={96} alt="" aria-hidden="true" draggable={false}/>;
 }
@@ -47,4 +48,17 @@ function ProjectAppIcon({name}:{name:'robotics'|'guidance'|'analytics'}){
     <path d="M61 25H65V29" fill="none" stroke="#e66b38" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
   </>}
  </svg>;
+}
+
+/** Original, locally rendered graph icon, distinct from the official Yaru globe. */
+function GraphIcon(){
+ return <svg className="app-icon" data-app-icon="graph" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true" focusable="false">
+  <rect x="9" y="10" width="78" height="80" rx="17" fill="#45325f"/>
+  <rect x="9" y="6" width="78" height="80" rx="17" fill="#7257a2"/>
+  <path d="M17 23Q17 14 26 14H70Q79 14 79 23V37H17Z" fill="#9174bf"/>
+  <path d="M48 48L29 31M48 48L67 30M48 48L68 67M48 48L28 67M29 31L67 30M28 67L68 67" stroke="#e6dcf5" strokeWidth="3.5" fill="none"/>
+  <circle cx="48" cy="48" r="10" fill="#ff9d59"/>
+  <circle cx="29" cy="31" r="7" fill="#f8f1ff"/><circle cx="67" cy="30" r="7" fill="#f8f1ff"/>
+  <circle cx="68" cy="67" r="7" fill="#f8f1ff"/><circle cx="28" cy="67" r="7" fill="#f8f1ff"/>
+ </svg>
 }
