@@ -15,7 +15,22 @@ document.querySelector('#unknown').addEventListener('click',()=>parent.postMessa
 window.addEventListener('pagehide',()=>bridge.dispose());`;
 test.beforeAll(async()=>{
  // Bundle the actual production EmbeddedFrame component; never modify the production CSP or dist.
- const output=await build({configFile:false,publicDir:false,logLevel:'silent',esbuild:{jsx:'automatic'},define:{'process.env.NODE_ENV':JSON.stringify('production')},build:{write:false,minify:false,modulePreload:false,rollupOptions:{input:fileURLToPath(new URL('../fixtures/embed-host.tsx',import.meta.url)),output:{format:'es',inlineDynamicImports:true}}}}});
+ const output=await build({
+  configFile:false,
+  publicDir:false,
+  logLevel:'silent',
+  esbuild:{jsx:'automatic'},
+  define:{'process.env.NODE_ENV':JSON.stringify('production')},
+  build:{
+   write:false,
+   minify:false,
+   modulePreload:false,
+   rollupOptions:{
+    input:fileURLToPath(new URL('../fixtures/embed-host.tsx',import.meta.url)),
+    output:{format:'es',inlineDynamicImports:true}
+   }
+  }
+ });
  const groups=Array.isArray(output)?output:[output];
  const chunks=groups.flatMap(group=>'output' in group?group.output:[]).filter(chunk=>chunk.type==='chunk');
  if(chunks.length!==1||chunks[0].type!=='chunk')throw Error('Expected a single test-only bundle');
