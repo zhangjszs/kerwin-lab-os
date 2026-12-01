@@ -368,5 +368,9 @@
   "Bundled note unavailable.": "Встроенная заметка недоступна.",
   "Open folder": "Открыть папку",
   "Open source": "Открыть источник",
-  "This is a virtual public resource tree, not your device filesystem.": "Это виртуальное дерево общедоступных ресурсов, а не файловая система устройства."
+  "This is a virtual public resource tree, not your device filesystem.": "Это виртуальное дерево общедоступных ресурсов, а не файловая система устройства.",
+  "Loading preview…": "Загрузка предпросмотра…",
+  "Partial results": "Частичные результаты",
+  "Other published releases": "Другие опубликованные релизы",
+  "No other releases reported": "Других релизов не зарегистрировано"
 }

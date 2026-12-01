@@ -9,11 +9,10 @@ export function executeCommand(input:string,cwd='/'):CommandResult{
   const [verb,...args]=input.trim().split(/\s+/);const command=verb.toLowerCase(),raw=args.join(' '),arg=raw.toLowerCase();
   switch(command){
     case '':return {text:''};
-    case 'help':return {text:'help · pwd · ls [path] · cd [path] · cat <path> · ls apps · ls projects · open <app-id|path> · find <query> · theme light|dark · wallpaper resolute|aubergine|dune · about · clear'};
+    case 'help':return {text:'help · pwd · ls [path] · cd [path] · cat <path> · apps · open <app-id|path> · find <query> · theme light|dark · wallpaper resolute|aubergine|dune · about · clear'};
     case 'pwd':return {text:cwd};
+    case 'apps':return {text:args.length?'Usage: apps':apps.map(a=>a.id).join('  ')};
     case 'ls':{
-     if(arg==='projects')return {text:projects.map(p=>p.id).join('  ')};
-     if(arg==='apps')return {text:apps.map(a=>a.id).join('  ')};
      const entry=resolveVirtualPath(virtualFiles,cwd,raw||'.');
      return {text:!entry?'Virtual path not found.':entry.kind==='directory'?virtualChildren(virtualFiles,entry.path).map(e=>e.name+(e.kind==='directory'?'/':'')).join('  '):entry.name};
     }

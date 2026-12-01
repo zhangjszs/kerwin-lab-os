@@ -26,7 +26,7 @@ export function buildVirtualFiles(registry:LabRegistry,projects:readonly Project
   if(node.kind==='project'){
    const dir='/projects/'+slug(key);add(dir,node.title,'directory',extras);add(dir+'/overview.md',node.title,'markdown',extras);
    const project=projects.find(p=>p.id===key);
-   if(project){const source='https://github.com/'+project.repo;add(dir+'/source.url','View GitHub source','link',{sources:[source]});if(project.media){const mediaDir='/media/'+slug(key);add(mediaDir,node.title,'directory');add(mediaDir+'/'+project.media.file,project.media.alt,'image',{mediaProjectId:key,sources:[project.media.source],target:node.target});}}
+   if(project){const source='https://github.com/'+project.repo;add(dir+'/source.url','View GitHub source','link',{sources:[source]});if(project.media){const mediaDir='/media/'+slug(key);add(mediaDir,node.title,'directory');add(mediaDir+'/'+slug(project.media.file),project.media.alt,'image',{mediaProjectId:key,sources:[project.media.source],target:node.target});}}
   }else if(node.kind==='note')add('/notes/'+slug(key)+'.mdx',node.title,'markdown',{...extras,noteId:key});
   else if(node.kind==='resource')add('/resources/'+slug(key)+'.url',node.title,'link',extras);
   else if(node.kind==='research'||node.kind==='skill')add('/'+(node.kind==='skill'?'skills':'research')+'/'+slug(key)+'.md',node.title,'markdown',extras);

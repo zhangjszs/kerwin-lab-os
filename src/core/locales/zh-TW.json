@@ -368,5 +368,9 @@
   "Bundled note unavailable.": "內建筆記無法使用。",
   "Open folder": "開啟資料夾",
   "Open source": "開啟來源",
-  "This is a virtual public resource tree, not your device filesystem.": "這是公開資源的虛擬檔案樹，不是你的裝置檔案系統。"
+  "This is a virtual public resource tree, not your device filesystem.": "這是公開資源的虛擬檔案樹，不是你的裝置檔案系統。",
+  "Loading preview…": "正在載入預覽…",
+  "Partial results": "部分結果",
+  "Other published releases": "其他已發佈版本",
+  "No other releases reported": "未回報其他版本"
 }

@@ -5,7 +5,7 @@ export type ActivityEvent=
  | {kind:'release';id:string;date:string;url:string;label:string;prerelease:boolean}
  | {kind:'ci';id:string;date:string;url:string;sha:string;label:string;state:string;conclusion:string|null}
  | {kind:'deployment';id:string;date:string;url:string;sha:string;state:string};
-export type ActivityFeed={status:'ok'|'stale';fetchedAt:string;events:ActivityEvent[]}|{status:'unavailable';events:ActivityEvent[]};
+export type ActivityFeed={status:'ok'|'stale';fetchedAt:string;events:ActivityEvent[];partial?:true}|{status:'unavailable';events:ActivityEvent[]};
 export type Activity=Record<ActivityKind,ActivityFeed>;
 export const activityKinds:readonly ActivityKind[];
 export function sanitizeEvent(repo:string,kind:ActivityKind,row:unknown):ActivityEvent|null;

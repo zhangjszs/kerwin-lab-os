@@ -1,7 +1,8 @@
 import {sanitizeActivity} from '../src/core/activity.mjs';
+import {isAccessDenied} from './github-http.mjs';
 // A failed public-visibility check must never publish cached data.
-export function cachedEntry(repo,row,confirmedPublic,errorMessage=''){
- if(!confirmedPublic||/HTTP (401|403|404|451)/.test(errorMessage))return null;
+export function cachedEntry(repo,row,confirmedPublic,error=''){
+ if(!confirmedPublic||isAccessDenied(error))return null;
  if(!row||row.repo!==repo||!['ok','stale'].includes(row.status))return null;
  const e={repo,status:'stale'};
  if(typeof row.fetchedAt==='string'&&Number.isFinite(Date.parse(row.fetchedAt)))e.fetchedAt=row.fetchedAt;

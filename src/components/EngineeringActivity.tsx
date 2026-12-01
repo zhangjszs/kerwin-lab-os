@@ -22,14 +22,14 @@ function EventLink({event,t}:{event:ActivityEvent;t:Translate}){
  return <div className="engineering-event"><a href={event.url} target="_blank" rel="noopener noreferrer">{eventLabel(event,t)}</a><small className="muted"><time dateTime={event.date}>{event.date.slice(0,10)}</time>{'sha' in event?' · '+event.sha.slice(0,7):''}</small></div>
 }
 function FeedStatus({feed,t}:{feed:ActivityFeed;t:Translate}){
- return <p className="muted tiny" data-feed-status={feed.status}>{t(feed.status==='unavailable'?'Data unavailable':feed.status==='stale'?'Cached snapshot':'Public GitHub snapshot')}{feed.status!=='unavailable'?' · '+feed.fetchedAt.slice(0,16).replace('T',' ')+' UTC':''}</p>
+ return <p className="muted tiny" data-feed-status={feed.status}>{t(feed.status==='unavailable'?'Data unavailable':feed.status==='stale'?'Cached snapshot':'Public GitHub snapshot')}{feed.status!=='unavailable'?' · '+feed.fetchedAt.slice(0,16).replace('T',' ')+' UTC':''}{feed.status!=='unavailable'&&feed.partial?' · '+t('Partial results'):''}</p>
 }
 export function EngineeringActivity({context,view}:{context:AppContext;view:'mission'|'journey'}){
  const {t}=useLanguage(),{snapshot,error}=useRepositorySnapshot();
  const [project,setProject]=React.useState(''),[kind,setKind]=React.useState<ActivityKind|''>(''),[period,setPeriod]=React.useState('all');
  const items=projectActivity(projects,snapshot),selected=items.filter(item=>!project||item.project.id===project);
- const events=engineeringEvents(selected,{kind:kind||undefined,since:period==='all'?undefined:Date.now()-Number(period)*86400000});
- const available=selected.some(item=>(kind?[kind]:activityKinds).some(k=>item.feeds[k].status!=='unavailable'));
+ const events=view==='journey'?engineeringEvents(selected,{kind:kind||undefined,since:period==='all'?undefined:Date.now()-Number(period)*86400000}):[];
+ const available=view==='journey'&&selected.some(item=>(kind?[kind]:activityKinds).some(k=>item.feeds[k].status!=='unavailable'));
  return <div className="engineering-activity">
   <header className="section-title"><h2>{t(view==='mission'?'Mission Control':'Journey')}</h2><button className="quiet" onClick={()=>context.openApp(view==='mission'?'journey':'mission')}>{t(view==='mission'?'Journey':'Mission Control')}</button></header>
   <p className="muted">{t('GitHub activity is evidence of reported events, not proof of live system health.')}</p>
@@ -38,12 +38,18 @@ export function EngineeringActivity({context,view}:{context:AppContext;view:'mis
   </div>
   {snapshot?.generatedAt&&<p className="muted tiny">{t('Snapshot generated {date}.',{date:snapshot.generatedAt.slice(0,10)})}</p>}
   {!snapshot&&!error?<p role="status">{t('Loading public repository data…')}</p>:error?<p role="status">{t('Public repository data is unavailable.')}</p>:view==='mission'?
-   <div className="engineering-cards">{selected.map(({project:p,feeds,summary})=><article className="engineering-card" key={p.id}>
+   <div className="engineering-cards">{selected.map(({project:p,feeds,summary})=>{
+    const latestTag=summary?.status!=='unavailable'&&typeof summary?.release==='string'?summary.release:null;
+    return <article className="engineering-card" key={p.id}>
     <header className="section-title"><h3>{t(p.name)}</h3><button className="quiet" onClick={()=>context.openContent('explorer',p.id)}>{t('Open in OS')}</button></header>
     <p className="muted">{t(p.subtitle)}</p>
     <div className="engineering-feed"><h4>{t('Latest release')}</h4>{summary?.status!=='unavailable'&&typeof summary?.release==='string'?<a href={'https://github.com/'+p.repo+'/releases/tag/'+encodeURIComponent(summary.release)} target="_blank" rel="noopener noreferrer">{summary.release}</a>:<p>{t(summary?.status!=='unavailable'&&summary?.release===null?'No published release reported':'Data unavailable')}</p>}<p className="muted tiny">{t(summary?.status==='stale'?'Cached snapshot':summary?.status==='ok'?'Public GitHub snapshot':'Data unavailable')}{summary?.fetchedAt?' · '+summary.fetchedAt.slice(0,10):''}</p></div>
-    <div className="engineering-feed-grid">{activityKinds.map(k=><section className="engineering-feed" key={k} data-feed-kind={k}><h4>{t(labels[k])}</h4><FeedStatus feed={feeds[k]} t={t}/>{feeds[k].events.length?feeds[k].events.slice(0,k==='commit'?3:2).map(event=><EventLink key={event.id} event={event} t={t}/>):feeds[k].status!=='unavailable'?<p className="muted">{t('No events reported')}</p>:null}</section>)}</div>
-   </article>)}</div>:
+    <div className="engineering-feed-grid">{activityKinds.map(k=>{
+     const otherReleases=k==='release'&&latestTag!==null;
+     const rows=feeds[k].events.filter(event=>!otherReleases||event.kind!=='release'||event.label!==latestTag);
+     return <section className="engineering-feed" key={k} data-feed-kind={k}><h4>{t(otherReleases?'Other published releases':labels[k])}</h4><FeedStatus feed={feeds[k]} t={t}/>{rows.length?rows.slice(0,k==='commit'?3:2).map(event=><EventLink key={event.id} event={event} t={t}/>):feeds[k].status!=='unavailable'?<p className="muted">{t(otherReleases?'No other releases reported':'No events reported')}</p>:null}</section>
+    })}</div>
+   </article>})}</div>:
    <><p className="muted">{t('Bounded public history; missing feeds are not evidence of inactivity.')}</p><div className="engineering-timeline" aria-label={t('Engineering timeline')}>{events.map(({project:p,event,freshness})=><article key={p.id+'|'+event.kind+'|'+event.id}><div className="engineering-timeline-marker"/><div><div className="engineering-timeline-head"><time dateTime={event.date}>{event.date.slice(0,10)}</time><span>{t(labels[event.kind])}</span>{freshness==='stale'&&<span>{t('Cached snapshot')}</span>}</div><h3>{t(p.name)}</h3><EventLink event={event} t={t}/><button className="quiet" onClick={()=>context.openContent('explorer',p.id)}>{t('Open in OS')}</button></div></article>)}</div>{!events.length&&<p>{t(available?'No events match the filters.':'Data unavailable')}</p>}<details><summary>{t('Source availability')}</summary>{selected.map(item=><section key={item.project.id}><h4>{t(item.project.name)}</h4>{(kind?[kind]:activityKinds).map(k=><div className="engineering-source-row" key={k}><span>{t(labels[k])}</span><FeedStatus feed={item.feeds[k]} t={t}/></div>)}</section>)}</details></>}
  </div>
 }
