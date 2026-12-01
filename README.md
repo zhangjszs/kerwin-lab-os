@@ -114,3 +114,7 @@ Open `?open=files` or a validated virtual path, e.g. `?open=files&path=%2Fnotes%
 ## V1.5 — Lab Assistant
 
 Open `?open=assistant` for local rule-based public resource retrieval. Try `Recommend projects: LiDAR`, `Find notes: SimulationResult` or `Open: /notes/physics.mdx`. Results cite existing sources and require explicit selection to navigate. Queries remain in the current window; no external AI or private data access. [Scope and acceptance](docs/V1.5.md).
+
+## V2.0 development candidate
+
+Engineering Lab combines independent project evidence, small reproducible Playground models and source-pinned ROS2 Trackdrive simulator records. Release status is separate from development; see [V2.0 scope and gates](docs/V2.0.md). No live external iframe or field-validation claim.

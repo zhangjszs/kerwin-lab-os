@@ -1,7 +1,7 @@
 export type Theme = 'dark' | 'light';
 export type WallpaperChoice = 'resolute' | 'aubergine' | 'dune';
 export type AppMode = 'native' | 'content' | 'project' | 'embed' | 'external';
-export type IconName = 'grid'|'folder'|'flask'|'note'|'terminal'|'settings'|'external'|'search'|'chevron'|'minus'|'square'|'restore'|'close'|'code'|'layers'|'github'|'sun'|'moon'|'info'|'arrow'|'globe'|'clock'|'check'|'maximize'|'robotics'|'guidance'|'analytics'|'graph'|'mission'|'journey'|'files'|'assistant'|'playground';
+export type IconName = 'grid'|'folder'|'flask'|'note'|'terminal'|'settings'|'external'|'search'|'chevron'|'minus'|'square'|'restore'|'close'|'code'|'layers'|'github'|'sun'|'moon'|'info'|'arrow'|'globe'|'clock'|'check'|'maximize'|'robotics'|'guidance'|'analytics'|'graph'|'mission'|'journey'|'files'|'assistant'|'playground'|'engineeringlab';
 export interface AppDefinition { id:string; name:string; subtitle:string; icon:IconName; color:string; mode:AppMode; width:number; height:number; dock?:boolean; url?:string; }
 export type ShowcaseType = 'live-web' | 'data-report' | 'engineering-case';
 export interface ProjectMedia { file:string; kind:'screenshot'|'diagram'; alt:string; source:string; width:number; height:number; captureText?:string; }

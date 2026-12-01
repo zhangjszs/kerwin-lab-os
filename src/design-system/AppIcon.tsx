@@ -9,6 +9,7 @@ import settings from './yaru/settings.png';
 import globe from './yaru/globe.png';
 const artwork:Partial<Record<IconName,string>>={grid,folder,flask,note,terminal,settings,globe};
 export function AppIcon({name}:{name:IconName}){
+  if(name==='engineeringlab')return <EngineeringLabIcon/>;
   if(name==='playground')return <PlaygroundIcon/>;
   if(name==='assistant')return <AssistantIcon/>;
   if(name==='files')return <FilesIcon/>;
@@ -83,3 +84,5 @@ function FilesIcon(){return <svg className="app-icon" data-app-icon="files" view
 function AssistantIcon(){return <svg className="app-icon" data-app-icon="assistant" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true" focusable="false"><rect x="9" y="10" width="78" height="80" rx="17" fill="#433761"/><rect x="9" y="6" width="78" height="80" rx="17" fill="#69559b"/><path d="M17 23Q17 14 26 14H70Q79 14 79 23V37H17Z" fill="#8c78b5"/><path d="M23 27h50a5 5 0 0 1 5 5v29a5 5 0 0 1-5 5H45L30 77V66h-7a5 5 0 0 1-5-5V32a5 5 0 0 1 5-5z" fill="#f7f1ff"/><circle cx="48" cy="46" r="11" fill="none" stroke="#69559b" strokeWidth="4"/><path d="m56 54 10 10" stroke="#69559b" strokeWidth="4" strokeLinecap="round"/><path d="m28 37 3-7 3 7 7 3-7 3-3 7-3-7-7-3z" fill="#e95420"/></svg>}
 
 function PlaygroundIcon(){return <svg className="app-icon" data-app-icon="playground" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true" focusable="false"><rect x="9" y="10" width="78" height="80" rx="17" fill="#8c351a"/><rect x="9" y="6" width="78" height="80" rx="17" fill="#d95e30"/><rect x="19" y="18" width="58" height="54" rx="8" fill="#fff2e8"/><path d="M27 61H69M27 61V25M28 52L40 52 40 37 52 37 52 46 64 31" fill="none" stroke="#ad4022" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/><circle cx="64" cy="31" r="5" fill="#6b963b"/></svg>}
+
+function EngineeringLabIcon(){return <svg className="app-icon" data-app-icon="engineeringlab" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true" focusable="false"><rect x="9" y="10" width="78" height="80" rx="17" fill="#254c68"/><rect x="9" y="6" width="78" height="80" rx="17" fill="#427ea3"/><rect x="18" y="18" width="60" height="54" rx="7" fill="#e7f4fc"/><path d="M48 18V72M18 43H48" stroke="#427ea3" strokeWidth="2"/><circle cx="33" cy="30" r="7" fill="#e95420"/><path d="M24 64L31 51 39 61" stroke="#427ea3" strokeWidth="3" fill="none"/><path d="M55 59V46H61V59M65 59V31H71V59" stroke="#427ea3" strokeWidth="4" fill="none"/></svg>}
