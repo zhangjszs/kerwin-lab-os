@@ -14,12 +14,12 @@ Status is determined by the exact main SHA, CI, production manifest and archive,
 | V1.1.0 | Internationalization, nine locales | Pages verification passed at 3bd145b65a853326174d2fc148ff2abd7971a08b; no formal release found |
 | V1.1.1 | Boot Experience | Deployed and archived at aab53fb4caafc4901d6974196bdd3ec6747ccf56; owner acceptance separate |
 | V1.2.0 | Engineering Graph | Deployed and archived at 9a32f9f75baad474ad040795cb77574e7bc60952; Owner authorized merge without independent review |
-| V1.3.0 | Mission Control and Journey | Development candidate |
-| V1.4.0 | Virtual Files | Planned |
-| V1.5 | Lab Assistant | Deferred; no required paid API/backend |
-| V1.6 | Playground | Deferred |
-| V1.7 | Scope to be confirmed | Deferred |
-| V2.0 | Scientific visualization, engineering experiments and architecture/UX convergence | Deferred |
+| V1.3.0 | Mission Control and Journey | Deployed and archived at d651a81eeab6ef9f6f273e0ed48d940cf58602bf; Owner review deferred |
+| V1.4.0 | Virtual Files | Development candidate |
+| V1.5 | Lab Assistant | Planned; no required paid API/backend |
+| V1.6 | Cross-Origin Embedded Apps | Planned |
+| V1.7 | Playground | Planned |
+| V2.0 | Interactive Engineering Lab | Planned; scientific visualization, experiments and architecture/UX convergence |
 | V2.x | Further scope to be confirmed | Deferred |
 
 ## Ordered execution and acceptance
