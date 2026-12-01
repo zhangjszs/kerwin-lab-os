@@ -28,12 +28,12 @@ function TrackGeometry(){
 function BenchmarkEvidence({openContent}:Pick<AppContext,'openContent'>){
  const {t}=useLanguage();
  const [view,setView]=React.useState<'comparison'|'geometry'>('comparison');
- const number=(v:number,integer=false)=>integer?String(v):Number(v.toFixed(4)).toString();
+ const number=(v:number,integer=false)=>integer?String(v):Number(v.toFixed(6)).toString();
  return <section className="lab-evidence" aria-labelledby="lab-benchmark-heading">
   <header><span className="eyebrow">{t('Archived simulator records')}</span><h3 id="lab-benchmark-heading">{t('Trackdrive benchmark records')}</h3><p>{t('Published simulator baseline and profiler records; not field measurements.')}</p><p className="muted tiny">Trackdrive · {baseline.trackVersion} · {baseline.controller} · {baseline.sampleCount} / {profiler.sampleCount} {t('Samples')}</p></header>
   <div className="lab-actions"><button aria-pressed={view==='comparison'} className={view==='comparison'?'primary':'quiet'} onClick={()=>setView('comparison')}>{t('Benchmark comparison')}</button><button aria-pressed={view==='geometry'} className={view==='geometry'?'primary':'quiet'} onClick={()=>setView('geometry')}>{t('Track geometry')}</button><button className="quiet" onClick={()=>openContent('graph','resource:trackdrive-benchmarks')}>{t('Knowledge Graph')}</button></div>
   {view==='comparison'?<div className="lab-table-scroll"><table className="lab-benchmark-table"><caption>{t('Same track and controller; archived runs only, not a controlled causal comparison.')}</caption>
-   <thead><tr><th scope="col">{t('Metric')}</th><th scope="col">{t('Baseline')}</th><th scope="col">{t('Profiler')}</th><th scope="col">{t('Difference')}</th></tr></thead>
+   <thead><tr><th scope="col">{t('Metric')}</th><th scope="col">{t('Baseline')}</th><th scope="col">{t('Profiler')}</th><th scope="col">{t('Profiler − baseline')}</th></tr></thead>
    <tbody>{benchmarkComparison.map(row=><tr key={row.key} data-metric={row.key}><th scope="row">{t(row.label)} {row.unit&&<small>({row.unit})</small>}</th><td>{number(row.baseline,!row.unit)}</td><td>{number(row.profiler,!row.unit)}</td><td>{row.delta>0?'+':''}{number(row.delta,!row.unit)}</td></tr>)}</tbody></table></div>:<TrackGeometry/>}
   <p className="muted">{t('Reported collisions and out-of-bounds events are not proof of safe operation. No benchmark was rerun here.')}</p>
   <div className="lab-source-links"><a href={rosEvidence.baseline} target="_blank" rel="noopener noreferrer">{t('Baseline')} JSON</a><a href={rosEvidence.profiler} target="_blank" rel="noopener noreferrer">{t('Profiler')} JSON</a><a href={rosEvidence.track} target="_blank" rel="noopener noreferrer">{t('Track geometry')} CSV</a><a href={rosEvidence.license} target="_blank" rel="noopener noreferrer">BSD-3-Clause</a></div>
