@@ -12,7 +12,7 @@
     ],
     "repo": "zhangjszs/physical-modelvis",
     "appId": "physvis",
-    "color": "violet",
+    "color": "#69559b",
     "role": "Personal project",
     "highlights": [
       "Interactive 2D diagrams and Three.js experiments",
@@ -56,7 +56,7 @@
       "Astro",
       "MDX"
     ],
-    "color": "orange",
+    "color": "#e95420",
     "role": "Personal project",
     "repo": "zhangjszs/zhangjszs.github.io",
     "highlights": [
@@ -107,7 +107,7 @@
       "Eigen"
     ],
     "repo": "zhangjszs/ROS2-LTS-Final",
-    "color": "blue",
+    "color": "#2563eb",
     "role": "FSAC workspace contribution",
     "highlights": [
       "Cone perception and vehicle state",
@@ -145,7 +145,7 @@
       "Cloudflare Workers"
     ],
     "repo": "HUAT-FSAC/Guidance-Astro",
-    "color": "orange",
+    "color": "#e95420",
     "role": "Team project",
     "highlights": [
       "Public team portal and technical archive",
@@ -195,7 +195,7 @@
       "Redis"
     ],
     "repo": "zhangjszs/-weibo-sentiment-analysis",
-    "color": "violet",
+    "color": "#69559b",
     "role": "Personal project",
     "highlights": [
       "Data collection and configurable sentiment analysis",
