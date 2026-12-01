@@ -459,5 +459,8 @@
   "Reported collisions and out-of-bounds events are not proof of safe operation. No benchmark was rerun here.": "衝突・逸脱の報告は安全運転の証明ではありません。ここではベンチマークを再実行していません。",
   "Source revision": "ソースリビジョン",
   "Research workspace": "研究ワークスペース",
-  "Open the related tools in separate windows. Heavy computation stays in independent projects.": "関連ツールは別ウィンドウで開きます。重い計算は独立プロジェクトに留めます。"
+  "Open the related tools in separate windows. Heavy computation stays in independent projects.": "関連ツールは別ウィンドウで開きます。重い計算は独立プロジェクトに留めます。",
+  "Left boundary (type 0)": "左側境界（タイプ 0）",
+  "Right boundary (type 1)": "右側境界（タイプ 1）",
+  "Marker cones (types 2 / 3: large yellow / red)": "マーカーコーン（タイプ 2 / 3：大型黄 / 赤）"
 }

@@ -10,19 +10,30 @@ import './engineering-lab.css';
 
 const physics=projects.find(p=>p.id==='physvis')!;
 const robotics=projects.find(p=>p.id==='ros2')!;
+// The archived track is immutable; compute its projection once, not on rerender.
+const minX=Math.min(...trackCones.map(c=>c.x)),maxX=Math.max(...trackCones.map(c=>c.x));
+const minY=Math.min(...trackCones.map(c=>c.y)),maxY=Math.max(...trackCones.map(c=>c.y));
+const scale=Math.min(510/(maxX-minX||1),235/(maxY-minY||1));
+const mapX=(x:number)=>20+(510-(maxX-minX)*scale)/2+(x-minX)*scale;
+const mapY=(y:number)=>20+(235-(maxY-minY)*scale)/2+(maxY-y)*scale;
+// Upstream cone_types.h: 0=blue, 1=yellow, 2=large yellow, 3=red.
+// Trackdrive uses blue on the left and yellow on the right; marker types 2/3 are
+// represented together in purple, not claimed as present in this archived CSV.
+const coneLegend=[
+ {key:'left',color:'#5c97db',label:'Left boundary (type 0)'},
+ {key:'right',color:'#e0a82e',label:'Right boundary (type 1)'},
+ {key:'marker',color:'#9c77c5',label:'Marker cones (types 2 / 3: large yellow / red)'}
+] as const;
 function TrackGeometry(){
  const {t}=useLanguage();
- const minX=Math.min(...trackCones.map(c=>c.x)),maxX=Math.max(...trackCones.map(c=>c.x));
- const minY=Math.min(...trackCones.map(c=>c.y)),maxY=Math.max(...trackCones.map(c=>c.y));
- const scale=Math.min(510/(maxX-minX||1),235/(maxY-minY||1));
- const mapX=(x:number)=>20+(510-(maxX-minX)*scale)/2+(x-minX)*scale;
- const mapY=(y:number)=>20+(235-(maxY-minY)*scale)/2+(maxY-y)*scale;
  return <figure className="lab-track">
-  <svg viewBox="0 0 550 275" role="img" aria-label={t('Archived simulated cone layout')}><rect width="550" height="275" rx="8" fill="currentColor" opacity=".045"/>
-   {trackCones.map((c,i)=><circle key={i} data-track-cone={c.type} cx={mapX(c.x)} cy={mapY(c.y)} r="2.5" fill={c.type===0?'#5c97db':c.type===1?'#e0a82e':'#9c77c5'}/>)}
-   <path d={'M20 260h'+scale*5} stroke="currentColor" strokeWidth="2"/><text x="20" y="253" fill="currentColor" fontSize="10">5 m</text>
+  <svg viewBox="0 0 550 310" role="img" aria-label={t('Archived simulated cone layout')}><rect width="550" height="310" rx="8" fill="currentColor" opacity=".045"/>
+   {trackCones.map((c,i)=><circle key={i} data-track-cone={c.type} cx={mapX(c.x)} cy={mapY(c.y)} r="2.5" fill={coneLegend[c.type===0?0:c.type===1?1:2].color}/>)}
+   <g data-track-scale="true"><path d={'M20 295h'+scale*5} stroke="currentColor" strokeWidth="2"/><text x="20" y="285" fill="currentColor" fontSize="10">5 m</text></g>
   </svg>
-  <figcaption><span>{t('Archived simulated cone layout')}</span><span>{t('{count} cones',{count:trackCones.length})}</span><a href={rosEvidence.track} target="_blank" rel="noopener noreferrer">{t('Source')}</a></figcaption>
+  <figcaption><span>{t('Archived simulated cone layout')}</span><span>{t('{count} cones',{count:trackCones.length})}</span><a href={rosEvidence.track} target="_blank" rel="noopener noreferrer">{t('Source')}</a>
+   <ul className="lab-cone-legend">{coneLegend.map(item=><li key={item.key} data-cone-legend={item.key}><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="5" fill={item.color}/></svg><span>{t(item.label)}</span></li>)}</ul>
+  </figcaption>
  </figure>;
 }
 function BenchmarkEvidence({openContent}:Pick<AppContext,'openContent'>){

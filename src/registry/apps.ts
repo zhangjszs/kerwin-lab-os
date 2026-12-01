@@ -27,27 +27,27 @@ export function parseProject(row:RawProject):ProjectDefinition{
 export const projects:ProjectDefinition[]=projectsData.map(parseProject);
 const projectAppIcons:Partial<Record<string,IconName>>={ros2:'robotics',guidance:'guidance',weibo:'analytics'};
 export const apps: AppDefinition[] = [
-  {id:'workbench',name:'Workbench',subtitle:'Engineering workspace',icon:'grid',color:'orange',mode:'native',width:880,height:710,dock:true},
-  {id:'explorer',name:'Projects',subtitle:'Project Explorer',icon:'folder',color:'gold',mode:'native',width:800,height:550,dock:true},
-  {id:'physvis',name:'PhysVis',subtitle:'Scientific simulation',icon:'flask',color:'violet',mode:'embed',width:1060,height:680,dock:true,url:'https://zhangjszs.github.io/physical-modelvis/'},
-  {id:'notebook',name:'Notebook',subtitle:'Architecture & notes',icon:'note',color:'blue',mode:'content',width:740,height:610,dock:true},
-  {id:'terminal',name:'Terminal',subtitle:'Workspace commands',icon:'terminal',color:'dark',mode:'native',width:640,height:380,dock:true},
-  {id:'settings',name:'Settings',subtitle:'Appearance & system',icon:'settings',color:'grey',mode:'native',width:570,height:470,dock:true},
-  {id:'homepage',name:'Homepage',subtitle:'Original personal website',icon:'globe',color:'blue',mode:'external',width:640,height:480,url:'https://zhangjszs.github.io/'},
-  {id:'graph',name:'Knowledge Graph',subtitle:'Engineering relationships',icon:'graph',color:'violet',mode:'native',width:1100,height:720},
-  {id:'mission',name:'Mission Control',subtitle:'Public engineering activity',icon:'mission',color:'blue',mode:'native',width:1080,height:730},
-  {id:'journey',name:'Journey',subtitle:'Engineering timeline',icon:'journey',color:'orange',mode:'native',width:1000,height:710},
-  {id:'files',name:'Files',subtitle:'Read-only virtual resources',icon:'files',color:'gold',mode:'native',width:980,height:690},
-  {id:'assistant',name:'Lab Assistant',subtitle:'Local knowledge and navigation',icon:'assistant',color:'violet',mode:'native',width:920,height:690},
-  {id:'playground',name:'Playground',subtitle:'Interactive engineering experiments',icon:'playground',color:'orange',mode:'native',width:980,height:740},
-  {id:'engineeringlab',name:'Engineering Lab',subtitle:'Research and reproducible evidence',icon:'engineeringlab',color:'blue',mode:'native',width:1100,height:760},
+  {id:'workbench',name:'Workbench',subtitle:'Engineering workspace',icon:'grid',color:'#e95420',mode:'native',width:880,height:710,dock:true},
+  {id:'explorer',name:'Projects',subtitle:'Project Explorer',icon:'folder',color:'#d1a23a',mode:'native',width:800,height:550,dock:true},
+  {id:'physvis',name:'PhysVis',subtitle:'Scientific simulation',icon:'flask',color:'#69559b',mode:'embed',width:1060,height:680,dock:true,url:'https://zhangjszs.github.io/physical-modelvis/'},
+  {id:'notebook',name:'Notebook',subtitle:'Architecture & notes',icon:'note',color:'#2563eb',mode:'content',width:740,height:610,dock:true},
+  {id:'terminal',name:'Terminal',subtitle:'Workspace commands',icon:'terminal',color:'#242424',mode:'native',width:640,height:380,dock:true},
+  {id:'settings',name:'Settings',subtitle:'Appearance & system',icon:'settings',color:'#666666',mode:'native',width:570,height:470,dock:true},
+  {id:'homepage',name:'Homepage',subtitle:'Original personal website',icon:'globe',color:'#2563eb',mode:'external',width:640,height:480,url:'https://zhangjszs.github.io/'},
+  {id:'graph',name:'Knowledge Graph',subtitle:'Engineering relationships',icon:'graph',color:'#69559b',mode:'native',width:1100,height:720},
+  {id:'mission',name:'Mission Control',subtitle:'Public engineering activity',icon:'mission',color:'#2563eb',mode:'native',width:1080,height:730},
+  {id:'journey',name:'Journey',subtitle:'Engineering timeline',icon:'journey',color:'#e95420',mode:'native',width:1000,height:710},
+  {id:'files',name:'Files',subtitle:'Read-only virtual resources',icon:'files',color:'#d1a23a',mode:'native',width:980,height:690},
+  {id:'assistant',name:'Lab Assistant',subtitle:'Local knowledge and navigation',icon:'assistant',color:'#69559b',mode:'native',width:920,height:690},
+  {id:'playground',name:'Playground',subtitle:'Interactive engineering experiments',icon:'playground',color:'#e95420',mode:'native',width:980,height:740},
+  {id:'engineeringlab',name:'Engineering Lab',subtitle:'Research and reproducible evidence',icon:'engineeringlab',color:'#2563eb',mode:'native',width:1100,height:760},
   ...projects.filter(p=>p.appId&&p.appId!=='physvis').map((p):AppDefinition=>({id:p.appId!,name:p.name,subtitle:p.subtitle,icon:projectAppIcons[p.appId!]??(p.category==='Robotics'?'flask':p.category==='Data'?'folder':'globe'),color:p.color,mode:'project',width:920,height:680}))
 ];
 export const appById = (id:string) => apps.find(a=>a.id===id);
 export function validateRegistry(){
   validateEmbedApprovals(projects,embedApprovals);
   if(new Set(apps.map(a=>a.id)).size!==apps.length || new Set(projects.map(p=>p.id)).size!==projects.length) throw new Error('Duplicate registry ID');
-  for(const a of apps){if(!/^[a-z0-9-]+$/.test(a.id)) throw new Error('Invalid app ID');if((a.mode==='embed'||a.mode==='external')&&(!a.url||new URL(a.url).protocol!=='https:'))throw new Error('Invalid external URL');}
+  for(const a of apps){if(!/^[a-z0-9-]+$/.test(a.id)) throw new Error('Invalid app ID');if(!/^#[0-9a-f]{6}$/i.test(a.color))throw new Error('Invalid app color: '+a.id);if((a.mode==='embed'||a.mode==='external')&&(!a.url||new URL(a.url).protocol!=='https:'))throw new Error('Invalid external URL');}
   for(const p of projects){if(p.appId&&!['project','embed'].includes(appById(p.appId)?.mode??''))throw Error('Invalid project app: '+p.appId);if(p.embedUrl&&(!p.appId||appById(p.appId)?.mode!=='embed'))throw Error('Embed opt-in requires registered embed app: '+p.id);}
   for(const a of apps.filter(a=>a.mode==='embed'||a.mode==='project'))if(projects.filter(p=>p.appId===a.id).length!==1)throw Error('Expected exactly one project for app: '+a.id);
 }

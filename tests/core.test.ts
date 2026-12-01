@@ -95,3 +95,17 @@ test('V0.6 application icons are distinct',()=>{
  assert.equal(new Set(apps.map(a=>a.icon)).size,apps.length);
  assert.deepEqual(['ros2','guidance','weibo'].map(id=>appById(id)?.icon),['robotics','guidance','analytics']);
 });
+
+test('every native and project application uses a six-digit hexadecimal color',()=>{
+ assert.equal(appById('engineeringlab')?.color,'#2563eb');
+ assert.ok(apps.every(a=>/^#[0-9a-f]{6}$/i.test(a.color)));
+ for(const project of projects.filter(p=>p.appId&&p.appId!=='physvis'))assert.equal(appById(project.appId!)?.color,project.color);
+ const app=appById('engineeringlab')!,original=app.color;
+ try{
+  for(const invalid of ['blue','#abc','#2563eb80','rgb(1,2,3)','#gggggg','']){
+   app.color=invalid;
+   assert.throws(()=>validateRegistry(),/Invalid app color: engineeringlab/);
+  }
+ }finally{app.color=original}
+ assert.doesNotThrow(()=>validateRegistry());
+});

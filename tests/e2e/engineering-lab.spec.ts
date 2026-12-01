@@ -12,6 +12,20 @@ test('Engineering Lab displays archived source-pinned comparison, geometry and r
  await lab.getByRole('button',{name:'Track geometry',exact:true}).click();
  await expect(lab.locator('[data-track-cone]')).toHaveCount(250);
  await expect(lab.getByRole('img',{name:'Archived simulated cone layout'})).toBeVisible();
+ const legend=lab.locator('.lab-cone-legend');
+ await expect(legend.locator('li')).toHaveCount(3);
+ for(const [key,label,color] of [['left','Left boundary (type 0)','#5c97db'],['right','Right boundary (type 1)','#e0a82e'],['marker','Marker cones (types 2 / 3: large yellow / red)','#9c77c5']]){
+  const item=legend.locator('[data-cone-legend="'+key+'"]');
+  await expect(item).toHaveText(label);await expect(item.locator('circle')).toHaveAttribute('fill',color);
+ }
+ const clearance=await lab.locator('.lab-track > svg').evaluate(svg=>{
+  const cones=Array.from(svg.querySelectorAll<SVGCircleElement>('[data-track-cone]'));
+  const bottom=Math.max(...cones.map(cone=>{const b=cone.getBBox();return b.y+b.height}));
+  const scale=svg.querySelector<SVGGElement>('[data-track-scale]')!.getBBox();
+  const box=(svg as SVGSVGElement).viewBox.baseVal;
+  return {gap:scale.y-bottom,bottom:box.y+box.height-(scale.y+scale.height)};
+ });
+ expect(clearance.gap).toBeGreaterThan(8);expect(clearance.bottom).toBeGreaterThan(8);
  await lab.getByRole('button',{name:/A\* path planning/}).click();
  await expect(page.locator('#window-playground [data-metric="path"]')).toHaveText('13');
  await expect(page).toHaveURL(/experiment=astar/);

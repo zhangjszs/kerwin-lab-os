@@ -459,5 +459,8 @@
   "Reported collisions and out-of-bounds events are not proof of safe operation. No benchmark was rerun here.": "Las colisiones y salidas de pista no demuestran un funcionamiento seguro. Aquí no se ha repetido la prueba.",
   "Source revision": "Revisión de origen",
   "Research workspace": "Espacio de investigación",
-  "Open the related tools in separate windows. Heavy computation stays in independent projects.": "Abre las herramientas relacionadas en ventanas separadas. Los cálculos pesados permanecen en proyectos independientes."
+  "Open the related tools in separate windows. Heavy computation stays in independent projects.": "Abre las herramientas relacionadas en ventanas separadas. Los cálculos pesados permanecen en proyectos independientes.",
+  "Left boundary (type 0)": "Límite izquierdo (tipo 0)",
+  "Right boundary (type 1)": "Límite derecho (tipo 1)",
+  "Marker cones (types 2 / 3: large yellow / red)": "Conos de señalización (tipos 2 / 3: amarillos grandes / rojos)"
 }

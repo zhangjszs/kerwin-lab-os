@@ -459,5 +459,8 @@
   "Reported collisions and out-of-bounds events are not proof of safe operation. No benchmark was rerun here.": "충돌 및 경계 이탈 기록은 안전 운행의 증거가 아닙니다. 여기서 벤치마크를 재실행하지 않았습니다.",
   "Source revision": "소스 리비전",
   "Research workspace": "연구 작업 공간",
-  "Open the related tools in separate windows. Heavy computation stays in independent projects.": "관련 도구를 별도 창에서 엽니다. 고부하 계산은 독립 프로젝트에서 수행합니다."
+  "Open the related tools in separate windows. Heavy computation stays in independent projects.": "관련 도구를 별도 창에서 엽니다. 고부하 계산은 독립 프로젝트에서 수행합니다.",
+  "Left boundary (type 0)": "왼쪽 경계(유형 0)",
+  "Right boundary (type 1)": "오른쪽 경계(유형 1)",
+  "Marker cones (types 2 / 3: large yellow / red)": "표지 콘(유형 2 / 3: 대형 노란색 / 빨간색)"
 }

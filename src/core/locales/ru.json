@@ -459,5 +459,8 @@
   "Reported collisions and out-of-bounds events are not proof of safe operation. No benchmark was rerun here.": "Сообщения о столкновениях и выходах за границы не доказывают безопасную работу. Тест здесь не повторялся.",
   "Source revision": "Ревизия источника",
   "Research workspace": "Исследовательское пространство",
-  "Open the related tools in separate windows. Heavy computation stays in independent projects.": "Открывайте связанные инструменты в отдельных окнах. Тяжёлые вычисления остаются в независимых проектах."
+  "Open the related tools in separate windows. Heavy computation stays in independent projects.": "Открывайте связанные инструменты в отдельных окнах. Тяжёлые вычисления остаются в независимых проектах.",
+  "Left boundary (type 0)": "Левая граница (тип 0)",
+  "Right boundary (type 1)": "Правая граница (тип 1)",
+  "Marker cones (types 2 / 3: large yellow / red)": "Маркерные конусы (типы 2 / 3: большие жёлтые / красные)"
 }

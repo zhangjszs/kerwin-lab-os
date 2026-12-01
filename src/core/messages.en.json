@@ -459,5 +459,8 @@
   "Reported collisions and out-of-bounds events are not proof of safe operation. No benchmark was rerun here.",
   "Source revision",
   "Research workspace",
-  "Open the related tools in separate windows. Heavy computation stays in independent projects."
+  "Open the related tools in separate windows. Heavy computation stays in independent projects.",
+  "Left boundary (type 0)",
+  "Right boundary (type 1)",
+  "Marker cones (types 2 / 3: large yellow / red)"
 ]

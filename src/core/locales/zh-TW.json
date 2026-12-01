@@ -459,5 +459,8 @@
   "Reported collisions and out-of-bounds events are not proof of safe operation. No benchmark was rerun here.": "碰撞及越界記錄不能證明安全執行。本工作台未重新執行基準。",
   "Source revision": "來源修訂版本",
   "Research workspace": "研究工作區",
-  "Open the related tools in separate windows. Heavy computation stays in independent projects.": "在獨立視窗開啟相關工具。重運算仍由獨立專案承擔。"
+  "Open the related tools in separate windows. Heavy computation stays in independent projects.": "在獨立視窗開啟相關工具。重運算仍由獨立專案承擔。",
+  "Left boundary (type 0)": "左側邊界（類型 0）",
+  "Right boundary (type 1)": "右側邊界（類型 1）",
+  "Marker cones (types 2 / 3: large yellow / red)": "標記錐筒（類型 2 / 3：大型黃錐 / 紅錐）"
 }
