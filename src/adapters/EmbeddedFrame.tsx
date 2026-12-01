@@ -1,6 +1,7 @@
 import React from 'react';
 import type {Theme} from '../core/contracts';
-import {BRIDGE_TIMEOUT_MS,createBridgeSession,isBridgeOrigin} from '../core/bridge';
+import {BRIDGE_TIMEOUT_MS,createBridgeSession} from '../core/bridge';
+import {isIndependentEmbedURL} from '../core/embed-policy';
 import {useLanguage} from '../core/i18n';
 import {Icon} from '../design-system/Icon';
 
@@ -18,7 +19,9 @@ export function EmbeddedFrame({url,name,standalone,theme,visible,active,onExit,r
  const loadCount=React.useRef(0);
  const currentView=React.useRef({theme,visible,active});
  currentView.current={theme,visible,active};
- const allowed=isBridgeOrigin(url.origin)&&url.origin!==location.origin&&url.origin!=='https://zhangjszs.github.io'&&!url.username&&!url.password;
+ // Final render-time guard: never instantiate allow-scripts + allow-same-origin
+ // for a same-origin, non-HTTPS or credential-bearing URL, even if called directly.
+ const allowed=isIndependentEmbedURL(url,location.origin);
  const stop=React.useCallback(()=>{
   window.clearTimeout(timer.current);
   sessionRef.current?.dispose();sessionRef.current=null;

@@ -3,7 +3,7 @@ import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import {projects} from '../src/registry/apps';
 import {embedApprovals} from '../src/registry/embed-approvals';
-import {approvedFrameOrigins,resolveReviewedEmbed,validateEmbedApprovals} from '../src/core/embed-policy';
+import {approvedFrameOrigins,isIndependentEmbedURL,resolveReviewedEmbed,validateEmbedApprovals} from '../src/core/embed-policy';
 import {createBridgeSession,embedURL,isBridgeOrigin,sendTheme,sendVisibility} from '../src/core/bridge';
 import type {Theme} from '../src/core/contracts';
 const host='https://zhangjszs.github.io',origin='https://independent.example';
@@ -21,15 +21,54 @@ test('reviewed exact URL opt-in is required and same-origin stays denied',()=>{
  assert.throws(()=>validateEmbedApprovals([project],[approval,approval]));
  assert.doesNotThrow(()=>validateEmbedApprovals([project],[approval]));
 });
+test('even an approved URL is forbidden on the same runtime or public OS origin',()=>{
+ for(const sameHost of [host,origin,'https://future-os.example:8443']){
+  const sameProject={...project,embedUrl:sameHost+'/independent-path'};
+  const sameApproval={...approval,embedUrl:sameProject.embedUrl};
+  assert.equal(resolveReviewedEmbed(sameProject,sameHost,[sameApproval]),null);
+  assert.throws(()=>validateEmbedApprovals([sameProject],[sameApproval],sameHost),/Invalid reviewed embed approval/);
+  assert.equal(isIndependentEmbedURL(new URL(sameProject.embedUrl),sameHost),false);
+ }
+ const canonical={...project,embedUrl:'https://INDEPENDENT.example:443/other-path'};
+ const canonicalApproval={...approval,embedUrl:canonical.embedUrl};
+ assert.equal(resolveReviewedEmbed(canonical,origin,[canonicalApproval]),null);
+ assert.throws(()=>validateEmbedApprovals([canonical],[canonicalApproval],origin));
+ // The public OS origin remains forbidden on an alternate runtime host.
+ const publicProject={...project,embedUrl:host+'/other-app'};
+ assert.equal(resolveReviewedEmbed(publicProject,origin,[{...approval,embedUrl:publicProject.embedUrl}]),null);
+ assert.equal(isIndependentEmbedURL(new URL('blob:https://independent.example/id'),host),false);
+ assert.equal(isIndependentEmbedURL(new URL('https://user:secret@independent.example'),host),false);
+ assert.equal(isIndependentEmbedURL(new URL(project.embedUrl),'null'),false);
+ assert.equal(isIndependentEmbedURL(new URL(project.embedUrl),host+'/path'),false);
+ assert.equal(isIndependentEmbedURL(new URL(project.embedUrl),'http://localhost:4173'),true);
+ assert.equal(isIndependentEmbedURL(new URL(project.embedUrl),host),true);
+});
+function assertFrameSources(csp:string,origins:readonly string[],label:string){
+ const directives=[...csp.matchAll(/\bframe-src\s+([^;"]+)(?:;|"|$)/gi)];
+ assert.equal(directives.length,1,label);
+ assert.deepEqual(directives[0][1].trim().split(/\s+/).sort(),origins.length?[...origins].sort():["'none'"],label);
+}
+test('CSP exact-origin gate detects missing, extra, wildcard, self and duplicate directives',()=>{
+ const origins=approvedFrameOrigins([approval,{...approval,projectId:'another',embedUrl:origin+'/another'},{...approval,projectId:'third',embedUrl:'https://second.example/path'}]);
+ assert.deepEqual(origins,[origin,'https://second.example']);
+ assert.doesNotThrow(()=>assertFrameSources("default-src 'self'; frame-src https://second.example "+origin+";",origins,'fixture'));
+ assert.doesNotThrow(()=>assertFrameSources("frame-src 'none'",[],'empty'));
+ for(const csp of ["default-src 'self';","frame-src "+origin+";","frame-src *;","frame-src 'self' "+origins.join(' ')+";","frame-src "+origins.join(' ')+" https://extra.example;","frame-src "+origins.join(' ')+"; frame-src 'none';","frame-src 'none';"]){
+  assert.throws(()=>assertFrameSources(csp,origins,'fixture'));
+ }
+ assert.throws(()=>assertFrameSources("frame-src 'self';",[],'empty'));
+});
 test('production CSP directives exactly match reviewed registry origins, currently none',()=>{
  validateEmbedApprovals(projects,embedApprovals);
- const origins=approvedFrameOrigins(embedApprovals),expected=origins.length?origins:["'none'"];
- for(const path of ['index.html','public/_headers']){
-  const text=readFileSync(new URL('../'+path,import.meta.url),'utf8');
-  const directives=[...text.matchAll(/\bframe-src\s+([^;"]+)(?:;|")/g)];
-  assert.equal(directives.length,1,path);
-  assert.deepEqual(directives[0][1].trim().split(/\s+/).sort(),[...expected].sort(),path);
- }
+ const origins=approvedFrameOrigins(embedApprovals);
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const policies=[...html.matchAll(/<meta\s+http-equiv="Content-Security-Policy"\s+content="([^"]*)"[^>]*>/gi)];
+ assert.equal(policies.length,1,'index.html must have exactly one CSP meta');
+ assertFrameSources(policies[0][1],origins,'index.html');
+ const headers=readFileSync(new URL('../public/_headers',import.meta.url),'utf8');
+ const headerPolicies=[...headers.matchAll(/^\s*Content-Security-Policy:[ \t]*([^\r\n]+)$/gim)];
+ assert.equal(headerPolicies.length,1,'public/_headers must have exactly one CSP header');
+ assertFrameSources(headerPolicies[0][1],origins,'public/_headers');
  assert.equal(embedApprovals.length,0,'V1.6 does not authorize any production origin');
  assert.ok(projects.every(p=>!resolveReviewedEmbed(p,host,embedApprovals)));
 });

@@ -3,7 +3,8 @@ import {createRoot} from 'react-dom/client';
 import {EmbeddedFrame} from '../../src/adapters/EmbeddedFrame';
 import type {Theme} from '../../src/core/contracts';
 
-const appURL=new URL('https://app.lab-os.test/experiment?embed=os');
+// Test-only direct renderer invocation bypasses the registry to exercise the final guard.
+const appURL=new URL(new URLSearchParams(location.search).has('same-origin')?location.origin+'/same-origin-target':'https://app.lab-os.test/experiment?embed=os');
 function Fixture(){
  const [open,setOpen]=React.useState(true),[theme,setTheme]=React.useState<Theme>('light'),[visible,setVisible]=React.useState(true),[active,setActive]=React.useState(true),[messages,setMessages]=React.useState(0);
  React.useEffect(()=>{

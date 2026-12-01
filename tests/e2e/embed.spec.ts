@@ -36,7 +36,7 @@ test.beforeAll(async()=>{
  if(chunks.length!==1||chunks[0].type!=='chunk')throw Error('Expected a single test-only bundle');
  bundle=chunks[0].code;sdk=await readFile(new URL('../../public/sdk/bridge-v1.mjs',import.meta.url),'utf8');
 });
-async function fixture(page:Page){
+async function fixture(page:Page,sameOrigin=false){
  const errors:string[]=[];
  page.on('pageerror',error=>errors.push(error.message));
  page.on('console',message=>{if(message.type()==='error')errors.push(message.text())});
@@ -53,7 +53,8 @@ async function fixture(page:Page){
   if(['/experiment','/sibling','/'].includes(url.pathname))return route.fulfill({contentType:'text/html',headers:{'content-security-policy':"default-src 'none'; script-src 'self'; frame-ancestors "+host},body:childHTML});
   return route.fulfill({status:404,body:''});
  });
- await page.goto(host+'/');
+ await page.goto(host+'/'+(sameOrigin?'?same-origin=1':''));
+ if(sameOrigin)return;
  try{await expect(page.locator('.embed-bar [role="status"]')).toHaveText('Frame loaded · awaiting bridge')}catch(error){console.error('Fixture browser diagnostics:',JSON.stringify({errors,html:(await page.content()).slice(0,3000)}));throw error}
 }
 test('actual cross-origin iframe handshake, exact sender, theme, visibility, navigation, retry and close',async({page})=>{
@@ -112,3 +113,16 @@ test('production build stays link-first and CSP denies all frames even with quer
  await expect(win.locator('[data-embed-policy]')).toHaveText('Standalone only: shared origin is not eligible for embedding.');
  await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute('content',/frame-src 'none'/);
 });
+
+test('direct same-origin EmbeddedFrame invocation fails closed before creating an iframe or request',async({page})=>{
+ const requests:string[]=[];
+ page.on('request',request=>{if(request.url()===host+'/same-origin-target')requests.push(request.url())});
+ await fixture(page,true);
+ await expect(page.getByText('Inline viewing is not approved.')).toBeVisible();
+ await expect(page.locator('.embed-body iframe')).toHaveCount(0);
+ await expect(page.locator('iframe[src="'+host+'/same-origin-target"]')).toHaveCount(0);
+ assertNoRequests(requests);
+ await page.getByRole('button',{name:'Return to preview'}).click();
+ await expect(page.getByText('Inline viewing is not approved.')).toHaveCount(0);
+});
+function assertNoRequests(requests:string[]){expect(requests).toEqual([])}
