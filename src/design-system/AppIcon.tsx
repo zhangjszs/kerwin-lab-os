@@ -9,6 +9,7 @@ import settings from './yaru/settings.png';
 import globe from './yaru/globe.png';
 const artwork:Partial<Record<IconName,string>>={grid,folder,flask,note,terminal,settings,globe};
 export function AppIcon({name}:{name:IconName}){
+  if(name==='files')return <FilesIcon/>;
   if(name==='graph')return <GraphIcon/>;
   if(name==='mission'||name==='journey')return <ActivityIcon name={name}/>;
   if(name==='robotics'||name==='guidance'||name==='analytics')return <ProjectAppIcon name={name}/>;
@@ -74,3 +75,5 @@ function ActivityIcon({name}:{name:'mission'|'journey'}){
   {mission?<><rect x="20" y="23" width="56" height="48" rx="6" fill="#e8f5fa"/><path d="M27 59L38 43L47 51L56 33L68 45" fill="none" stroke="#286889" strokeWidth="4" strokeLinejoin="round"/><path d="M27 62H69" stroke="#91b7c9" strokeWidth="2"/><circle cx="68" cy="45" r="4" fill="#e95420"/></>:<><rect x="20" y="23" width="56" height="48" rx="6" fill="#fff1e4"/><path d="M34 30V64M34 36H66M34 48H60M34 60H68" stroke="#9a5035" strokeWidth="3"/><circle cx="34" cy="36" r="5" fill="#e95420"/><circle cx="34" cy="48" r="5" fill="#e95420"/><circle cx="34" cy="60" r="5" fill="#e95420"/></>}
  </svg>
 }
+
+function FilesIcon(){return <svg className="app-icon" data-app-icon="files" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true" focusable="false"><rect x="9" y="10" width="78" height="80" rx="17" fill="#85492b"/><rect x="9" y="6" width="78" height="80" rx="17" fill="#cf8842"/><path d="M17 23Q17 14 26 14H70Q79 14 79 23V37H17Z" fill="#e6ac61"/><path d="M20 37V27h21l6 7h29v39H20z" fill="#ffe5b5"/><path d="M25 43h45v24H25z" fill="#d8a369"/><path d="M31 48h11v14H31zM47 48h17v4H47zM47 56h17v4H47z" fill="#fff6e5"/></svg>}
