@@ -102,3 +102,7 @@ Nine locales with lazy-loaded translations; V1.1.1 adds a first-visit, skippable
 ## V1.2 — Engineering Graph
 
 The native Knowledge Graph aggregates public project, note, technology, resource and research relationships from existing sources. See [design and acceptance](docs/V1.2.md). Precise links: `?open=graph&node=project%3Aphysvis`, `?open=explorer&project=physvis`, `?open=notebook&note=physics`. The graph UI is lazy-loaded; no graph database or runtime API.
+
+## V1.3 — Mission Control and Journey
+
+The native Mission Control (`?open=mission`) and Journey (`?open=journey`) consume the same build-time GitHub snapshot and typed event model. Five existing registered public projects, bounded history, independent source freshness and safe direct links. A GitHub CI or deployment status is not a live system health check. See [design and acceptance](docs/V1.3.md).

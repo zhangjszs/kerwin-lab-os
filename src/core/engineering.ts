@@ -4,7 +4,8 @@ export interface ProjectActivity {project:ProjectDefinition;feeds:Record<Activit
 export interface EngineeringEvent {project:ProjectDefinition;event:ActivityEvent;freshness:'ok'|'stale'}
 export function projectActivity(projects:readonly ProjectDefinition[],snapshot:Snapshot|null,now=Date.now()):ProjectActivity[]{
  return projects.map(project=>{
-  const summary=snapshot?.entries.find(e=>e.repo===project.repo);
+  const raw=snapshot?.entries.find(e=>e.repo===project.repo);
+  const summary:ProjectActivity['summary']=raw?.status==='ok'&&(!raw.fetchedAt||now-Date.parse(raw.fetchedAt)>48*3600000)?{...raw,status:'stale'}:raw;
   const feeds=Object.fromEntries(activityKinds.map(kind=>[kind,effectiveFeed(summary?.status==='unavailable'?undefined:summary?.activity?.[kind],now)])) as ProjectActivity['feeds'];
   return {project,feeds,summary};
  });

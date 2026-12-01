@@ -5,7 +5,7 @@ const ciStates=['queued','in_progress','completed','requested','waiting','pendin
 const ciConclusions=['success','failure','neutral','cancelled','skipped','timed_out','action_required','stale','startup_failure'];
 const deploymentStates=['error','failure','inactive','in_progress','queued','pending','success'];
 const record=x=>x&&typeof x==='object'&&!Array.isArray(x);
-const date=x=>typeof x==='string'&&x.length<=40&&Number.isFinite(Date.parse(x));
+const date=x=>typeof x==='string'&&x.length<=40&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/.test(x)&&Number.isFinite(Date.parse(x));
 const str=(x,max)=>typeof x==='string'&&x.length>0&&x.length<=max;
 const safeRepo=repo=>typeof repo==='string'&&/^[\w.-]+\/[\w.-]+$/.test(repo)&&!repo.split('/').some(p=>p==='.'||p==='..');
 export function sanitizeEvent(repo,kind,row){
@@ -19,9 +19,10 @@ export function sanitizeEvent(repo,kind,row){
   case 'commit':
    if(!shaPattern.test(row.id)||!str(row.label,4000))return null;
    return {...event,label:row.label,sha:row.id,url:base+'/commit/'+row.id};
-  case 'release':
-   if(!str(row.label,200)||row.id!==row.label||typeof row.prerelease!=='boolean')return null;
-   return {...event,label:row.label,prerelease:row.prerelease,url:base+'/releases/tag/'+encodeURIComponent(row.id)};
+  case 'release': {
+   if(!str(row.label,200)||row.id!==row.label||typeof row.prerelease!=='boolean'||row.id.split('/').some(part=>!part||part==='.'||part==='..')||/[\x00-\x20\x7f~^:?*\[\\]/.test(row.id))return null;
+   try{return {...event,label:row.label,prerelease:row.prerelease,url:base+'/releases/tag/'+encodeURIComponent(row.id)}}catch{return null}
+  }
   case 'ci':
    if(!numberPattern.test(row.id)||!shaPattern.test(row.sha??'')||!str(row.label,200)||!ciStates.includes(row.state)||!(row.conclusion===null||ciConclusions.includes(row.conclusion)))return null;
    if(row.state!=='completed'&&row.conclusion!==null)return null;

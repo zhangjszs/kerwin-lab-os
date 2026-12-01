@@ -23,7 +23,7 @@ try{
   assert.ok((await page.goto(url.href,{waitUntil:'domcontentloaded'}))?.ok());
   await expect(page.getByRole('heading',{name:"Hi, I'm Kerwin."})).toBeVisible({timeout:20000});
   await expect(page.locator('#window-workbench .app-footer')).toContainText(version);
-  if(['1.1.1','1.2.0'].includes(version)){
+  if(['1.1.1','1.2.0','1.3.0'].includes(version)){
    await expect(page.getByRole('dialog',{name:'Starting workspace…'})).toHaveCount(0);
    assert.equal(await page.evaluate(()=>localStorage.getItem('lab-os-boot-seen')),'true');
    await page.getByRole('button',{name:'Launch Settings',exact:true}).click();
@@ -34,7 +34,7 @@ try{
    await expect(page.getByRole('checkbox',{name:'Startup animation'})).not.toBeChecked();
    await expect(page.getByRole('dialog',{name:'Starting workspace…'})).toHaveCount(0);
   }
-  if(version==='1.2.0'){
+  if(['1.2.0','1.3.0'].includes(version)){
    const graphURL=new URL(root);graphURL.searchParams.set('open','graph');graphURL.searchParams.set('node','project:physvis');graphURL.searchParams.set('revision',commit);
    assert.ok((await page.goto(graphURL.href,{waitUntil:'domcontentloaded'}))?.ok());
    const graph=page.locator('#window-graph');await expect(graph.getByRole('heading',{name:'PhysVis',exact:true})).toBeVisible({timeout:20000});
@@ -42,6 +42,20 @@ try{
    const noteURL=new URL(root);noteURL.searchParams.set('open','notebook');noteURL.searchParams.set('note','physics');noteURL.searchParams.set('revision',commit);
    assert.ok((await page.goto(noteURL.href,{waitUntil:'domcontentloaded'}))?.ok());
    await expect(page.getByRole('heading',{name:'Physics engine & visualization'})).toBeVisible();
+  }
+  if(version==='1.3.0'){
+   const missionURL=new URL(root);missionURL.searchParams.set('open','mission');missionURL.searchParams.set('revision',commit);
+   assert.ok((await page.goto(missionURL.href,{waitUntil:'domcontentloaded'}))?.ok());
+   const mission=page.locator('#window-mission');await expect(mission.getByRole('heading',{name:'Mission Control'})).toBeVisible({timeout:20000});
+   await expect(mission.locator('.engineering-card')).toHaveCount(5,{timeout:20000});
+   await mission.getByRole('combobox',{name:'Project'}).selectOption('physvis');await expect(mission.locator('.engineering-card')).toHaveCount(1);
+   await expect(mission.locator('[data-feed-kind="ci"] [data-feed-status]')).toBeVisible();await expect(mission.locator('[data-feed-kind="deployment"] [data-feed-status]')).toBeVisible();
+   await mission.getByRole('button',{name:'Journey',exact:true}).click();
+   const journey=page.locator('#window-journey');await expect(journey.getByRole('heading',{name:'Journey'})).toBeVisible();
+   await journey.getByRole('combobox',{name:'Project'}).selectOption('physvis');await journey.getByRole('combobox',{name:'Event type'}).selectOption('ci');
+   await journey.getByRole('combobox',{name:'Time range'}).selectOption('30');
+   await journey.getByText('Source availability').click();
+   await expect(journey.locator('.engineering-source-row')).toHaveCount(1);
   }
   assert.deepEqual(errors,[]);
  }finally{await desktop.close()}
