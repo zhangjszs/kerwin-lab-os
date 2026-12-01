@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.4.0 — Virtual Files
+
+- Read-only virtual filesystem derived from Lab Registry, project metadata and bundled public notes; no real filesystem or execution access.
+- Native Files app with Places, breadcrumbs, history, search, type/name sorting, grid/list, keyboard activation, preview, exact path deep links and safe source links.
+- Terminal pwd/ls/cd/cat/open uses the same validated paths; localized bundled note source and bounded public resource summaries. Existing app commands retained.
+- Media previews reuse source-backed project evidence; no fabricated PDFs, external code or video payloads. Nine locales and regression coverage.
+
 ## v1.3.0 — Mission Control and Journey
 
 - Native Mission Control and Journey apps share a typed, build-time public GitHub event model; recent commits, releases, repository creation, default-branch CI and actual GitHub deployment status have source links and independent freshness.
