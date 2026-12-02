@@ -17,9 +17,9 @@ Status is determined by the exact main SHA, CI, production manifest and archive,
 | V1.3.0 | Mission Control and Journey | Deployed and archived at d651a81eeab6ef9f6f273e0ed48d940cf58602bf; Owner review deferred |
 | V1.4.0 | Virtual Files | Archived at 5fc3da9962d5eeea2655849f4fe75c713aea8dc7; production hardening verified at 7fe8f7d23d5aa3375e8f0654d83dc61552a4cccd |
 | V1.5.0 | Lab Assistant | Deployed and archived at ecad0cbef3eb4f6314175aed9e8fad2e1dbe880f; Owner review deferred |
-| V1.6 | Cross-Origin Embedded Apps | Host readiness candidate; independent PhysVis origin, upstream opt-in, real handshake and security review remain required |
-| V1.7 | Playground | Stacked development candidate; release blocked by V1.6 integration/security gate |
-| V2.0 | Interactive Engineering Lab | Stacked development candidate; no release before prerequisite gates |
+| V1.6 | Cross-Origin Embedded Apps | Host readiness merged (#17); independent PhysVis origin, upstream opt-in, real handshake and security review remain required |
+| V1.7 | Playground | Merged (#19) and deployed in the 1.5.0-labeled build; formal release blocked by V1.6 integration/security gate |
+| V2.0 | Interactive Engineering Lab | Merged (#20) and deployed at 475d78f56f9470390520f567c55d8957b10728c6; no release before prerequisite gates |
 | V2.x | Further scope to be confirmed | Deferred |
 
 ## Ordered execution and acceptance
