@@ -10,6 +10,29 @@ test('desktop explorer, lifecycle, terminal, theme and docs',async({page})=>{
 test('deep link, link-first preview and close',async({page})=>{let requests=0;await page.route('https://zhangjszs.github.io/physical-modelvis/**',r=>{requests++;return r.abort()});await page.goto('/?open=physvis');await expect(page.getByRole('link',{name:'Open online demo'})).toHaveAttribute('href','https://zhangjszs.github.io/physical-modelvis/');await expect(page.locator('iframe')).toHaveCount(0);expect(requests).toBe(0);await page.getByRole('button',{name:'Close PhysVis'}).click();await expect(page.locator('#window-physvis')).toHaveCount(0);});
 test('mobile single-window mode',async({page})=>{await page.setViewportSize({width:390,height:844});await page.goto('/');await expect(page.locator('.os')).toHaveClass(/mobile/);await page.getByRole('button',{name:'Launch Projects',exact:true}).click();await expect(page.locator('#window-workbench')).toBeHidden();await expect(page.locator('#window-explorer')).toBeVisible();await page.getByRole('button',{name:'Close Projects'}).click();await expect(page.locator('#window-workbench')).toBeVisible();});
 
+for(const width of [320,390])test('mobile dock keeps the launcher reachable with overflowing pins at '+width,async({page})=>{
+ await page.setViewportSize({width,height:844});
+ await page.addInitScript(()=>localStorage.setItem('lab-os-dock-pins',JSON.stringify(['workbench','explorer','physvis','notebook','terminal','settings','graph','mission','journey','files'])));
+ await page.goto('/');
+ const dock=page.getByRole('navigation',{name:'Application dock'});
+ const launcher=dock.getByRole('button',{name:'Show applications'});
+ const position=await launcher.boundingBox();
+ expect(position).not.toBeNull();
+ expect(position!.x).toBeGreaterThanOrEqual(0);
+ expect(position!.x+position!.width).toBeLessThanOrEqual(width);
+ const appStrip=dock.locator('.dock-apps');
+ const scroll=await appStrip.evaluate(el=>{el.scrollLeft=el.scrollWidth;return el.scrollLeft;});
+ expect(scroll).toBeGreaterThan(0);
+ expect(await launcher.boundingBox()).toEqual(position);
+ await expect(dock.getByRole('button',{name:'Launch Files',exact:true})).toBeInViewport();
+ await launcher.click();
+ await expect(page.getByRole('region',{name:'Application launcher'})).toBeVisible();
+ await page.keyboard.press('Escape');
+ await dock.getByRole('button',{name:'Launch Files',exact:true}).click();
+ await expect(page.locator('#window-files')).toBeVisible();
+ await expect(page.locator('#window-workbench')).toBeHidden();
+});
+
 test('Yaru default, personal links, settings popover, persistence and launcher',async({page})=>{
  await page.goto('/');
  const os=page.locator('.os');
