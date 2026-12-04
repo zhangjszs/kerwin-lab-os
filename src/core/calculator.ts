@@ -15,3 +15,9 @@ export function calculate(expression:string):number{
  function sum():number{let value=product();while(input[pos]==='+'||input[pos]==='-'){const op=input[pos++],right=product();value=checked(op==='+'?value+right:value-right)}return value}
  const result=sum();skip();if(pos!==input.length)throw Error('Unexpected input');return checked(result);
 }
+
+// Use the same presentation precision in both calculators without changing arithmetic.
+export function formatCalculatorResult(result:number):string{
+ const rounded=Number(result.toPrecision(12));
+ return Number.isFinite(rounded)?rounded.toString():result.toString();
+}

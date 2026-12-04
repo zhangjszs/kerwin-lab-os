@@ -1,4 +1,4 @@
-# Desktop utility candidate
+# Desktop utilities
 
 2026-12-04, based on main 4d6fcda8c6f418fd7be1d3aa085c1cab1810eedc. Independent of V2.0 production origin blocker #22.
 
@@ -7,12 +7,9 @@
 - Text Editor: editable plaintext, explicit browser-local draft save and .txt download; does not modify the read-only virtual Files tree or access a real filesystem. Unsaved changes are lost on close; no network upload. Clearing browser site data also clears the draft.
 - All three utilities are lazy-loaded, have distinct local icons and nine-language UI strings. No new runtime dependency, backend, CSP change or version change.
 
-Validation: local Node 22.16.0 arithmetic tests (3/3) passed, including multiple invalid expressions. New E2E covers contacts, calculator, text save/reload/download and mobile panel fit at 320/390 px. Full exact-head build, i18n and Chromium E2E remain required before merging. Local checkout blocked by GitHub DNS. Not production evidence or a formal new release.
+## Extended desktop utilities
 
-
-## Extended desktop utility candidate
-
-2026-12-04 — continue the same #23 candidate for an owner review of all 11 additions (28 registered apps total). Eight additional tools:
+2026-12-04 — PR #23 added 11 utilities (28 registered apps total). Eight additional tools:
 
 - System Monitor: browser-reported online flag (not a connectivity probe), logical processors, optional non-standard JS heap size, viewport and page uptime; actual WebOS window state. Unsupported values are unavailable. No host CPU utilization, system RAM or process inspection.
 - Clocks: selectable world time zones; stopwatch and countdown based on monotonic timestamps, pause/reset and one local timer completion event. Minimized windows retain timers; closing the window or reloading cancels them; background browser throttling may delay notifications.
@@ -23,4 +20,13 @@ Validation: local Node 22.16.0 arithmetic tests (3/3) passed, including multiple
 - Engineering Calculator: 2×2 determinant/inverse/product, 3D vector dot/cross/norm, length/speed/angle/mass conversion. Strict finite input, bounded text; singular matrix rejected. Standard floating-point arithmetic, not a numerically conditioned arbitrary-size solver.
 - Code Editor: local source file import, editable textarea, optional escaped token-color preview for common language modes, explicit browser-local draft, source download. Lightweight lexical preview, not compiler, language server, execution or full VS Code.
 
-All use the existing lazy runtime, distinct SVG icons and the canonical nine-language catalogs. No dependency or CSP/approval/version changes. Four isolated Node test groups passed for exact engineering-tools source/test blobs, including timer arithmetic. New E2E cases cover the tools and narrow mobile widths; full build/i18n and Chromium E2E remain pending this new head. The existing CI success on ed838fb does not cover these changes. Owner review requested before merge.
+All use the existing lazy runtime, distinct SVG icons and the canonical nine-language catalogs. PR #23 merged to main at 0fc5f70. The follow-up changes do not alter dependencies, version, i18n keys, CSP, embed approvals, Bridge or Registry.
+
+### Review follow-up
+
+- Quick Settings lays out utility shortcuts before any lazy tool loads.
+- Code Editor uses per-language lexical rules. The preview is deferred and falls back to escaped plain text for large or token-heavy input; the editor's existing file limit is unchanged.
+- Image Viewer decodes the local File into a canvas without base64 or a blob URL (the unchanged production CSP disallows blob: images). Decoded bitmaps and canvas storage are released. Animated formats show a still preview. At 100% the image fits the pane; zoom uses scrollable layout bounds and keeps the rotated image reachable.
+- Clocks previews a valid duration before Start and still displays zero after completion. Both calculators share the same result formatting. Notifications omit boot/restored-layout events and record explicit actions without a second state update.
+
+The source changes are independent of the production release and do not verify the external origin in #22.

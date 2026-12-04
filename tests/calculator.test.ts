@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {calculate} from '../src/core/calculator.ts';
+import {calculate,formatCalculatorResult} from '../src/core/calculator.ts';
 test('arithmetic precedence and grouping',()=>{
  assert.equal(calculate('2+3*4'),14);assert.equal(calculate('(2+3)*4'),20);assert.equal(calculate('8/2/2'),2);
 });
@@ -9,4 +9,12 @@ test('signed, decimal and scientific values',()=>{
 });
 test('invalid expressions and non-finite results fail closed',()=>{
  for(const input of ['','2(3)','1/0','0/0','1e999','2+','(2','2 3','2 3x','1 e3','Math.PI','alert(1)','2**3','1'.repeat(257)])assert.throws(()=>calculate(input));
+});
+
+test('presentation hides floating point tails and negative zero without changing arithmetic',()=>{
+ assert.equal(calculate('0.1+0.2'),0.30000000000000004);
+ assert.equal(formatCalculatorResult(calculate('0.1+0.2')),'0.3');
+ assert.equal(formatCalculatorResult(calculate('-0')),'0');
+ assert.equal(formatCalculatorResult(calculate('1/3')),'0.333333333333');
+ assert.equal(formatCalculatorResult(Number.MAX_VALUE),'1.79769313486e+308');
 });

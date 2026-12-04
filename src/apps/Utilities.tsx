@@ -1,6 +1,6 @@
 import React from 'react';
 import {useLanguage} from '../core/i18n';
-import {calculate} from '../core/calculator';
+import {calculate,formatCalculatorResult} from '../core/calculator';
 import {profile,contactLinks} from '../registry/profile';
 import {Icon} from '../design-system/Icon';
 import './utilities.css';
@@ -26,7 +26,7 @@ export function Calculator(){
  return <form className="utility-app calculator-app" onSubmit={event=>{event.preventDefault();solve()}}>
   <h2>{t('Calculator')}</h2>
   <label className="utility-field">{t('Expression')}<input className="calculator-display" value={expression} maxLength={256} onChange={event=>change(event.target.value)} autoComplete="off" spellCheck={false}/></label>
-  <div className="calculator-result" role="status">{failed?t('Invalid expression'):result===null?'—':String(result)}</div>
+  <div className="calculator-result" role="status">{failed?t('Invalid expression'):result===null?'—':formatCalculatorResult(result)}</div>
   <div className="calculator-keys">{keys.map(key=><button type="button" className={key==='='?'primary':'quiet'} key={key} aria-label={key==='='?t('Calculate'):key==='C'?t('Clear'):key==='⌫'?t('Backspace'):undefined} onClick={()=>press(key)}>{key==='*'?'×':key==='/'?'÷':key}</button>)}</div>
  </form>;
 }

@@ -19,6 +19,8 @@ test('calculator performs arithmetic and rejects code and division by zero',asyn
  await app.getByRole('button',{name:'+' ,exact:true}).click();
  await app.getByRole('button',{name:'6',exact:true}).click();
  await app.getByRole('button',{name:'Calculate'}).click();await expect(app.getByRole('status')).toHaveText('20');
+ await input.fill('0.1+0.2');await input.press('Enter');await expect(app.getByRole('status')).toHaveText('0.3');
+ await input.fill('-0');await input.press('Enter');await expect(app.getByRole('status')).toHaveText('0');
  for(const invalid of ['1/0','alert(1)']){
   await input.fill(invalid);await input.press('Enter');await expect(app.getByRole('status')).toHaveText('Invalid expression');
  }

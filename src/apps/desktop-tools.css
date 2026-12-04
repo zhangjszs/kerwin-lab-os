@@ -15,8 +15,9 @@
 .utility-app input[type=file]{max-width:100%;font:inherit}
 .utility-app input[type=range]{width:100%;accent-color:#e95420}
 .tool-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.image-viewport{min-height:180px;height:300px;overflow:auto;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center}
-.image-viewport img{max-width:85%;max-height:260px;transform-origin:center;object-fit:contain}
+.image-viewport{min-height:180px;height:300px;overflow:auto;background:var(--surface);border:1px solid var(--line);box-sizing:border-box}
+.image-stage{box-sizing:content-box;position:relative;min-width:100%;min-height:100%}
+.image-stage canvas{position:absolute;left:50%;top:50%;max-width:none;transform-origin:center;object-fit:contain}
 .code-editor .editor-field textarea{min-height:180px}
 .code-preview{margin:0;min-height:80px;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#1f242b;color:#e5e9f0;padding:12px;font-family:Ubuntu Mono,monospace;font-size:13px;white-space:pre;tab-size:4}
 .code-preview [data-token=keyword]{color:#e9a1f2}.code-preview [data-token=number]{color:#f3cf83}.code-preview [data-token=string]{color:#a7d99b}.code-preview [data-token=comment]{color:#9baab8}
