@@ -32,10 +32,10 @@ test('software center uses real registry and persists Dock pins; notifications r
 test('clock zone selection and timer completion reach the local event center',async({page})=>{
  await page.goto('/?open=clocks');const app=page.locator('#window-clocks');
  await app.getByRole('combobox',{name:'Time zone'}).selectOption('UTC');
- const watch=app.locator('section').filter({has:app.getByRole('heading',{name:'Stopwatch',exact:true})});
+ const watch=app.locator('section').filter({has:page.getByRole('heading',{name:'Stopwatch',exact:true})});
  await watch.getByRole('button',{name:'Start'}).click();await expect(watch.locator('[data-clock="stopwatch"]')).not.toHaveText('00:00:00',{timeout:5000});
  await watch.getByRole('button',{name:'Pause'}).click();await watch.getByRole('button',{name:'Reset'}).click();await expect(watch.locator('[data-clock="stopwatch"]')).toHaveText('00:00:00');
- const timer=app.locator('section').filter({has:app.getByRole('heading',{name:'Timer',exact:true})});
+ const timer=app.locator('section').filter({has:page.getByRole('heading',{name:'Timer',exact:true})});
  await timer.getByRole('spinbutton',{name:'Duration (seconds)'}).fill('1');await timer.getByRole('button',{name:'Start'}).click();
  await expect(timer.locator('[data-clock="timer"]')).toHaveText('00:00:00',{timeout:5000});
  await page.getByRole('button',{name:'Quick settings',exact:true}).click();await page.locator('#quick-settings').getByRole('button',{name:'Notifications'}).click();
