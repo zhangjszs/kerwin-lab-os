@@ -15,7 +15,7 @@ import {decodeLayout,encodeLayout} from '../src/core/layout';
 import {searchWorkspace} from '../src/core/search';
 import {apps,projects} from '../src/registry/apps';
 test('search supports IDs, names, tags and project metadata',()=>{
- assert.equal(searchWorkspace('',apps,projects).apps.length,17);
+ assert.equal(searchWorkspace('',apps,projects).apps.length,20);
  assert.equal(searchWorkspace('',apps,projects).projects.length,0);
  assert.equal(searchWorkspace('physvis',apps,projects).apps[0].id,'physvis');
  assert.equal(searchWorkspace('three.js',apps,projects).projects[0].id,'physvis');
@@ -108,4 +108,18 @@ test('every native and project application uses a six-digit hexadecimal color',(
   }
  }finally{app.color=original}
  assert.doesNotThrow(()=>validateRegistry());
+});
+
+import {contactLinks,profile} from '../src/registry/profile';
+test('native utilities are registered, searchable and accessible through allowlisted commands',()=>{
+ for(const id of ['contacts','calculator','texteditor']){
+  assert.equal(appById(id)?.mode,'native');assert.equal(executeCommand('open '+id).open,id);assert.equal(searchWorkspace(id,apps,projects).apps[0].id,id);
+ }
+});
+test('owner links share the public registry and do not invent social accounts',()=>{
+ assert.equal(new Set(contactLinks.map(link=>link.href)).size,contactLinks.length);
+ assert.equal(contactLinks.find(link=>link.label==='Email')?.href,'mailto:'+profile.email);
+ assert.equal(contactLinks.find(link=>link.label==='GitHub profile')?.href,profile.github);
+ assert.ok(contactLinks.every(link=>link.href.startsWith('https://')||link.href==='mailto:'+profile.email));
+ assert.ok(!contactLinks.some(link=>link.href.startsWith('https://x.com/')));
 });

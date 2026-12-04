@@ -446,3 +446,10 @@ kbd { font: inherit; font-size: 11px; color: var(--muted); border: 1px solid var
 .mobile .language-select.compact select { max-width: 76px; }
 .mobile .clock { max-width: 42%; overflow: hidden; text-overflow: ellipsis; }
 :lang(zh-TW) .os, :lang(ja) .os, :lang(ko) .os { font-family: Ubuntu, "Noto Sans", "Microsoft YaHei", "PingFang TC", "Yu Gothic", "Malgun Gothic", sans-serif; }
+
+/* Compact owner contact entry: keep the desktop clock centered and avoid mobile overlaps. */
+.contact-trigger{display:grid;place-items:center;flex:none;width:32px;height:28px;border-radius:14px;color:inherit}
+.contact-trigger:hover,.contact-trigger:focus-visible{background:var(--chrome-hover)}
+.mobile .topbar .clock{position:static;transform:none;flex:1;min-width:0;max-width:none;overflow:hidden;text-overflow:ellipsis}
+.mobile .topbar .clock time{display:block;overflow:hidden;text-overflow:ellipsis}
+.mobile .topbar .top-right{margin-left:0;flex:none}

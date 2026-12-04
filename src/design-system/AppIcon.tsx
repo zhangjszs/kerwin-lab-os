@@ -9,6 +9,7 @@ import settings from './yaru/settings.png';
 import globe from './yaru/globe.png';
 const artwork:Partial<Record<IconName,string>>={grid,folder,flask,note,terminal,settings,globe};
 export function AppIcon({name}:{name:IconName}){
+  if(name==='contacts'||name==='calculator'||name==='texteditor')return <UtilityIcon name={name}/>;
   if(name==='engineeringlab')return <EngineeringLabIcon/>;
   if(name==='playground')return <PlaygroundIcon/>;
   if(name==='assistant')return <AssistantIcon/>;
@@ -86,3 +87,12 @@ function AssistantIcon(){return <svg className="app-icon" data-app-icon="assista
 function PlaygroundIcon(){return <svg className="app-icon" data-app-icon="playground" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true" focusable="false"><rect x="9" y="10" width="78" height="80" rx="17" fill="#8c351a"/><rect x="9" y="6" width="78" height="80" rx="17" fill="#d95e30"/><rect x="19" y="18" width="58" height="54" rx="8" fill="#fff2e8"/><path d="M27 61H69M27 61V25M28 52L40 52 40 37 52 37 52 46 64 31" fill="none" stroke="#ad4022" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/><circle cx="64" cy="31" r="5" fill="#6b963b"/></svg>}
 
 function EngineeringLabIcon(){return <svg className="app-icon" data-app-icon="engineeringlab" viewBox="0 0 96 96" width="96" height="96" aria-hidden="true" focusable="false"><rect x="9" y="10" width="78" height="80" rx="17" fill="#254c68"/><rect x="9" y="6" width="78" height="80" rx="17" fill="#427ea3"/><rect x="18" y="18" width="60" height="54" rx="7" fill="#e7f4fc"/><path d="M48 18V72M18 43H48" stroke="#427ea3" strokeWidth="2"/><circle cx="33" cy="30" r="7" fill="#e95420"/><path d="M24 64L31 51 39 61" stroke="#427ea3" strokeWidth="3" fill="none"/><path d="M55 59V46H61V59M65 59V31H71V59" stroke="#427ea3" strokeWidth="4" fill="none"/></svg>}
+
+/** Original local utility artwork, in the existing Yaru-inspired palette. */
+function UtilityIcon({name}:{name:'contacts'|'calculator'|'texteditor'}){
+ const colors={contacts:['#8e4229','#c76542'],calculator:['#255c58','#438e88'],texteditor:['#224a6b','#397ba7']}[name];
+ return <svg className="app-icon" data-app-icon={name} viewBox="0 0 96 96" width="96" height="96" aria-hidden="true" focusable="false">
+  <rect x="9" y="10" width="78" height="80" rx="17" fill={colors[0]}/><rect x="9" y="6" width="78" height="80" rx="17" fill={colors[1]}/>
+  {name==='contacts'?<><rect x="20" y="18" width="56" height="55" rx="7" fill="#fff5ec"/><circle cx="48" cy="35" r="10" fill={colors[1]}/><path d="M29 61q0-14 19-14t19 14v4H29z" fill={colors[1]}/></>:name==='calculator'?<><rect x="24" y="16" width="48" height="60" rx="7" fill="#eaf4ef"/><rect x="30" y="23" width="36" height="14" rx="3" fill="#295852"/>{[0,1,2].flatMap(row=>[0,1,2].map(col=><rect key={row+'-'+col} x={30+col*13} y={43+row*9} width="10" height="6" rx="1.5" fill={row===2&&col===2?'#e95420':'#57918b'}/>))}</>:<><path d="M25 16h31l15 15v43H25z" fill="#eaf4fc"/><path d="M56 16v15h15" fill="#a2c6e0"/><path d="M33 40h29M33 49h29M33 58h21" stroke="#397ba7" strokeWidth="4" strokeLinecap="round"/></>}
+ </svg>;
+}

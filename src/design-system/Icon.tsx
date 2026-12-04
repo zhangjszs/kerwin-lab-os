@@ -44,7 +44,10 @@ const paths:Record<IconName,string>={
   files:'M1.5 4V2.5h5l2 2h6v9h-13zM4 7h8M4 10h8',
   assistant:'M2 2h12v9H7l-4 3v-3H2zM5 6h6M5 8h4',
   playground:'M2 13V2M2 13H14M4 10h3V5h3v3l4-5',
-  engineeringlab:'M1.5 2h13v12h-13zM7 2v12M1.5 7H7M9 11v-3m3 3V5'
+  engineeringlab:'M1.5 2h13v12h-13zM7 2v12M1.5 7H7M9 11v-3m3 3V5',
+  contacts:'M8 2a3 3 0 1 1 0 6 3 3 0 1 1 0-6M2 14v-2q0-3 6-3t6 3v2z',
+  calculator:'M3 1h10v14H3zM5 4h6M5 7h1M10 7h1M5 10h1M10 10h1M5 13h1M10 13h1',
+  texteditor:'M3 1h7l3 3v11H3zM10 1v3h3M5 7h6M5 10h6M5 13h4'
 };
 export function Icon({name,size=16}:{name:IconName;size?:number}){
   const asset=official[name];
