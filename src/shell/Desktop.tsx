@@ -46,7 +46,14 @@ export class Desktop extends React.Component<{},State>{
   private onPop=()=>{const params=new URLSearchParams(location.search),id=params.get('open'),content=readContentId(id,params);if(id&&appById(id))this.openApp(id,false,content?{id:content,request:++this.projectRequest}:null);};
   private onKey=(e:KeyboardEvent)=>{
     if(this.state.bootVisible)return;
-    if(e.key==='Escape'&&(this.state.menu||this.state.calendar||this.state.quickSettings||this.state.launcher||this.state.overview)){e.preventDefault();if(this.state.menu)this.setState({menu:undefined});else this.setState({calendar:false,quickSettings:false,launcher:false,overview:false});if(!this.state.launcher&&!this.state.overview&&this.state.desktop.active)this.focusFrame(this.state.desktop.active);return}
+    if(e.key==='Escape'&&(this.state.menu||this.state.calendar||this.state.quickSettings||this.state.launcher||this.state.overview)){
+      e.preventDefault();
+      if(this.state.menu)this.setState({menu:undefined},this.restoreActiveFrame);
+      else this.setState({calendar:false,quickSettings:false,launcher:false,overview:false},this.restoreActiveFrame);
+      return;
+    }
+    const target=e.target;
+    if(target instanceof Element&&(target.closest('input,textarea,select')||(target instanceof HTMLElement&&target.isContentEditable)))return;
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();this.toggleLauncher();return}
     if(e.ctrlKey&&e.altKey&&!e.shiftKey&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const current=currentWorkspace(this.state.desktop);this.selectWorkspace(WORKSPACES[(current+(e.key==='ArrowRight'?1:2))%3]);return}
     if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==='o'){e.preventDefault();this.toggleOverview();return}
@@ -62,6 +69,10 @@ export class Desktop extends React.Component<{},State>{
   private openContent=(app:ContentAppId,id:string|null)=>{if(id!==null&&!validContent(app,id))return;const selection=id===null?null:{id,request:++this.projectRequest};if(this.state.desktop.active===app){this.setState(s=>({selections:{...s.selections,[app]:selection??undefined}}),()=>this.route(app));return}this.openApp(app,true,selection);};
   private openProject=(id:string)=>this.openContent('explorer',id);
   private focusFrame=(id:string)=>document.getElementById('window-'+id)?.focus({preventScroll:true});
+  private restoreActiveFrame=()=>{
+    const {menu,calendar,quickSettings,launcher,overview,desktop}=this.state;
+    if(!menu&&!calendar&&!quickSettings&&!launcher&&!overview&&desktop.active)this.focusFrame(desktop.active);
+  };
   private languageRequest=0;
   private systemLanguageChanged=()=>{if(this.state.preference==='system')void this.applyLanguage('system',false)};
   private setLanguage=(preference:LanguagePreference)=>{void this.applyLanguage(preference,true)};

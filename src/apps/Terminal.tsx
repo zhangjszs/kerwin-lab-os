@@ -10,7 +10,12 @@ export default class Terminal extends React.Component<AppContext,State>{
  declare context:React.ContextType<typeof LanguageContext>;
  state:State={input:'',lines:[],history:[],cursor:null,draft:'',cwd:'/',busy:false};
  private mounted=true;
+ private outputRef=React.createRef<HTMLDivElement>();
  componentDidMount(){this.mounted=true}
+ componentDidUpdate(_props:AppContext,previous:State){
+   const output=this.outputRef.current;
+   if(output&&this.state.lines!==previous.lines)output.scrollTop=output.scrollHeight;
+ }
  componentWillUnmount(){this.mounted=false}
  private run=async(e:React.FormEvent)=>{
    e.preventDefault();const input=this.state.input.trim(),cwd=this.state.cwd;if(!input||this.state.busy)return;
@@ -39,5 +44,5 @@ export default class Terminal extends React.Component<AppContext,State>{
      return {input:next===n?draft:s.history[next],cursor:next===n?null:next,draft};
    });
  };
- render(){const t=(text:string)=>translate(this.context.language,text);return <div className="terminal"><p className="term-muted">Kerwin Lab OS {APP_VERSION} — {t('workspace terminal')}</p><p className="term-muted">{t('Type help for supported commands. Use ↑ / ↓ for session history. This is not a real shell.')}</p>{this.state.lines.map((line,i)=><div key={i}><p><span className="prompt">guest@kerwin-lab</span>:<span className="term-path">{line.cwd}</span>$ {line.command}</p><p className="term-output">{line.output}</p></div>)}<form onSubmit={this.run}><label htmlFor="terminal-input"><span className="prompt">guest@kerwin-lab</span>:<span className="term-path">{this.state.cwd}</span>$</label><input id="terminal-input" readOnly={this.state.busy} aria-busy={this.state.busy} autoComplete="off" spellCheck={false} value={this.state.input} onKeyDown={this.historyKey} onChange={e=>this.setState({input:e.target.value,cursor:null,draft:''})} aria-label={t("Terminal command")}/></form></div>}
+ render(){const t=(text:string)=>translate(this.context.language,text);return <div className="terminal" ref={this.outputRef} style={{height:'100%',overflowY:'auto'}}><p className="term-muted">Kerwin Lab OS {APP_VERSION} — {t('workspace terminal')}</p><p className="term-muted">{t('Type help for supported commands. Use ↑ / ↓ for session history. This is not a real shell.')}</p>{this.state.lines.map((line,i)=><div key={i}><p><span className="prompt">guest@kerwin-lab</span>:<span className="term-path">{line.cwd}</span>$ {line.command}</p><p className="term-output">{line.output}</p></div>)}<form onSubmit={this.run}><label htmlFor="terminal-input"><span className="prompt">guest@kerwin-lab</span>:<span className="term-path">{this.state.cwd}</span>$</label><input id="terminal-input" readOnly={this.state.busy} aria-busy={this.state.busy} autoComplete="off" spellCheck={false} value={this.state.input} onKeyDown={this.historyKey} onChange={e=>this.setState({input:e.target.value,cursor:null,draft:''})} aria-label={t("Terminal command")}/></form></div>}
 }
