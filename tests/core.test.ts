@@ -15,7 +15,7 @@ import {decodeLayout,encodeLayout} from '../src/core/layout';
 import {searchWorkspace} from '../src/core/search';
 import {apps,projects} from '../src/registry/apps';
 test('search supports IDs, names, tags and project metadata',()=>{
- assert.equal(searchWorkspace('',apps,projects).apps.length,20);
+ assert.equal(searchWorkspace('',apps,projects).apps.length,28);
  assert.equal(searchWorkspace('',apps,projects).projects.length,0);
  assert.equal(searchWorkspace('physvis',apps,projects).apps[0].id,'physvis');
  assert.equal(searchWorkspace('three.js',apps,projects).projects[0].id,'physvis');
@@ -112,7 +112,7 @@ test('every native and project application uses a six-digit hexadecimal color',(
 
 import {contactLinks,profile} from '../src/registry/profile';
 test('native utilities are registered, searchable and accessible through allowlisted commands',()=>{
- for(const id of ['contacts','calculator','texteditor']){
+ for(const id of ['contacts','calculator','texteditor','systemmonitor','clocks','imageviewer','documentviewer','softwarecenter','notifications','engineeringcalc','codeeditor']){
   assert.equal(appById(id)?.mode,'native');assert.equal(executeCommand('open '+id).open,id);assert.equal(searchWorkspace(id,apps,projects).apps[0].id,id);
  }
 });

@@ -1,5 +1,6 @@
 import React from 'react';
 import type {IconName} from '../core/contracts';
+import {Icon} from './Icon';
 import grid from './yaru/grid.png';
 import folder from './yaru/folder.png';
 import flask from './yaru/flask.png';
@@ -8,7 +9,9 @@ import terminal from './yaru/terminal.png';
 import settings from './yaru/settings.png';
 import globe from './yaru/globe.png';
 const artwork:Partial<Record<IconName,string>>={grid,folder,flask,note,terminal,settings,globe};
+const toolColors:Partial<Record<IconName,string>>={"systemmonitor":"#3d8391","clocks":"#4b729a","imageviewer":"#8e6eac","documentviewer":"#ba5147","softwarecenter":"#ca7036","notifications":"#b08440","engineeringcalc":"#437c79","codeeditor":"#456da6"};
 export function AppIcon({name}:{name:IconName}){
+  if(toolColors[name])return <svg className="app-icon" data-app-icon={name} viewBox="0 0 96 96" width="96" height="96" aria-hidden="true" focusable="false"><rect x="9" y="10" width="78" height="80" rx="17" fill="#303030"/><rect x="9" y="6" width="78" height="80" rx="17" fill={toolColors[name]}/><rect x="18" y="17" width="60" height="57" rx="8" fill="#f5f3ed"/><g transform="translate(24 22) scale(3)" color={toolColors[name]}><Icon name={name}/></g></svg>;
   if(name==='contacts'||name==='calculator'||name==='texteditor')return <UtilityIcon name={name}/>;
   if(name==='engineeringlab')return <EngineeringLabIcon/>;
   if(name==='playground')return <PlaygroundIcon/>;

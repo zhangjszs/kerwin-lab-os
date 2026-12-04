@@ -47,7 +47,15 @@ const paths:Record<IconName,string>={
   engineeringlab:'M1.5 2h13v12h-13zM7 2v12M1.5 7H7M9 11v-3m3 3V5',
   contacts:'M8 2a3 3 0 1 1 0 6 3 3 0 1 1 0-6M2 14v-2q0-3 6-3t6 3v2z',
   calculator:'M3 1h10v14H3zM5 4h6M5 7h1M10 7h1M5 10h1M10 10h1M5 13h1M10 13h1',
-  texteditor:'M3 1h7l3 3v11H3zM10 1v3h3M5 7h6M5 10h6M5 13h4'
+  texteditor:'M3 1h7l3 3v11H3zM10 1v3h3M5 7h6M5 10h6M5 13h4',
+  systemmonitor:'M1 13V3h14v10H1zM2 9h3l2-4 2 6 2-3h3',
+  clocks:'M8 1a7 7 0 1 0 0 14 7 7 0 1 0 0-14M8 4v4l3 2',
+  imageviewer:'M2 2h12v12H2zM3 11l4-4 3 3 2-2 2 3M11 5h.1',
+  documentviewer:'M3 1h7l3 3v11H3zM10 1v3h3M5 8h6M5 11h6',
+  softwarecenter:'M2 5h12l-1 10H3zM5 5V3a3 3 0 0 1 6 0v2',
+  notifications:'M3 11h10l-2-3V5a3 3 0 0 0-6 0v3zM6 13a2 2 0 0 0 4 0',
+  engineeringcalc:'M4 2H2v12h2M12 2h2v12h-2M6 5h1M10 5h1M6 10h1M10 10h1',
+  codeeditor:'M5 3 1 8l4 5M11 3l4 5-4 5M9 2l-2 12'
 };
 export function Icon({name,size=16}:{name:IconName;size?:number}){
   const asset=official[name];
