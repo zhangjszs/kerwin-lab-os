@@ -89,7 +89,7 @@ for(const width of [1440,390,320])test('Suru icons and opaque dock in both theme
  await page.goto('/');
  const os=page.locator('.os'),dock=page.getByRole('navigation',{name:'Application dock'});
  const trigger=page.getByRole('button',{name:'Quick settings',exact:true});
- const names=['grid','folder','flask','note','terminal','settings','globe','graph','mission','journey','files','assistant','playground','engineeringlab','robotics','guidance','analytics'];
+ const names=['grid','folder','flask','note','terminal','settings','contacts','calculator','texteditor','systemmonitor','clocks','imageviewer','documentviewer','softwarecenter','notifications','engineeringcalc','codeeditor','globe','graph','mission','journey','files','assistant','playground','engineeringlab','robotics','guidance','analytics'];
  for(const theme of ['Light','Dark']){
    await trigger.click();
    await page.getByRole('button',{name:'Yaru '+theme,exact:true}).click();
@@ -113,8 +113,8 @@ for(const width of [1440,390,320])test('Suru icons and opaque dock in both theme
    await page.getByRole('button',{name:'Show applications'}).click();
    const launcher=page.getByRole('region',{name:'Application launcher'});
    const icons=launcher.locator('[data-app-icon]');
-   await expect(icons).toHaveCount(17);
-   for(let i=0;i<17;i++)await expect(icons.nth(i)).toHaveAttribute('data-app-icon',names[i]);
+   await expect(icons).toHaveCount(names.length);
+   for(let i=0;i<names.length;i++)await expect(icons.nth(i)).toHaveAttribute('data-app-icon',names[i]);
    await expect(launcher.locator('svg[data-inline-project-icon]')).toHaveCount(3);
    const dimensions=await page.locator('.dock [data-app-icon],.app-grid [data-app-icon],.window-title [data-app-icon]').evaluateAll(async nodes=>Promise.all(nodes.map(async node=>{
      const img=node instanceof HTMLImageElement?node:null;if(img)await img.decode();

@@ -16,3 +16,12 @@ export const profile={
  homepage:'https://zhangjszs.github.io/',
  email:'zhangjszs@foxmail.com'
 } as const;
+
+// Only addresses already published on the owner's existing website. Add X only after confirmation.
+export const contactLinks=[
+ {label:'Email',href:'mailto:'+profile.email,value:profile.email,icon:'contacts'},
+ {label:'GitHub profile',href:profile.github,value:'github.com/zhangjszs',icon:'github'},
+ {label:'Personal homepage',href:profile.homepage,value:'zhangjszs.github.io',icon:'globe'},
+ {label:'CSDN',href:'https://blog.csdn.net/zcw_jszs',value:'blog.csdn.net/zcw_jszs',icon:'note'},
+ {label:'CNBlogs',href:'https://www.cnblogs.com/jszs0013/',value:'cnblogs.com/jszs0013',icon:'note'}
+] as const;
