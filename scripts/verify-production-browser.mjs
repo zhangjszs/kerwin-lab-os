@@ -1,8 +1,9 @@
-// Run against the actual public Pages deployment, not a local preview.
+// Default: actual public Pages deployment. Explicit --candidate: local built preview, never deployment evidence.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {chromium,expect} from '@playwright/test';
-const root='https://zhangjszs.github.io/kerwin-lab-os/';
+import {verificationTarget} from './verification-target.mjs';
+const {root,label}=verificationTarget(process.argv.slice(2));
 const {version}=JSON.parse(await readFile('package.json','utf8'));
 // Keep earlier release regressions active as the manifest version advances.
 assert.match(version,/^\d+\.\d+\.\d+$/);
@@ -159,5 +160,5 @@ try{
   assert.deepEqual(errors,[]);
  }finally{await mobile.close()}
  await verifyManifest();
- console.log('Verified real production Chromium desktop and mobile direct link for '+version+' / '+commit);
+ console.log('Verified '+label+' Chromium desktop and mobile direct link for '+version+' / '+commit);
 }finally{await browser.close()}

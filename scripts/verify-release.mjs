@@ -2,10 +2,11 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {verificationTarget} from './verification-target.mjs';
 const {version}=JSON.parse(await readFile('package.json','utf8'));
 const commit=process.env.GITHUB_SHA;
 assert.match(commit??'',/^[a-f0-9]{40}$/);
-const root='https://zhangjszs.github.io/kerwin-lab-os/';
+const {root,label}=verificationTarget(process.argv.slice(2));
 async function get(path){
  const u=new URL(path,root);u.searchParams.set('revision',commit);
  const r=await fetch(u,{redirect:'error',cache:'no-store',signal:AbortSignal.timeout(15000)});
@@ -33,8 +34,8 @@ for(let attempt=0;attempt<8;attempt++){
    assert.ok(html.includes("frame-src 'none'"));
   }
   assert.match(await (await get('favicon.svg')).text(),/<svg\b/);
-  console.log('Verified production version '+version+' / '+commit+', all three PNG hashes and share metadata on direct links.');
+  console.log('Verified '+label+' version '+version+' / '+commit+', all three PNG hashes and share metadata on direct links.');
   process.exit(0);
- }catch(e){error=e;console.warn('Production verification attempt '+(attempt+1)+': '+e.message);if(attempt<7)await new Promise(r=>setTimeout(r,5000))}
+ }catch(e){error=e;console.warn('Verification ('+label+') attempt '+(attempt+1)+': '+e.message);if(attempt<7)await new Promise(r=>setTimeout(r,5000))}
 }
 throw error;
