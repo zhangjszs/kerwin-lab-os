@@ -27,6 +27,8 @@ code, pre, .terminal { font-family: var(--font-mono); }
 .quick-settings { position: absolute; z-index: 1; top: calc(100% + 8px); right: 8px; width: min(324px, calc(100vw - 16px)); color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: var(--popover-radius); padding: 18px; box-shadow: var(--shadow-active); font-size: 14px; }
 .quick-settings-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .quick-theme-options { display: flex; flex-direction: column; gap: 7px; }
+.quick-settings-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.quick-settings-actions .quiet { max-width: 100%; white-space: normal; }
 .quick-theme { width: 100%; display: flex; align-items: center; gap: 10px; border-radius: 12px; background: var(--elevated); text-align: left; padding: 12px; }
 .quick-theme span { flex: 1; }
 .quick-theme:hover { background: var(--hover); }
@@ -446,3 +448,10 @@ kbd { font: inherit; font-size: 11px; color: var(--muted); border: 1px solid var
 .mobile .language-select.compact select { max-width: 76px; }
 .mobile .clock { max-width: 42%; overflow: hidden; text-overflow: ellipsis; }
 :lang(zh-TW) .os, :lang(ja) .os, :lang(ko) .os { font-family: Ubuntu, "Noto Sans", "Microsoft YaHei", "PingFang TC", "Yu Gothic", "Malgun Gothic", sans-serif; }
+
+/* Compact owner contact entry: keep the desktop clock centered and avoid mobile overlaps. */
+.contact-trigger{display:grid;place-items:center;flex:none;width:32px;height:28px;border-radius:14px;color:inherit}
+.contact-trigger:hover,.contact-trigger:focus-visible{background:var(--chrome-hover)}
+.mobile .topbar .clock{position:static;transform:none;flex:1;min-width:0;max-width:none;overflow:hidden;text-overflow:ellipsis}
+.mobile .topbar .clock time{display:block;overflow:hidden;text-overflow:ellipsis}
+.mobile .topbar .top-right{margin-left:0;flex:none}
