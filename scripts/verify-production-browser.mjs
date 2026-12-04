@@ -1,9 +1,18 @@
-// Run against the actual public Pages deployment, not a local preview.
+// Default: actual public Pages deployment. Explicit --candidate: local built preview, never deployment evidence.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {chromium,expect} from '@playwright/test';
-const root='https://zhangjszs.github.io/kerwin-lab-os/';
+import {verificationTarget} from './verification-target.mjs';
+const {root,label}=verificationTarget(process.argv.slice(2));
 const {version}=JSON.parse(await readFile('package.json','utf8'));
+// Keep earlier release regressions active as the manifest version advances.
+assert.match(version,/^\d+\.\d+\.\d+$/);
+const currentVersion=version.split('.').map(Number);
+function atLeast(target){
+ const required=target.split('.').map(Number);
+ for(let i=0;i<3;i++){if(currentVersion[i]!==required[i])return currentVersion[i]>required[i];}
+ return true;
+}
 const commit=process.env.GITHUB_SHA;
 assert.match(commit??'',/^[a-f0-9]{40}$/);
 async function verifyManifest(){
@@ -23,7 +32,7 @@ try{
   assert.ok((await page.goto(url.href,{waitUntil:'domcontentloaded'}))?.ok());
   await expect(page.getByRole('heading',{name:"Hi, I'm Kerwin."})).toBeVisible({timeout:20000});
   await expect(page.locator('#window-workbench .app-footer')).toContainText(version);
-  if(['1.1.1','1.2.0','1.3.0','1.4.0','1.5.0'].includes(version)){
+  if(atLeast('1.1.1')){
    await expect(page.getByRole('dialog',{name:'Starting workspace…'})).toHaveCount(0);
    assert.equal(await page.evaluate(()=>localStorage.getItem('lab-os-boot-seen')),'true');
    await page.getByRole('button',{name:'Launch Settings',exact:true}).click();
@@ -34,7 +43,7 @@ try{
    await expect(page.getByRole('checkbox',{name:'Startup animation'})).not.toBeChecked();
    await expect(page.getByRole('dialog',{name:'Starting workspace…'})).toHaveCount(0);
   }
-  if(['1.2.0','1.3.0','1.4.0','1.5.0'].includes(version)){
+  if(atLeast('1.2.0')){
    const graphURL=new URL(root);graphURL.searchParams.set('open','graph');graphURL.searchParams.set('node','project:physvis');graphURL.searchParams.set('revision',commit);
    assert.ok((await page.goto(graphURL.href,{waitUntil:'domcontentloaded'}))?.ok());
    const graph=page.locator('#window-graph');await expect(graph.getByRole('heading',{name:'PhysVis',exact:true})).toBeVisible({timeout:20000});
@@ -43,7 +52,7 @@ try{
    assert.ok((await page.goto(noteURL.href,{waitUntil:'domcontentloaded'}))?.ok());
    await expect(page.getByRole('heading',{name:'Physics engine & visualization'})).toBeVisible();
   }
-  if(['1.3.0','1.4.0','1.5.0'].includes(version)){
+  if(atLeast('1.3.0')){
    const missionURL=new URL(root);missionURL.searchParams.set('open','mission');missionURL.searchParams.set('revision',commit);
    assert.ok((await page.goto(missionURL.href,{waitUntil:'domcontentloaded'}))?.ok());
    const mission=page.locator('#window-mission');await expect(mission.getByRole('heading',{name:'Mission Control'})).toBeVisible({timeout:20000});
@@ -57,7 +66,7 @@ try{
    await journey.getByText('Source availability').click();
    await expect(journey.locator('.engineering-source-row')).toHaveCount(1);
   }
-  if(['1.4.0','1.5.0'].includes(version)){
+  if(atLeast('1.4.0')){
    const filesURL=new URL(root);filesURL.searchParams.set('open','files');filesURL.searchParams.set('path','/notes/physics.mdx');filesURL.searchParams.set('revision',commit);
    assert.ok((await page.goto(filesURL.href,{waitUntil:'domcontentloaded'}))?.ok());
    const files=page.locator('#window-files');await expect(files.locator('.files-preview pre')).toContainText('# Physics engine & visualization',{timeout:20000});
@@ -65,7 +74,7 @@ try{
    await files.getByRole('button',{name:'Up',exact:true}).click();await expect(files.locator('.files-location code')).toHaveText('/');
    await files.getByRole('button',{name:'Back',exact:true}).click();await expect(files.locator('.files-location code')).toHaveText('/notes');
   }
-  if(version==='1.5.0'){
+  if(atLeast('1.5.0')){
    const assistantURL=new URL(root);assistantURL.searchParams.set('open','assistant');assistantURL.searchParams.set('revision',commit);
    assert.ok((await page.goto(assistantURL.href,{waitUntil:'domcontentloaded'}))?.ok());
    const assistant=page.locator('#window-assistant');await expect(assistant.getByRole('heading',{name:'Lab Assistant'})).toBeVisible({timeout:20000});
@@ -74,6 +83,35 @@ try{
    const input=assistant.getByRole('textbox',{name:'Ask Lab Assistant'});await input.fill('Open: /etc/passwd');await input.press('Enter');await expect(assistant.locator('.assistant-result')).toHaveCount(0);
    await input.fill('Open: /notes/physics.mdx');await input.press('Enter');await assistant.locator('[data-resource-id="file:/notes/physics.mdx"]').getByRole('button',{name:'Open in OS'}).click();await expect(page.locator('#window-files .files-preview pre')).toContainText('# Physics engine & visualization');
   }
+  // These apps are already present on main, including builds labeled 1.5.0.
+  // Do not gate their probes on the still-pending formal release bump.
+  const playgroundURL=new URL(root);playgroundURL.searchParams.set('open','playground');playgroundURL.searchParams.set('experiment','astar');playgroundURL.searchParams.set('revision',commit);
+  assert.ok((await page.goto(playgroundURL.href,{waitUntil:'domcontentloaded'}))?.ok());
+  const playground=page.locator('#window-playground');
+  await expect(playground.getByRole('heading',{name:'A* path planning'})).toBeVisible({timeout:20000});
+  await expect(playground.locator('[data-metric="path"]')).toHaveText('13');
+  await playground.getByRole('combobox',{name:'Algorithm'}).selectOption('uniform');
+  await expect(playground.locator('[data-metric="path"]')).toHaveText('13');
+  await playground.getByRole('combobox',{name:'Scenario'}).selectOption('blocked');
+  await expect(playground.getByText('No reachable path.')).toBeVisible();
+  await expect(playground.locator('[data-computed-path]')).toHaveCount(0);
+  await playground.getByRole('button',{name:'Reset experiment'}).click();
+  await expect(playground.locator('[data-metric="path"]')).toHaveText('13');
+  const labURL=new URL(root);labURL.searchParams.set('open','engineeringlab');labURL.searchParams.set('revision',commit);
+  assert.ok((await page.goto(labURL.href,{waitUntil:'domcontentloaded'}))?.ok());
+  const lab=page.locator('#window-engineeringlab');
+  await expect(lab.getByRole('heading',{name:'Engineering Lab'})).toBeVisible({timeout:20000});
+  await expect(lab.locator('[data-metric="best_valid_lap_time_s"] td')).toHaveText(['15.02','19.16','+4.14']);
+  await expect(lab.locator('[data-metric="collision_events"] td')).toHaveText(['15','8','-7']);
+  await expect(lab.getByRole('link',{name:'Baseline JSON'})).toHaveAttribute('href',/24bb439805222c1357a3bb31e0f75c307e6fbccd\/benchmarks\/baseline\/trackdrive\.trackdrive-loop\.v1\.json$/);
+  await expect(lab.getByText('Published simulator baseline and profiler records; not field measurements.')).toBeVisible();
+  await lab.getByRole('button',{name:'Track geometry',exact:true}).click();
+  await expect(lab.locator('[data-track-cone]')).toHaveCount(250);
+  await expect(lab.getByRole('img',{name:'Archived simulated cone layout'})).toBeVisible();
+  await lab.getByRole('button',{name:/A\* path planning/}).click();
+  await expect(page.locator('#window-playground [data-metric="path"]')).toHaveText('13');
+  await expect(page).toHaveURL(/experiment=astar/);
+  await expect(page.locator('iframe')).toHaveCount(0);
   assert.deepEqual(errors,[]);
  }finally{await desktop.close()}
  const mobile=await browser.newContext({locale:'en-US',viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
@@ -86,21 +124,41 @@ try{
   await expect(page.locator('.os')).toHaveClass(/mobile/);
   await expect(page.locator('iframe')).toHaveCount(0);
   await expect(page.getByRole('dialog',{name:'Starting workspace…'})).toHaveCount(0);
-  if(['1.4.0','1.5.0'].includes(version)){
+  if(atLeast('1.4.0')){
    const filesURL=new URL(root);filesURL.searchParams.set('open','files');filesURL.searchParams.set('path','/etc/passwd');filesURL.searchParams.set('revision',commit);
    assert.ok((await page.goto(filesURL.href,{waitUntil:'domcontentloaded'}))?.ok());
    await expect(page.locator('#window-files .files-location code')).toHaveText('/');
    await expect(page.locator('#window-files .file-item')).toHaveCount(7);
   }
-  if(version==='1.5.0'){
+  if(atLeast('1.5.0')){
    const assistantURL=new URL(root);assistantURL.searchParams.set('open','assistant');assistantURL.searchParams.set('revision',commit);
    assert.ok((await page.goto(assistantURL.href,{waitUntil:'domcontentloaded'}))?.ok());
    const assistant=page.locator('#window-assistant');await expect(assistant.getByRole('heading',{name:'Lab Assistant'})).toBeVisible();
    await assistant.getByRole('button',{name:'Find notes: SimulationResult',exact:true}).click();await expect(assistant.locator('[data-resource-id="note:physics"]')).toBeVisible();
    await expect(page.locator('iframe')).toHaveCount(0);
   }
+  const pidURL=new URL(root);pidURL.searchParams.set('open','playground');pidURL.searchParams.set('experiment','pid');pidURL.searchParams.set('revision',commit);
+  assert.ok((await page.goto(pidURL.href,{waitUntil:'domcontentloaded'}))?.ok());
+  const playground=page.locator('#window-playground');
+  await expect(playground.getByRole('heading',{name:'PID control'})).toBeVisible({timeout:20000});
+  const prior=await playground.locator('[data-metric="mae"]').textContent();
+  assert.ok(prior,'PID metric missing');
+  await playground.getByRole('slider',{name:'KP'}).fill('0');
+  await expect(playground.locator('[data-metric="mae"]')).not.toHaveText(prior);
+  await playground.getByRole('button',{name:'Reset experiment'}).click();
+  await expect(playground.locator('[data-metric="mae"]')).toHaveText(prior);
+  const labURL=new URL(root);labURL.searchParams.set('open','engineeringlab');labURL.searchParams.set('revision',commit);
+  assert.ok((await page.goto(labURL.href,{waitUntil:'domcontentloaded'}))?.ok());
+  const lab=page.locator('#window-engineeringlab');
+  await expect(lab.getByRole('heading',{name:'Engineering Lab'})).toBeVisible({timeout:20000});
+  await expect(lab.locator('.lab-table-scroll')).toBeVisible();
+  await lab.locator('[aria-labelledby="lab-benchmark-heading"]').getByRole('button',{name:'Knowledge Graph'}).click();
+  await expect(page.locator('#window-graph .graph-inspector h3').first()).toHaveText('Trackdrive benchmark records');
+  await expect(page).toHaveURL(/node=resource%3Atrackdrive-benchmarks/);
+  await expect(lab).toBeHidden();
+  await expect(page.locator('iframe')).toHaveCount(0);
   assert.deepEqual(errors,[]);
  }finally{await mobile.close()}
  await verifyManifest();
- console.log('Verified real production Chromium desktop and mobile direct link for '+version+' / '+commit);
+ console.log('Verified '+label+' Chromium desktop and mobile direct link for '+version+' / '+commit);
 }finally{await browser.close()}
