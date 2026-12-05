@@ -25,7 +25,7 @@ test('Escape returns keyboard focus to the active frame after Launcher and Overv
  await expect(frame).toBeFocused();
 
  await page.keyboard.press('Control+Alt+o');
- const overview=page.getByRole('region',{name:'Activities overview'});
+ const overview=page.getByRole('dialog',{name:'Activities overview'});
  await expect(overview).toBeVisible();
  await overview.getByRole('button',{name:'Activate Terminal'}).focus();
  await page.keyboard.press('Escape');

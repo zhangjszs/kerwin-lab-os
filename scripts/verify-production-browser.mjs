@@ -112,6 +112,17 @@ try{
   await expect(page.locator('#window-playground [data-metric="path"]')).toHaveText('13');
   await expect(page).toHaveURL(/experiment=astar/);
   await expect(page.locator('iframe')).toHaveCount(0);
+  const playgroundWindow=page.locator('#window-playground');
+  await expect(playgroundWindow).toBeFocused();
+  await page.keyboard.press('Control+Alt+o');
+  const overview=page.getByRole('dialog',{name:'Activities overview'});
+  await expect(overview.getByRole('button',{name:'Close Activities'})).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(overview.getByRole('button',{name:/Workspace 3/})).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(overview).toHaveCount(0);
+  await expect(playgroundWindow).toBeFocused();
   assert.deepEqual(errors,[]);
  }finally{await desktop.close()}
  const mobile=await browser.newContext({locale:'en-US',viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});

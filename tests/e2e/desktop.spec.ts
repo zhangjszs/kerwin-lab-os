@@ -273,7 +273,7 @@ test('V0.4 Activities switches workspaces without remounting apps',async({page})
  await page.getByRole('button',{name:'Launch Projects',exact:true}).click();
  await page.getByRole('textbox',{name:'Search projects'}).fill('PhysVis');
  await page.getByRole('button',{name:'Activities',exact:true}).click();
- const overview=page.getByRole('region',{name:'Activities overview'});
+ const overview=page.getByRole('dialog',{name:'Activities overview'});
  await expect(overview.getByRole('button',{name:'Activate Projects'})).toBeVisible();
  await overview.getByRole('button',{name:/Workspace 2/}).click();
  await expect(page.locator('#window-explorer')).toBeHidden();
@@ -320,10 +320,10 @@ test('V0.4 calendar and mobile overview',async({page})=>{
  await expect(calendar.locator('[aria-current=date]')).toHaveCount(1);
  await page.keyboard.press('Escape');await expect(calendar).toHaveCount(0);
  await page.getByRole('button',{name:'Activities',exact:true}).click();
- await expect(page.getByRole('region',{name:'Activities overview'})).toBeVisible();
+ await expect(page.getByRole('dialog',{name:'Activities overview'})).toBeVisible();
  await page.getByRole('button',{name:'Activate Workbench'}).click();
  await expect(page.locator('#window-workbench')).toBeVisible();
- await expect(page.getByRole('region',{name:'Activities overview'})).toHaveCount(0);
+ await expect(page.getByRole('dialog',{name:'Activities overview'})).toHaveCount(0);
 });
 
 test('V0.5 project application windows preserve link-first evidence',async({page})=>{
@@ -370,7 +370,7 @@ for(const width of [1440,390])test('V0.6 empty workspace body and keyboard switc
  await page.setViewportSize({width,height:900});await page.goto('/');
  await expect(page.locator('#window-workbench')).toBeVisible();
  const activities=page.getByRole('button',{name:'Activities',exact:true});
- const overview=page.getByRole('region',{name:'Activities overview'});
+ const overview=page.getByRole('dialog',{name:'Activities overview'});
  await activities.click();
  const empty2=overview.getByRole('button',{name:/Workspace 2/});
  await expect(empty2).toContainText('Empty workspace');await empty2.getByText('Empty workspace').click();
@@ -460,3 +460,33 @@ test('V1.0 generated screenshots are real PNG assets tied to the manifest',async
  const menu=page.getByRole('combobox',{name:'Language / 语言',exact:true});await menu.selectOption('de');await expect(page.locator('html')).toHaveAttribute('lang','de');await page.reload();await expect(page.getByRole('heading',{name:'Hallo, ich bin Kerwin.'})).toBeVisible();await menu.selectOption('system');await expect(page.locator('html')).toHaveAttribute('lang','ja');
  });
  });
+
+for(const width of [1440,390])test('Activities manages keyboard focus and empty workspaces at '+width,async({page})=>{
+ await page.setViewportSize({width,height:900});
+ await page.goto('/?open=workbench');
+ const window=page.locator('#window-workbench');
+ await expect(window).toBeFocused();
+ const activities=page.getByRole('button',{name:'Activities',exact:true});
+ const overview=page.getByRole('dialog',{name:'Activities overview'});
+ await page.keyboard.press('Control+Alt+o');
+ await expect(overview.getByRole('button',{name:'Close Activities'})).toBeFocused();
+ await expect(page.locator('.desktop')).toHaveAttribute('inert','');
+ await page.keyboard.press('Shift+Tab');
+ const applications=overview.getByRole('button',{name:'Applications'});
+ await expect(applications).toBeFocused();
+ await page.keyboard.press('Shift+Tab');
+ await expect(overview.getByRole('button',{name:/Workspace 3/})).toBeFocused();
+ await page.keyboard.press('Tab');
+ await expect(applications).toBeFocused();
+ await page.keyboard.press('Escape');
+ await expect(overview).toHaveCount(0);
+ await expect(window).toBeFocused();
+ await activities.click();
+ await overview.getByRole('button',{name:/Workspace 2/}).click();
+ await expect(activities).toBeFocused();
+ await expect(activities).toHaveAttribute('aria-expanded','false');
+ await expect(window).toBeHidden();
+ await activities.press('Enter');
+ await overview.getByRole('button',{name:'Activate Workbench'}).click();
+ await expect(window).toBeFocused();
+});

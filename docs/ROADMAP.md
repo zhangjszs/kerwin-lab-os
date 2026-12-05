@@ -20,7 +20,8 @@ Status is determined by the exact main SHA, CI, production manifest and archive,
 | V1.6 | Cross-Origin Embedded Apps | Host readiness merged (#17); independent PhysVis origin, upstream opt-in, real handshake and security review remain required |
 | V1.7 | Playground | Merged (#19) and deployed in the 1.5.0-labeled build; formal release blocked by V1.6 integration/security gate |
 | V2.0 | Interactive Engineering Lab | Merged (#20) and deployed at 475d78f56f9470390520f567c55d8957b10728c6; no release before prerequisite gates |
-| V2.x | Rapid iteration (see [agent contract](../AGENTS.md)) | Contract proposed in #21; individual feature scope remains unconfirmed |
+| V2.x | Rapid iteration (see [agent contract](../AGENTS.md)) | Trunk-first process adopted; formal releases remain gated |
+| V3.0 | Next native desktop milestone | Scope not committed; keyboard workspace improvements can land independently without a version bump |
 
 ## Ordered execution and acceptance
 
@@ -39,7 +40,11 @@ For each version: investigate, design, implement, self-review, tests and fixes, 
 
 V2.0 candidate: native Engineering Lab organizes existing PhysVis and ROS2 project evidence, Playground experiments, Notebook, Knowledge Graph, Assistant and archived ROS2 Trackdrive comparisons. Source-pinned historical simulation output is not field validation. Keep heavy runtimes in independent repos. Quant/Agent labs and LiDAR/verified preset routes remain deferred pending public evidence. Separate independent review and complete production release gates required.
 
-## Closeout evidence — 2026-12-02
+## Current release boundary
+
+[PR #21](https://github.com/zhangjszs/kerwin-lab-os/pull/21) is merged. It provides the cumulative release checks, not live cross-origin acceptance. The public [deployment manifest](https://zhangjszs.github.io/kerwin-lab-os/release.json) remains the authority for the running version and source revision. [Issue #22](https://github.com/zhangjszs/kerwin-lab-os/issues/22) still tracks the real independent PhysVis HTTPS deployment, its exact source revision, and the required live browser handshake. Until verified, the embedded app remains link-first. Development of native desktop behavior does not change this gate.
+
+## Historical closeout evidence — 2026-12-02
 - OS main: 475d78f56f9470390520f567c55d8957b10728c6. [Pages run 46702776231](https://github.com/zhangjszs/kerwin-lab-os/actions/runs/46702776231) verified this revision under version 1.5.0; the formal release remains v1.5.0.
 - [OS #21](https://github.com/zhangjszs/kerwin-lab-os/pull/21), prior head c3449ffed68020cabfca1d16f083e6b48bb7332b, passed [CI 46827422181](https://github.com/zhangjszs/kerwin-lab-os/actions/runs/46827422181). That evidence does not cover subsequent commits or production execution of the new probes. The workflow migration, artifact round-trip and rapid iteration contract are candidate changes pending exact-head CI and independent review.
 - PhysVis main: fba8b15cf4a949b02c4ce874ee3fdd300b5ba480. [PhysVis #259](https://github.com/zhangjszs/physical-modelvis/pull/259), head a1112b3420bd6a96a5b4d850d79281f3ae566f3e, remains draft and passed CI, CodeQL, QA, Actions security and workflow lint. The Pages subpath artifact upload precedes the root-path check; both succeeded.
