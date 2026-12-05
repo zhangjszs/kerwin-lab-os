@@ -72,7 +72,7 @@ The registry separates three presentation types from executable app mode. See [P
 - Activities opens a three-workspace overview with lightweight window summaries. Windows remain single-instance globally; switching workspaces hides rather than unmounts apps.
 - Drag a floating window to the left/right edge to tile, or top to maximize. Right-click a Dock icon or titlebar for window actions and workspace moves. Restore floating window recovers the stored floating size; eight edges/corners support resizing.
 - Dock favorites are persisted independently of optional session memory. Unpinned running apps remain visible; pin again from Applications via right-click. The clock opens a local calendar.
-- Shortcuts: Ctrl/Cmd+K search; Ctrl+Alt+O Activities; Ctrl+Alt+Left/Right workspace; Alt+Backquote cycle windows; Alt+Shift+Left/Right tile, Up maximize/restore, Down floating restore. Browser/OS shortcuts may take precedence. Mobile keeps one visible window and disables tiling/resizing.
+- Shortcuts: Ctrl/Cmd+K search; Ctrl+Alt+O Activities; Ctrl+Alt+Left/Right switch workspace; Ctrl+Alt+Shift+Left/Right move the focused desktop window and follow it (outside editable fields); Alt+Backquote cycle windows; Alt+Shift+Left/Right tile, Up maximize/restore, Down floating restore. Browser/OS shortcuts may take precedence. Mobile keeps one visible window and disables tiling/resizing.
 - See [V0.4 design and verification](docs/V0.4.md).
 
 ## V0.5 — Application Ecosystem

@@ -51,3 +51,36 @@ test('long Terminal output leaves the prompt in its scroll viewport',async({page
     input.top>=viewport.top&&input.bottom<=viewport.bottom;
  })).toBe(true);
 });
+
+
+test('move-and-follow shortcut keeps window contents, geometry and workspace focus',async({page})=>{
+ await page.goto('/?open=codeeditor');
+ const frame=page.locator('#window-codeeditor');
+ const source=frame.getByRole('textbox',{name:'Source code'});
+ await source.fill('const preserved = true;');
+ await source.press('Control+Alt+Shift+ArrowRight');
+ await expect(source).toBeFocused();
+ await expect(frame).toHaveAttribute('data-workspace','1');
+ await frame.focus();
+ const before=await frame.boundingBox();
+ expect(before).not.toBeNull();
+ await page.keyboard.press('Control+Alt+Shift+ArrowLeft');
+ await expect(frame).toHaveAttribute('data-workspace','3');
+ await expect(frame).toBeFocused();
+ expect(await frame.boundingBox()).toEqual(before);
+ await expect(frame).not.toHaveClass(/tiled/);
+ await page.keyboard.down('Control');
+ await page.keyboard.down('Alt');
+ await page.keyboard.down('Shift');
+ await page.keyboard.down('ArrowRight');
+ await expect(frame).toHaveAttribute('data-workspace','1');
+ // A held shortcut should not keep carrying the window across workspaces.
+ await page.keyboard.down('ArrowRight');
+ await expect(frame).toHaveAttribute('data-workspace','1');
+ for(const key of ['ArrowRight','Shift','Alt','Control'])await page.keyboard.up(key);
+ await expect(source).toHaveValue('const preserved = true;');
+ await page.keyboard.press('Control+Alt+ArrowRight');
+ await expect(frame).toBeHidden();
+ await page.keyboard.press('Control+Alt+ArrowLeft');
+ await expect(frame).toBeFocused();
+});

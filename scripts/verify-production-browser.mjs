@@ -123,6 +123,12 @@ try{
   await page.keyboard.press('Escape');
   await expect(overview).toHaveCount(0);
   await expect(playgroundWindow).toBeFocused();
+  await page.keyboard.press('Control+Alt+Shift+ArrowRight');
+  await expect(playgroundWindow).toHaveAttribute('data-workspace','2');
+  await expect(playgroundWindow).toBeFocused();
+  await expect(playgroundWindow.locator('[data-metric="path"]')).toHaveText('13');
+  await page.keyboard.press('Control+Alt+Shift+ArrowLeft');
+  await expect(playgroundWindow).toHaveAttribute('data-workspace','1');
   assert.deepEqual(errors,[]);
  }finally{await desktop.close()}
  const mobile=await browser.newContext({locale:'en-US',viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});

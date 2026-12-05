@@ -56,11 +56,21 @@ export class Desktop extends React.Component<{},State>{
     const target=e.target;
     if(target instanceof Element&&(target.closest('input,textarea,select')||(target instanceof HTMLElement&&target.isContentEditable)))return;
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();this.toggleLauncher();return}
-    if(!this.state.overview&&e.ctrlKey&&e.altKey&&!e.shiftKey&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();const current=currentWorkspace(this.state.desktop);this.selectWorkspace(WORKSPACES[(current+(e.key==='ArrowRight'?1:2))%3]);return}
     if(e.ctrlKey&&e.altKey&&e.key.toLowerCase()==='o'){e.preventDefault();this.toggleOverview();return}
+    if(e.ctrlKey&&e.altKey&&!e.metaKey&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){
+      const {desktop,mobile,overview,launcher,quickSettings,calendar,menu}=this.state;
+      if(overview||launcher||quickSettings||calendar||menu||e.isComposing||e.getModifierState('AltGraph'))return;
+      const delta=e.key==='ArrowRight'?1:-1;
+      const destination=WORKSPACES[(currentWorkspace(desktop)+delta+WORKSPACES.length)%WORKSPACES.length];
+      if(!e.shiftKey){e.preventDefault();this.selectWorkspace(destination);return}
+      if(mobile||!desktop.active)return;
+      e.preventDefault();
+      if(!e.repeat)this.change(s=>s.active?moveWindow(s,s.active,destination):s);
+      return;
+    }
     if(this.state.mobile||this.state.overview||this.state.launcher||this.state.quickSettings||this.state.calendar||this.state.menu)return;
     if(e.altKey&&!e.ctrlKey&&!e.metaKey&&e.code==='Backquote'){e.preventDefault();this.change(s=>cycleWindow(s,e.shiftKey));return}
-    if(e.altKey&&e.shiftKey&&['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key)&&this.state.desktop.active){e.preventDefault();const id=this.state.desktop.active;this.change(s=>e.key==='ArrowUp'?toggleMaximize(s,id):snapWindow(s,id,e.key==='ArrowDown'?undefined:e.key==='ArrowLeft'?'left':'right',this.viewport()));}
+    if(e.altKey&&e.shiftKey&&!e.ctrlKey&&!e.metaKey&&['ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key)&&this.state.desktop.active){e.preventDefault();const id=this.state.desktop.active;this.change(s=>e.key==='ArrowUp'?toggleMaximize(s,id):snapWindow(s,id,e.key==='ArrowDown'?undefined:e.key==='ArrowLeft'?'left':'right',this.viewport()));}
   };
   private change=(fn:(s:DesktopState)=>DesktopState,route=true)=>{
     const time=Date.now();
