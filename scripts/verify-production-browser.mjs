@@ -172,6 +172,18 @@ try{
   await page.getByRole('button',{name:'Activities',exact:true}).click();
   await expect(overview.getByRole('button',{name:/^Build bench/})).toBeVisible();
   await page.keyboard.press('Escape');
+  await page.getByRole('button',{name:'Launch Settings',exact:true}).click();
+  await page.getByRole('checkbox',{name:'Remember window layout'}).check();
+  const sessionURL=new URL(root);sessionURL.searchParams.set('open','notebook');sessionURL.searchParams.set('note','physics');sessionURL.searchParams.set('revision',commit);
+  assert.ok((await page.goto(sessionURL.href,{waitUntil:'domcontentloaded'}))?.ok());
+  const sessionNote=page.locator('#window-notebook');
+  await expect(sessionNote.getByRole('heading',{name:'Physics engine & visualization'})).toBeVisible();
+  sessionURL.searchParams.delete('open');sessionURL.searchParams.delete('note');
+  assert.ok((await page.goto(sessionURL.href,{waitUntil:'domcontentloaded'}))?.ok());
+  await expect(sessionNote.getByRole('heading',{name:'Physics engine & visualization'})).toBeVisible();
+  await page.getByRole('button',{name:'Launch Settings',exact:true}).click();
+  await page.getByRole('checkbox',{name:'Remember window layout'}).uncheck();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('lab-os-layout-v1')),null);
   if(linkOnlyRelease)await verifyLinkOnlyPhysVis(page);
   assert.deepEqual(errors,[]);
  }finally{await desktop.close()}

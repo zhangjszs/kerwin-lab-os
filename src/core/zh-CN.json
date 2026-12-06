@@ -22,7 +22,7 @@
   "Wallpaper": "壁纸",
   "Desktop session": "桌面会话",
   "Remember window layout": "记住窗口布局",
-  "Restore desktop windows on this browser. Mobile does not overwrite desktop geometry. App content is not saved.": "在当前浏览器恢复桌面窗口。移动端不会覆盖桌面布局，应用内容不会保存。",
+  "Restore windows and open public items in this browser. Mobile does not overwrite the saved session. Drafts are not saved here.": "在此浏览器恢复窗口和已打开的公开条目。移动端不会覆盖保存的会话。这里不保存草稿。",
   "Ubuntu-inspired personal workspace. Turn layout memory off to forget the saved session.": "受 Ubuntu 启发的个人工作台。关闭布局记忆即可清除已保存的会话。",
   "Language": "语言",
   "Light": "浅色",

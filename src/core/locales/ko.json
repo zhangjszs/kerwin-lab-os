@@ -22,7 +22,7 @@
   "Wallpaper": "배경 화면",
   "Desktop session": "데스크톱 세션",
   "Remember window layout": "창 배치 기억",
-  "Restore desktop windows on this browser. Mobile does not overwrite desktop geometry. App content is not saved.": "이 브라우저에서 창을 복원합니다. 모바일에서는 데스크톱 배치를 덮어쓰지 않습니다. 앱 내용은 저장되지 않습니다.",
+  "Restore windows and open public items in this browser. Mobile does not overwrite the saved session. Drafts are not saved here.": "이 브라우저에서 창과 열어 둔 공개 항목을 복원합니다. 모바일에서는 저장된 세션을 덮어쓰지 않습니다. 초안은 여기에 저장하지 않습니다.",
   "Ubuntu-inspired personal workspace. Turn layout memory off to forget the saved session.": "Ubuntu에서 영감을 받은 개인 작업 공간입니다. 배치 기억을 끄면 저장된 세션을 지웁니다.",
   "Language": "언어",
   "Light": "밝게",

@@ -22,7 +22,7 @@
   "Wallpaper": "Fondo de pantalla",
   "Desktop session": "Sesión de escritorio",
   "Remember window layout": "Recordar disposición de ventanas",
-  "Restore desktop windows on this browser. Mobile does not overwrite desktop geometry. App content is not saved.": "Restaura las ventanas en este navegador. El móvil no sobrescribe la disposición del escritorio. No se guarda el contenido de las aplicaciones.",
+  "Restore windows and open public items in this browser. Mobile does not overwrite the saved session. Drafts are not saved here.": "Restaura las ventanas y los elementos públicos abiertos en este navegador. El móvil no sobrescribe la sesión guardada. Los borradores no se guardan aquí.",
   "Ubuntu-inspired personal workspace. Turn layout memory off to forget the saved session.": "Espacio personal inspirado en Ubuntu. Desactiva la memoria de disposición para olvidar la sesión guardada.",
   "Language": "Idioma",
   "Light": "Claro",

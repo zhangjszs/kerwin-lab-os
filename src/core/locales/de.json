@@ -22,7 +22,7 @@
   "Wallpaper": "Hintergrundbild",
   "Desktop session": "Desktop-Sitzung",
   "Remember window layout": "Fensteranordnung merken",
-  "Restore desktop windows on this browser. Mobile does not overwrite desktop geometry. App content is not saved.": "Desktopfenster in diesem Browser wiederherstellen. Mobilgeräte überschreiben die Desktopanordnung nicht. App-Inhalte werden nicht gespeichert.",
+  "Restore windows and open public items in this browser. Mobile does not overwrite the saved session. Drafts are not saved here.": "Stellt Fenster und geöffnete öffentliche Inhalte in diesem Browser wieder her. Mobilgeräte überschreiben die gespeicherte Sitzung nicht. Entwürfe werden hier nicht gespeichert.",
   "Ubuntu-inspired personal workspace. Turn layout memory off to forget the saved session.": "Persönlicher, von Ubuntu inspirierter Arbeitsbereich. Deaktivieren Sie die Layoutspeicherung, um die Sitzung zu vergessen.",
   "Language": "Sprache",
   "Light": "Hell",

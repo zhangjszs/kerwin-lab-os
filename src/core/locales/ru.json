@@ -22,7 +22,7 @@
   "Wallpaper": "Обои",
   "Desktop session": "Сеанс рабочего стола",
   "Remember window layout": "Запоминать расположение окон",
-  "Restore desktop windows on this browser. Mobile does not overwrite desktop geometry. App content is not saved.": "Восстанавливает окна в этом браузере. Мобильные устройства не перезаписывают расположение рабочего стола. Содержимое приложений не сохраняется.",
+  "Restore windows and open public items in this browser. Mobile does not overwrite the saved session. Drafts are not saved here.": "Восстанавливает окна и открытые общедоступные материалы в этом браузере. На мобильном устройстве сохранённая сессия не перезаписывается. Черновики здесь не сохраняются.",
   "Ubuntu-inspired personal workspace. Turn layout memory off to forget the saved session.": "Личная рабочая среда в стиле Ubuntu. Отключите запоминание расположения, чтобы удалить сохранённый сеанс.",
   "Language": "Язык",
   "Light": "Светлая",

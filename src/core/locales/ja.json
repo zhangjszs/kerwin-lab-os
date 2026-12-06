@@ -22,7 +22,7 @@
   "Wallpaper": "壁紙",
   "Desktop session": "デスクトップセッション",
   "Remember window layout": "ウィンドウ配置を記憶",
-  "Restore desktop windows on this browser. Mobile does not overwrite desktop geometry. App content is not saved.": "このブラウザーでウィンドウを復元します。モバイルではデスクトップの配置を上書きしません。アプリの内容は保存されません。",
+  "Restore windows and open public items in this browser. Mobile does not overwrite the saved session. Drafts are not saved here.": "このブラウザーでウィンドウと開いていた公開項目を復元します。モバイルでは保存済みのセッションを上書きしません。下書きはここには保存されません。",
   "Ubuntu-inspired personal workspace. Turn layout memory off to forget the saved session.": "Ubuntu に着想を得た個人作業環境です。配置の記憶を無効にすると保存済みセッションが消去されます。",
   "Language": "言語",
   "Light": "ライト",

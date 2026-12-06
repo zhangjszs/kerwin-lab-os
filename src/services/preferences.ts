@@ -1,5 +1,5 @@
 import type {DesktopState,Viewport,WallpaperChoice} from '../core/contracts';
-import {decodeLayout,encodeLayout} from '../core/layout';
+import {decodeSession,encodeLayout,type ContentSelections} from '../core/layout';
 import {workspaceNamesFrom,type WorkspaceNames} from '../core/workspace-names';
 
 export const WALLPAPERS=['resolute','aubergine','dune'] as const;
@@ -13,8 +13,8 @@ export function readWallpaper():WallpaperChoice{const value=read(keys.wallpaper)
 export function saveWallpaper(value:WallpaperChoice){write(keys.wallpaper,value)}
 export function readRememberLayout(){return read(keys.remember)==='true'}
 export function saveRememberLayout(value:boolean){write(keys.remember,value?'true':null);if(!value)write(keys.layout,null)}
-export function readLayout(allowed:ReadonlySet<string>,viewport:Viewport){return decodeLayout(read(keys.layout),allowed,viewport)}
-export function saveLayout(desktop:DesktopState){write(keys.layout,encodeLayout(desktop))}
+export function readSession(allowed:ReadonlySet<string>,viewport:Viewport){return decodeSession(read(keys.layout),allowed,viewport)}
+export function saveSession(desktop:DesktopState,selections:ContentSelections){write(keys.layout,encodeLayout(desktop,selections))}
 
 // Dock preferences are independent of opt-in layout memory.
 export function readDockPins(defaults:string[],allowed:ReadonlySet<string>):string[]{

@@ -1,14 +1,23 @@
-import type {DesktopState,Viewport,WindowRecord,WorkspaceId} from './contracts';
+import type {ContentAppId,DesktopState,ProjectSelection,Viewport,WindowRecord,WorkspaceId} from './contracts';
 import {fitBounds,workspaceOf,WORKSPACES} from './windows';
 
-type SavedLayout={version:1;workspace?:WorkspaceId;active:string|null;windows:WindowRecord[]};
+export type ContentSelections=Partial<Record<ContentAppId,ProjectSelection>>;
+type SavedLayout={version:1;workspace?:WorkspaceId;active:string|null;windows:WindowRecord[];content?:Record<string,string>};
 function record(value:unknown):value is Record<string,unknown>{return !!value&&typeof value==='object'&&!Array.isArray(value);}
 function finite(value:unknown):value is number{return typeof value==='number'&&Number.isFinite(value);}
-export function encodeLayout(desktop:DesktopState):string{
+export function encodeLayout(desktop:DesktopState,selections:ContentSelections={}):string{
   const saved:SavedLayout={version:1,workspace:desktop.workspace,active:desktop.active,windows:desktop.windows};
+  const entries=desktop.windows.flatMap(({appId})=>{
+    const id=selections[appId as ContentAppId]?.id;
+    return id?[[appId,id]]:[];
+  });
+  if(entries.length)saved.content=Object.fromEntries(entries);
   return JSON.stringify(saved);
 }
 export function decodeLayout(raw:string|null,allowed:ReadonlySet<string>,viewport:Viewport):DesktopState|null{
+  return decodeSession(raw,allowed,viewport)?.desktop??null;
+}
+export function decodeSession(raw:string|null,allowed:ReadonlySet<string>,viewport:Viewport):{desktop:DesktopState;content:Record<string,string>}|null{
   if(!raw||raw.length>100000)return null;
   let data:unknown;try{data=JSON.parse(raw)}catch{return null}
   if(!record(data)||data.version!==1||!Array.isArray(data.windows))return null;
@@ -25,5 +34,10 @@ export function decodeLayout(raw:string|null,allowed:ReadonlySet<string>,viewpor
   const workspace=WORKSPACES.includes(data.workspace as WorkspaceId)?data.workspace as WorkspaceId:0;
   const top=[...normalized].reverse().find(w=>!w.minimized&&workspaceOf(w)===workspace)?.appId??null;
   const active=normalized.some(w=>w.appId===data.active&&!w.minimized&&workspaceOf(w)===workspace)?data.active as string:top;
-  return {windows:normalized,active,workspace,nextZ:normalized.length+1};
+  const content:Record<string,string>=Object.create(null),stored=data.content;
+  if(record(stored))for(const {appId} of normalized){
+    const id=Object.hasOwn(stored,appId)?stored[appId]:null;
+    if(typeof id==='string'&&id.length>0&&id.length<=512)content[appId]=id;
+  }
+  return {desktop:{windows:normalized,active,workspace,nextZ:normalized.length+1},content};
 }

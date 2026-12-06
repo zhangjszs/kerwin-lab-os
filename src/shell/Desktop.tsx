@@ -16,10 +16,11 @@ import {readBootPreferences,hasSeenBoot,markBootSeen} from '../services/bootPref
 import {Launcher} from './Launcher';
 import {Overview} from './Overview';
 import type {WorkspaceNames} from '../core/workspace-names';
+import type {ContentSelections} from '../core/layout';
 import {Calendar} from './Calendar';
 import {DesktopMenu,type MenuItem} from './DesktopMenu';
-import {readWallpaper,saveWallpaper,readRememberLayout,saveRememberLayout,readLayout,saveLayout,readDockPins,saveDockPins,readWorkspaceNames,saveWorkspaceNames} from '../services/preferences';
-interface State{workspaceNames:WorkspaceNames;bootVisible:boolean;bootStyle:BootStyle;bootDesktopReady:boolean;bootAppPending:string|null;language:Language;preference:LanguagePreference;languageLoading:boolean;languageError:boolean;desktop:DesktopState;theme:Theme;launcher:boolean;clock:Date;mobile:boolean;quickSettings:boolean;wallpaper:WallpaperChoice;rememberLayout:boolean;selections:Partial<Record<ContentAppId,ProjectSelection>>;overview:boolean;calendar:boolean;menu?:{x:number;y:number;id?:string};pins:string[];events:DesktopEvent[];eventSequence:number;snapPreview?:'left'|'right'|'max';}
+import {readWallpaper,saveWallpaper,readRememberLayout,saveRememberLayout,readSession,saveSession,readDockPins,saveDockPins,readWorkspaceNames,saveWorkspaceNames} from '../services/preferences';
+interface State{workspaceNames:WorkspaceNames;bootVisible:boolean;bootStyle:BootStyle;bootDesktopReady:boolean;bootAppPending:string|null;language:Language;preference:LanguagePreference;languageLoading:boolean;languageError:boolean;desktop:DesktopState;theme:Theme;launcher:boolean;clock:Date;mobile:boolean;quickSettings:boolean;wallpaper:WallpaperChoice;rememberLayout:boolean;selections:ContentSelections;overview:boolean;calendar:boolean;menu?:{x:number;y:number;id?:string};pins:string[];events:DesktopEvent[];eventSequence:number;snapPreview?:'left'|'right'|'max';}
 export class Desktop extends React.Component<{},State>{
   private area:HTMLDivElement|null=null;private interval:number|undefined;private observer:ResizeObserver|undefined;private endDrag:((discard?:boolean)=>void)|undefined;private restoreFocus:string|null=null;private projectRequest=0;
   private initialBootPreferences=readBootPreferences();
@@ -30,17 +31,30 @@ export class Desktop extends React.Component<{},State>{
     document.documentElement.lang=this.state.language;void this.applyLanguage(this.state.preference,false);window.addEventListener('languagechange',this.systemLanguageChanged);
     const params=new URLSearchParams(location.search),requested=params.get('open'),content=readContentId(requested,params);
     const allowed=new Set(apps.filter(a=>a.mode!=='external').map(a=>a.id));
-    const restored=this.state.rememberLayout?readLayout(allowed,this.state.mobile?{width:8192,height:8192}:this.viewport()):null;
+    const restored=this.state.rememberLayout?readSession(allowed,this.state.mobile?{width:8192,height:8192}:this.viewport()):null;
     const app=requested?appById(requested):undefined;
-    let desktop=restored??initialDesktop;
+    let desktop=restored?.desktop??initialDesktop;
+    const selections:ContentSelections={};
+    for(const [id,value] of Object.entries(restored?.content??{})){
+      if(isContentApp(id)&&validContent(id,value))selections[id]={id:value,request:++this.projectRequest};
+    }
+    if(isContentApp(requested)&&params.has(contentParam[requested])){
+      if(content)selections[requested]={id:content,request:++this.projectRequest};
+      else delete selections[requested];
+    }
     if(app&&app.mode!=='external')desktop=openWindow(desktop,app,this.viewport());
-    else if(!restored||!restored.windows.length)desktop=openWindow(desktop,appById('workbench')!,this.viewport());
-    this.setState({desktop,selections:isContentApp(requested)&&content?{[requested]:{id:content,request:++this.projectRequest}}:{},bootDesktopReady:true,bootAppPending:this.state.bootVisible?desktop.active:null},()=>{if(desktop.active&&!this.state.bootVisible)this.focusFrame(desktop.active)});
+    else if(!restored||!restored.desktop.windows.length)desktop=openWindow(desktop,appById('workbench')!,this.viewport());
+    this.setState({desktop,selections,bootDesktopReady:true,bootAppPending:this.state.bootVisible?desktop.active:null},()=>{if(desktop.active&&!this.state.bootVisible)this.focusFrame(desktop.active)});
     this.interval=window.setInterval(()=>this.setState({clock:new Date()}),30000);window.addEventListener('resize',this.resize);window.addEventListener('popstate',this.onPop);document.addEventListener('keydown',this.onKey);if('ResizeObserver' in window&&this.area){this.observer=new ResizeObserver(this.resize);this.observer.observe(this.area);}}
-  componentDidUpdate(_props:{},prev:State){if(prev.desktop!==this.state.desktop&&!document.body.classList.contains('dragging'))this.persistLayout();if(this.state.bootVisible&&this.state.bootDesktopReady&&!this.state.languageLoading&&!this.state.bootAppPending)this.finishBoot();}
+  componentDidUpdate(_props:{},prev:State){
+    const {desktop,selections}=this.state;
+    const contentChanged=prev.selections!==selections&&desktop.windows.some(({appId})=>isContentApp(appId)&&selections[appId]?.id!==prev.selections[appId]?.id);
+    if((prev.desktop!==desktop||contentChanged)&&!document.body.classList.contains('dragging'))this.persistLayout();
+    if(this.state.bootVisible&&this.state.bootDesktopReady&&!this.state.languageLoading&&!this.state.bootAppPending)this.finishBoot();
+  }
   private finishBoot=()=>{markBootSeen();this.setState({bootVisible:false,bootAppPending:null},()=>{if(this.state.desktop.active)this.focusFrame(this.state.desktop.active)})};
   private initialAppSettled=(id:string)=>{if(this.state.bootVisible&&this.state.bootAppPending===id)this.setState({bootAppPending:null})};
-  private persistLayout=()=>{if(this.state.rememberLayout&&!this.state.mobile)saveLayout(this.state.desktop)};
+  private persistLayout=()=>{if(this.state.rememberLayout&&!this.state.mobile)saveSession(this.state.desktop,this.state.selections)};
   componentWillUnmount(){this.languageRequest++;window.removeEventListener('languagechange',this.systemLanguageChanged);window.clearInterval(this.interval);window.removeEventListener('resize',this.resize);window.removeEventListener('popstate',this.onPop);document.removeEventListener('keydown',this.onKey);this.observer?.disconnect();this.endDrag?.(true);document.body.classList.remove("dragging");}
   private resize=()=>this.setState(s=>{const mobile=window.innerWidth<=700;const desktop=mobile?s.desktop:fitDesktop(s.desktop,this.viewport());return mobile===s.mobile&&desktop===s.desktop?null:{desktop,mobile}});
   private route=(id:string|null)=>{const u=new URL(location.href);for(const key of Object.values(contentParam))u.searchParams.delete(key);if(id)u.searchParams.set('open',id);else u.searchParams.delete('open');if(isContentApp(id)){const selected=this.state.selections[id];if(selected)u.searchParams.set(contentParam[id],selected.id)}history.replaceState(null,'',u.href);};

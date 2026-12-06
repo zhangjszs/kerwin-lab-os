@@ -22,7 +22,7 @@
   "Wallpaper",
   "Desktop session",
   "Remember window layout",
-  "Restore desktop windows on this browser. Mobile does not overwrite desktop geometry. App content is not saved.",
+  "Restore windows and open public items in this browser. Mobile does not overwrite the saved session. Drafts are not saved here.",
   "Ubuntu-inspired personal workspace. Turn layout memory off to forget the saved session.",
   "Language",
   "Light",
