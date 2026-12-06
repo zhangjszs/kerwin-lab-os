@@ -66,6 +66,7 @@ export class Desktop extends React.Component<{},State>{
       e.preventDefault();
       if(this.state.menu)this.setState({menu:undefined},this.restoreActiveFrame);
       else if(this.state.overview)this.closeOverview();
+      else if(this.state.quickSettings)this.setState({quickSettings:false},()=>this.focusAfterWorkspacePanel('quick-settings-trigger'));
       else this.setState({calendar:false,quickSettings:false,launcher:false,overview:false},this.restoreActiveFrame);
       return;
     }

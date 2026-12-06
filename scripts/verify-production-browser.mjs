@@ -208,6 +208,10 @@ try{
   await expect(quick).toBeFocused();
   await quick.click();
   await expect(quickWorkspaces.getByRole('button',{name:'Workspace 2',exact:true})).toHaveAttribute('aria-pressed','true');
+  await page.locator('#quick-settings').getByRole('button',{name:'Yaru Dark',exact:true}).click();
+  await page.keyboard.press('Escape');
+  await expect(quick).toBeFocused();
+  await quick.click();
   await quickWorkspaces.getByRole('button',{name:'Workspace 1 · Build bench',exact:true}).click();
   await expect(page.locator('#window-settings')).toBeFocused();
   await quick.click();
