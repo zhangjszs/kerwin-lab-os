@@ -569,5 +569,9 @@
   "Input B": "Ввод B",
   "From unit": "Исходная единица",
   "To unit": "Целевая единица",
-  "Invalid input or non-finite result": "Недопустимый ввод или неконечный результат"
+  "Invalid input or non-finite result": "Недопустимый ввод или неконечный результат",
+  "Workspace names": "Названия рабочих пространств",
+  "Leave a name blank to restore the default.": "Оставьте поле пустым, чтобы вернуть название по умолчанию.",
+  "Save": "Сохранить",
+  "Cancel": "Отмена"
 }

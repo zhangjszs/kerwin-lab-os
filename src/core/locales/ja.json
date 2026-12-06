@@ -569,5 +569,9 @@
   "Input B": "入力 B",
   "From unit": "変換元の単位",
   "To unit": "変換先の単位",
-  "Invalid input or non-finite result": "無効な入力または非有限の結果"
+  "Invalid input or non-finite result": "無効な入力または非有限の結果",
+  "Workspace names": "ワークスペース名",
+  "Leave a name blank to restore the default.": "空欄にすると既定の名前に戻ります。",
+  "Save": "保存",
+  "Cancel": "キャンセル"
 }

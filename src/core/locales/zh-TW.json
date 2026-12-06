@@ -569,5 +569,9 @@
   "Input B": "輸入 B",
   "From unit": "來源單位",
   "To unit": "目標單位",
-  "Invalid input or non-finite result": "輸入無效或結果非有限數"
+  "Invalid input or non-finite result": "輸入無效或結果非有限數",
+  "Workspace names": "工作區名稱",
+  "Leave a name blank to restore the default.": "留白即可恢復預設名稱。",
+  "Save": "儲存",
+  "Cancel": "取消"
 }

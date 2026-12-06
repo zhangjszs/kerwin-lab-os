@@ -161,6 +161,17 @@ try{
   await page.mouse.up();
   await expect.poll(async()=>Math.round((await playgroundWindow.boundingBox()).x)).toBe(Math.round(floating.x+55));
   await expect(page.locator('body')).not.toHaveClass(/dragging/);
+  await page.keyboard.press('Control+Alt+o');
+  await overview.getByRole('button',{name:'Workspace names'}).click();
+  const workspaceName=overview.getByRole('textbox',{name:'Workspace 1'});
+  await expect(workspaceName).toBeFocused();
+  await workspaceName.fill('Build bench');
+  await workspaceName.press('Enter');
+  await expect(overview.getByRole('button',{name:/^Build bench/})).toBeVisible();
+  await page.reload({waitUntil:'domcontentloaded'});
+  await page.getByRole('button',{name:'Activities',exact:true}).click();
+  await expect(overview.getByRole('button',{name:/^Build bench/})).toBeVisible();
+  await page.keyboard.press('Escape');
   if(linkOnlyRelease)await verifyLinkOnlyPhysVis(page);
   assert.deepEqual(errors,[]);
  }finally{await desktop.close()}

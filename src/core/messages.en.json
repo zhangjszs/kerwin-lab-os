@@ -569,5 +569,9 @@
   "Input B",
   "From unit",
   "To unit",
-  "Invalid input or non-finite result"
+  "Invalid input or non-finite result",
+  "Workspace names",
+  "Leave a name blank to restore the default.",
+  "Save",
+  "Cancel"
 ]

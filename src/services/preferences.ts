@@ -1,5 +1,6 @@
 import type {DesktopState,Viewport,WallpaperChoice} from '../core/contracts';
 import {decodeLayout,encodeLayout} from '../core/layout';
+import {workspaceNamesFrom,type WorkspaceNames} from '../core/workspace-names';
 
 export const WALLPAPERS=['resolute','aubergine','dune'] as const;
 export function isWallpaper(value:unknown):value is WallpaperChoice{
@@ -21,3 +22,13 @@ export function readDockPins(defaults:string[],allowed:ReadonlySet<string>):stri
  try{const values:unknown=JSON.parse(raw);if(!Array.isArray(values))return defaults;return [...new Set(values.filter((id):id is string=>typeof id==='string'&&allowed.has(id)))];}catch{return defaults}
 }
 export function saveDockPins(ids:string[]){write('lab-os-dock-pins',JSON.stringify(ids))}
+
+
+// Labels are a preference, independent of opt-in window geometry.
+const namesKey='lab-os-workspace-names-v1';
+export function readWorkspaceNames():WorkspaceNames{
+ try{return workspaceNamesFrom(JSON.parse(read(namesKey)??'null'))}catch{return {}}
+}
+export function saveWorkspaceNames(names:WorkspaceNames){
+ write(namesKey,Object.keys(names).length?JSON.stringify(names):null);
+}

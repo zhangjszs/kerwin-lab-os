@@ -569,5 +569,9 @@
   "Input B": "입력 B",
   "From unit": "원래 단위",
   "To unit": "대상 단위",
-  "Invalid input or non-finite result": "잘못된 입력 또는 유한하지 않은 결과"
+  "Invalid input or non-finite result": "잘못된 입력 또는 유한하지 않은 결과",
+  "Workspace names": "작업 공간 이름",
+  "Leave a name blank to restore the default.": "이름을 비워 두면 기본 이름으로 돌아갑니다.",
+  "Save": "저장",
+  "Cancel": "취소"
 }

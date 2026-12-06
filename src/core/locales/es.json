@@ -569,5 +569,9 @@
   "Input B": "Entrada B",
   "From unit": "Unidad de origen",
   "To unit": "Unidad de destino",
-  "Invalid input or non-finite result": "Entrada no válida o resultado no finito"
+  "Invalid input or non-finite result": "Entrada no válida o resultado no finito",
+  "Workspace names": "Nombres de los espacios de trabajo",
+  "Leave a name blank to restore the default.": "Deja un nombre en blanco para restaurar el predeterminado.",
+  "Save": "Guardar",
+  "Cancel": "Cancelar"
 }
