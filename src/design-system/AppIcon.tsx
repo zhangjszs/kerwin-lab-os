@@ -1,13 +1,13 @@
 import React from 'react';
 import type {IconName} from '../core/contracts';
 import {Icon} from './Icon';
-import grid from './yaru/grid.png';
-import folder from './yaru/folder.png';
-import flask from './yaru/flask.png';
-import note from './yaru/note.png';
-import terminal from './yaru/terminal.png';
-import settings from './yaru/settings.png';
-import globe from './yaru/globe.png';
+import grid from './yaru/grid.webp';
+import folder from './yaru/folder.webp';
+import flask from './yaru/flask.webp?no-inline';
+import note from './yaru/note.webp';
+import terminal from './yaru/terminal.webp';
+import settings from './yaru/settings.webp';
+import globe from './yaru/globe.webp';
 const artwork:Partial<Record<IconName,string>>={grid,folder,flask,note,terminal,settings,globe};
 const toolColors:Partial<Record<IconName,string>>={"systemmonitor":"#3d8391","clocks":"#4b729a","imageviewer":"#8e6eac","documentviewer":"#ba5147","softwarecenter":"#ca7036","notifications":"#b08440","engineeringcalc":"#437c79","codeeditor":"#456da6"};
 export function AppIcon({name}:{name:IconName}){

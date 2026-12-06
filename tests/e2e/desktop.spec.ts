@@ -120,7 +120,7 @@ for(const width of [1440,390,320])test('Suru icons and opaque dock in both theme
      const img=node instanceof HTMLImageElement?node:null;if(img)await img.decode();
      const b=node.getBoundingClientRect(),parent=node.parentElement!.getBoundingClientRect();
      const inline=node instanceof SVGSVGElement&&node.getAttribute('viewBox')==='0 0 96 96'&&node.querySelectorAll('rect,path').length>0&&!node.querySelector('image,use');
-     return {square:Math.abs(b.width-b.height)<1,positive:b.width>0,inside:b.left>=parent.left-1&&b.right<=parent.right+1&&b.top>=parent.top-1&&b.bottom<=parent.bottom+1,loaded:img?img.naturalWidth===96&&img.naturalHeight===96:inline,local:img?img.src.startsWith('data:image/png')||new URL(img.src).origin===location.origin:inline};
+     return {square:Math.abs(b.width-b.height)<1,positive:b.width>0,inside:b.left>=parent.left-1&&b.right<=parent.right+1&&b.top>=parent.top-1&&b.bottom<=parent.bottom+1,loaded:img?img.naturalWidth===96&&img.naturalHeight===96:inline,local:img?img.src.startsWith('data:image/webp')||new URL(img.src).origin===location.origin:inline};
    })));
    expect(dimensions.every(x=>x.square&&x.positive&&x.inside&&x.loaded&&x.local)).toBeTruthy();
    await expect(trigger.locator('[data-yaru-symbolic]')).toHaveCount(2);
