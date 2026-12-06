@@ -1,5 +1,5 @@
 // Optional build-time capture of explicitly registered public live websites.
-// Missing media always falls back to documentation-backed architecture.
+// Missing media leaves the project links and operating hint available.
 import {readFile,mkdir,access,rename,rm} from 'node:fs/promises';
 import {chromium} from '@playwright/test';
 const projects=JSON.parse(await readFile(new URL('../src/registry/projects.json',import.meta.url),'utf8'));
@@ -25,7 +25,7 @@ try{
    await page.screenshot({path:temp.pathname,type:'png',animations:'disabled',timeout:10000});
    await rename(temp,file);
    console.log('Captured public website: '+project.id+' -> '+media.file);
-  }catch(error){await rm(temp,{force:true});console.warn('No verified capture for '+project.id+'; using architecture overview: '+error.message)}
+  }catch(error){await rm(temp,{force:true});console.warn('No verified capture for '+project.id+'; continuing with project links: '+error.message)}
   finally{await context.close()}
  }
 }catch(error){console.warn('Optional media capture unavailable: '+error.message)}

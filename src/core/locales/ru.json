@@ -581,5 +581,13 @@
   "Choose a workspace": "Выберите рабочее пространство",
   "Move": "Переместить",
   "Moved {name} to {workspace}.": "Окно «{name}» перемещено в «{workspace}».",
-  "Workspaces": "Рабочие пространства"
+  "Workspaces": "Рабочие пространства",
+  "Open Engineering Lab": "Открыть инженерную лабораторию",
+  "Browse projects": "Просмотреть проекты",
+  "Read project introduction": "Читать описание проекта",
+  "Open the simulator to try a physics experiment.": "Откройте симулятор, чтобы провести физический эксперимент.",
+  "Visit the portfolio to browse project write-ups and notes.": "В портфолио можно прочитать статьи о проектах и заметки.",
+  "Read the ROS 2 case study and its offline validation; no live vehicle is connected.": "Прочитайте обзор ROS 2 и результаты автономной проверки. Реальный автомобиль не подключён.",
+  "Open the team site for its technical archive and interactive showcase.": "На сайте команды доступны технический архив и интерактивная демонстрация.",
+  "Read the project case study; this window has no live data.": "Прочитайте обзор проекта. В этом окне нет данных в реальном времени."
 }

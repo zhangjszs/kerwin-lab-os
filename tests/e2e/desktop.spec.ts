@@ -222,7 +222,8 @@ test('V0.3 project details, source-only link and searchable MDX library',async({
  const search=page.getByRole('textbox',{name:'Search projects'});await search.fill('ROS2-LTS-Final');
  await page.getByRole('button',{name:'Details for ROS2-LTS-Final'}).click();
  await expect(page.getByRole('link',{name:'View GitHub source'})).toHaveAttribute('href','https://github.com/zhangjszs/ROS2-LTS-Final');
- await expect(page.locator('.architecture-flow li')).toHaveCount(3);
+ await expect(page.getByRole('link',{name:'Read project introduction'})).toHaveAttribute('href','https://zhangjszs.github.io/projects/ros2-lts-final/');
+ await expect(page.locator('.architecture-flow li')).toHaveCount(0);
  await page.getByRole('button',{name:'All results'}).click();await expect(search).toHaveValue('ROS2-LTS-Final');
  await page.getByRole('button',{name:'Launch Notebook',exact:true}).click();
  await page.getByRole('textbox',{name:'Search notes'}).fill('Three.js');await expect(page.getByRole('heading',{name:'Physics engine & visualization'})).toBeVisible();
@@ -231,6 +232,23 @@ test('V0.3 project details, source-only link and searchable MDX library',async({
  await expect(page.getByRole('heading',{name:'Reproducible robotics validation'})).toBeVisible();
 });
 
+test('Workbench limits its hero to two launch actions and keeps the app launcher',async({page})=>{
+ await page.goto('/');
+ const hero=page.locator('#window-workbench .hero-actions');
+ await expect(hero.getByRole('button')).toHaveCount(2);
+ await expect(hero.getByRole('button',{name:'Open Engineering Lab'})).toBeVisible();
+ await hero.getByRole('button',{name:'Browse projects'}).click();
+ await expect(page.locator('#window-explorer')).toBeVisible();
+ await page.getByRole('button',{name:'Show applications'}).click();
+ await expect(page.locator('.app-grid').getByRole('button',{name:/Notebook/})).toBeVisible();
+});
+const introductions:Record<string,string>={
+ 'PhysVis':'https://zhangjszs.github.io/projects/physvis/',
+ 'Personal homepage':'https://zhangjszs.github.io/projects/',
+ 'Guidance Astro':'https://huat-fsac.eu.org/docs-center/',
+ 'Weibo Sentiment Analysis':'https://zhangjszs.github.io/projects/weibo-sentiment-analysis/',
+ 'ROS2-LTS-Final':'https://zhangjszs.github.io/projects/ros2-lts-final/'
+};
 const showcaseCases=[
  ['PhysVis','live-web','https://zhangjszs.github.io/physical-modelvis/','zhangjszs/physical-modelvis'],
  ['Personal homepage','live-web','https://zhangjszs.github.io/','zhangjszs/zhangjszs.github.io'],
@@ -252,15 +270,18 @@ for(const width of [1440,390])test('showcase links, evidence, contrast and layou
    await entry.getByRole('button',{name:'Details for '+name}).click();
    const preview=explorer.locator('.project-preview');
    await expect(preview).toHaveAttribute('data-showcase-type',type);await expect(preview.getByRole('heading',{name,exact:true})).toBeVisible();
-   await expect(preview.locator('.preview-highlights')).toBeVisible();await expect(preview.locator('.tags').first()).toBeVisible();
-   const evidence=preview.locator('.showcase-evidence');await expect(evidence).toBeVisible();
-   const img=evidence.locator('img');if(await img.count()){expect(await img.evaluate(async el=>{const i=el as HTMLImageElement;await i.decode();return i.naturalWidth>0})).toBeTruthy()}else await expect(evidence.locator('.architecture-flow li').first()).toBeVisible();
-   const links=preview.locator('.project-links a');await expect(links).toHaveCount(demo?2:1);await expect(links.first()).toHaveClass(/primary/);await expect(links.first()).toHaveAttribute('href',demo??'https://github.com/'+repo);
-   if(demo){await expect(links.last()).toHaveClass(/quiet/);await expect(links.last()).toHaveAttribute('href','https://github.com/'+repo)}
+   await expect(preview.locator('.preview-highlights,.architecture-flow')).toHaveCount(0);
+   await expect(preview.locator('.tags').first()).toBeVisible();
+   const evidence=preview.locator('.showcase-evidence'),img=evidence.locator('img');
+   if(name==='PhysVis')await expect(img).toBeVisible();
+   if(await img.count())expect(await img.evaluate(async el=>{const i=el as HTMLImageElement;await i.decode();return i.naturalWidth>0})).toBeTruthy();
+   const links=preview.locator('.project-links a');await expect(links).toHaveCount(demo?3:2);
+   await expect(links.first()).toHaveClass(/primary/);await expect(links.first()).toHaveAttribute('href',demo??introductions[name]);
+   await expect(links.last()).toHaveAttribute('href','https://github.com/'+repo);
+   await expect(preview.getByRole('link',{name:'Read project introduction'})).toHaveAttribute('href',introductions[name]);
    for(const link of await preview.locator('a[href^="https://"]').all()){await expect(link).toHaveAttribute('target','_blank');await expect(link).toHaveAttribute('rel','noopener noreferrer')}
    if(!demo)await expect(preview.getByRole('link',{name:'Open online demo'})).toHaveCount(0);
    if(type==='data-report')await expect(preview.getByRole('heading',{name:'Data dimensions'})).toBeVisible();
-   if(type==='engineering-case')await expect(evidence.getByRole('heading',{name:'System modules'})).toBeVisible();
    const ratios=await links.evaluateAll(nodes=>nodes.map(node=>{const css=getComputedStyle(node);const L=(str:string)=>{const nums=str.match(/[\d.]+/g)!.slice(0,3).map(Number).map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4});return .2126*nums[0]+.7152*nums[1]+.0722*nums[2]};const fg=L(css.color),bg=L(css.backgroundColor);return (Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05)}));expect(ratios.every(x=>x>=4.5)).toBeTruthy();
    const size=await explorer.locator('.explorer-main').evaluate(el=>({scroll:el.scrollWidth,client:el.clientWidth}));expect(size.scroll).toBeLessThanOrEqual(size.client+1);
    await explorer.getByRole('button',{name:'All results'}).click();

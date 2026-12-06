@@ -39,6 +39,8 @@ async function verifyLinkOnlyPhysVis(page){
  assert.deepEqual(directives,["frame-src 'none'"]);
  await expect(page.getByRole('link',{name:'Open online demo'}))
   .toHaveAttribute('href','https://zhangjszs.github.io/physical-modelvis/',{timeout:20000});
+ await expect(page.getByRole('link',{name:'Read project introduction'}))
+  .toHaveAttribute('href','https://zhangjszs.github.io/projects/physvis/');
  await expect(page.getByRole('button',{name:'Open inline',exact:true})).toHaveCount(0);
  await expect(page.locator('iframe')).toHaveCount(0);
  console.log('Verified v'+version+' PhysVis link-only boundary: empty approvals, frame-src none, no inline action or iframe.');
@@ -54,6 +56,11 @@ try{
   assert.ok((await page.goto(url.href,{waitUntil:'domcontentloaded'}))?.ok());
   await expect(page.getByRole('heading',{name:"Hi, I'm Kerwin."})).toBeVisible({timeout:20000});
   await expect(page.locator('#window-workbench .app-footer')).toContainText(version);
+  const hero=page.locator('#window-workbench .hero-actions');
+  await expect(hero.getByRole('button')).toHaveCount(2);
+  await expect(hero.getByRole('button',{name:'Open Engineering Lab',exact:true})).toBeVisible();
+  await expect(hero.getByRole('button',{name:'Browse projects',exact:true})).toBeVisible();
+
   if(atLeast('1.1.1')){
    await expect(page.getByRole('dialog',{name:'Starting workspace…'})).toHaveCount(0);
    assert.equal(await page.evaluate(()=>localStorage.getItem('lab-os-boot-seen')),'true');

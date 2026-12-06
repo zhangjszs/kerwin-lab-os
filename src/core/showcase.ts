@@ -1,7 +1,7 @@
 import type {ProjectDefinition,ShowcaseType} from './contracts';
 import {embedURL} from './bridge';
 export const PUBLIC_OS_ORIGIN='https://zhangjszs.github.io';
-export type ProjectAction={kind:'demo'|'report'|'source';label:string;href:string};
+export type ProjectAction={kind:'demo'|'report'|'source'|'intro';label:string;href:string};
 type Links=Pick<ProjectDefinition,'showcaseType'|'repo'|'demoUrl'|'reportUrl'>;
 export const showcaseLabels:Record<ShowcaseType,string>={'live-web':'Live website','data-report':'Data & analysis','engineering-case':'Engineering case study'};
 export function getProjectActions(project:Links):ProjectAction[]{

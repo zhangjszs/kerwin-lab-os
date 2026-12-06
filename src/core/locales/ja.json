@@ -581,5 +581,13 @@
   "Choose a workspace": "ワークスペースを選択",
   "Move": "移動",
   "Moved {name} to {workspace}.": "{name} を {workspace} に移動しました。",
-  "Workspaces": "ワークスペース"
+  "Workspaces": "ワークスペース",
+  "Open Engineering Lab": "エンジニアリングラボを開く",
+  "Browse projects": "プロジェクトを見る",
+  "Read project introduction": "プロジェクト紹介を読む",
+  "Open the simulator to try a physics experiment.": "シミュレーターを開いて物理実験を試せます。",
+  "Visit the portfolio to browse project write-ups and notes.": "ポートフォリオでプロジェクトの解説やノートを読めます。",
+  "Read the ROS 2 case study and its offline validation; no live vehicle is connected.": "ROS 2 の事例とオフライン検証を読めます。実車には接続していません。",
+  "Open the team site for its technical archive and interactive showcase.": "チームサイトで技術資料とインタラクティブなデモを見られます。",
+  "Read the project case study; this window has no live data.": "プロジェクトの事例を読めます。このウィンドウにライブデータはありません。"
 }

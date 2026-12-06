@@ -581,5 +581,13 @@
   "Choose a workspace": "Choisir un espace de travail",
   "Move": "Déplacer",
   "Moved {name} to {workspace}.": "{name} a été déplacé vers {workspace}.",
-  "Workspaces": "Espaces de travail"
+  "Workspaces": "Espaces de travail",
+  "Open Engineering Lab": "Ouvrir le laboratoire d’ingénierie",
+  "Browse projects": "Parcourir les projets",
+  "Read project introduction": "Lire la présentation du projet",
+  "Open the simulator to try a physics experiment.": "Ouvrez le simulateur pour essayer une expérience de physique.",
+  "Visit the portfolio to browse project write-ups and notes.": "Consultez le portfolio pour retrouver les projets et les notes.",
+  "Read the ROS 2 case study and its offline validation; no live vehicle is connected.": "Consultez l’étude de cas ROS 2 et la validation hors ligne. Aucun véhicule réel n’est connecté.",
+  "Open the team site for its technical archive and interactive showcase.": "Le site de l’équipe présente les archives techniques et la démonstration interactive.",
+  "Read the project case study; this window has no live data.": "Lisez l’étude de cas. Cette fenêtre ne contient pas de données en temps réel."
 }

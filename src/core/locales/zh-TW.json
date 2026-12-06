@@ -581,5 +581,13 @@
   "Choose a workspace": "選擇工作區",
   "Move": "移動",
   "Moved {name} to {workspace}.": "已將 {name} 移到 {workspace}。",
-  "Workspaces": "工作區"
+  "Workspaces": "工作區",
+  "Open Engineering Lab": "開啟工程實驗室",
+  "Browse projects": "瀏覽專案",
+  "Read project introduction": "閱讀專案介紹",
+  "Open the simulator to try a physics experiment.": "開啟模擬器，親手做一次物理實驗。",
+  "Visit the portfolio to browse project write-ups and notes.": "前往個人網站，瀏覽專案正文和筆記。",
+  "Read the ROS 2 case study and its offline validation; no live vehicle is connected.": "閱讀 ROS 2 工程案例與離線驗證；此處未連接實車。",
+  "Open the team site for its technical archive and interactive showcase.": "前往車隊網站查看技術檔案與互動展示。",
+  "Read the project case study; this window has no live data.": "閱讀專案案例；本視窗不提供即時資料。"
 }
