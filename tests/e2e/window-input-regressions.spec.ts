@@ -101,17 +101,18 @@ test('unchanged viewport does not rewrite saved layout; real resize still persis
  });
  await page.goto('/?open=workbench');
  await expect(page.locator('#window-workbench .app-footer')).toBeVisible();
- const viewport=page.viewportSize()!;
- await page.setViewportSize({width:960,height:640});
- const html=page.locator('html');
- await expect.poll(async()=>Number(await html.getAttribute('data-layout-writes'))).toBeGreaterThan(0);
- const count=await html.getAttribute('data-layout-writes');
+ const storedWidth=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('lab-os-layout-v1')??'null')?.windows.find((w:{appId:string})=>w.appId==='workbench')?.width??0);
+ await expect.poll(storedWidth).toBeGreaterThan(700);
+ const initialWidth=await storedWidth();
+ await page.setViewportSize({width:740,height:600});
+ // Wait for the saved geometry from this resize, not the initial mount write.
+ await expect.poll(storedWidth).toBeLessThan(initialWidth);
+ const count=await page.locator('html').getAttribute('data-layout-writes');
  await page.evaluate(()=>new Promise<void>(done=>{
   window.dispatchEvent(new Event('resize'));
   requestAnimationFrame(()=>requestAnimationFrame(()=>done()));
  }));
- await expect(html).toHaveAttribute('data-layout-writes',count!);
- await page.setViewportSize(viewport);
+ await expect(page.locator('html')).toHaveAttribute('data-layout-writes',count!);
 });
 
 test('Launcher resets its query on reopen without modifying the running app',async({page})=>{
