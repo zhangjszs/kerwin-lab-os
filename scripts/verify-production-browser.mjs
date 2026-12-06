@@ -218,6 +218,11 @@ try{
   await quickWorkspaces.getByRole('button',{name:'Workspace 3',exact:true}).click();
   await expect(playgroundWindow.getByRole('heading',{name:/A\* path planning/})).toBeVisible();
   assert.equal(await page.evaluate(includesPlaygroundChunk),true,'Playground must load when its workspace becomes visible');
+  await page.keyboard.press('Control+Alt+ArrowLeft');
+  await expect(page.getByRole('button',{name:'Activities',exact:true})).toBeFocused();
+  await page.keyboard.press('Control+Alt+ArrowRight');
+  await expect(playgroundWindow).toBeFocused();
+
 
   if(linkOnlyRelease)await verifyLinkOnlyPhysVis(page);
   assert.deepEqual(errors,[]);
