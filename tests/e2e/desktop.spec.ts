@@ -40,6 +40,10 @@ test('Yaru default, personal links, settings popover, persistence and launcher',
  await expect(page.getByRole('heading',{name:"Hi, I'm Kerwin."})).toBeVisible();
  await expect(page.getByRole('link',{name:'GitHub profile'})).toHaveAttribute('href','https://github.com/zhangjszs');
  await expect(page.getByRole('link',{name:'Personal homepage',exact:true})).toHaveAttribute('href','https://zhangjszs.github.io/');
+ const lab=page.getByRole('link',{name:'Return to HUAT Win7 Lab',exact:true});
+ await expect(lab).toHaveAttribute('href','https://huat-kerwin-labwork.pages.dev/');
+ await expect(lab).toHaveAttribute('target','_blank');
+ await expect(lab).toHaveAttribute('rel','noopener noreferrer');
  await expect(os).toHaveCSS('color','rgb(46, 46, 46)');
  await expect(page.locator('.window.focused')).toHaveCSS('background-color','rgb(250, 250, 250)');
  await expect(page.locator('.dock')).toHaveCSS('background-color','rgb(29, 29, 29)');

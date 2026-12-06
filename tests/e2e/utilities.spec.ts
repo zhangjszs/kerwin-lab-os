@@ -12,6 +12,18 @@ test('contact entry opens real public contact links without an iframe',async({pa
  await expect(page.locator('iframe')).toHaveCount(0);
 });
 
+test('mobile Chinese Contacts offers the Win7 lab portal as an external link',async({page})=>{
+ await page.setViewportSize({width:320,height:844});
+ await page.addInitScript(()=>localStorage.setItem('lab-os-language','zh-CN'));
+ await page.goto('/?open=contacts');
+ const portal=page.locator('#window-contacts').getByRole('link',{name:/返回 HUAT Win7 机房/});
+ await expect(portal).toBeVisible();
+ await expect(portal).toHaveAttribute('href','https://huat-kerwin-labwork.pages.dev/');
+ await expect(portal).toHaveAttribute('target','_blank');
+ await expect(portal).toHaveAttribute('rel','noopener noreferrer');
+ await expect(page.locator('iframe')).toHaveCount(0);
+});
+
 test('calculator performs arithmetic and rejects code and division by zero',async({page})=>{
  await page.goto('/?open=calculator');const app=page.locator('#window-calculator');
  const input=app.getByRole('textbox',{name:'Expression'});
