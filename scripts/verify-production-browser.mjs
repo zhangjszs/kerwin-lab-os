@@ -174,7 +174,8 @@ try{
   await page.keyboard.press('Escape');
   await page.getByRole('button',{name:'Launch Settings',exact:true}).click();
   await page.getByRole('checkbox',{name:'Remember window layout'}).check();
-  await page.keyboard.press('Control+Alt+o');
+  // The global shortcut intentionally ignores events from form controls.
+  await page.getByRole('button',{name:'Activities',exact:true}).click();
   await overview.getByRole('button',{name:'Move a window'}).click();
   const moveSource=overview.getByRole('combobox',{name:'Window',exact:true});
   await expect(moveSource).toBeFocused();
@@ -189,6 +190,7 @@ try{
   assert.ok((await page.goto(sessionURL.href,{waitUntil:'domcontentloaded'}))?.ok());
   const sessionNote=page.locator('#window-notebook');
   await expect(sessionNote.getByRole('heading',{name:'Physics engine & visualization'})).toBeVisible();
+  await expect(playgroundWindow).toHaveAttribute('data-workspace','3');
   sessionURL.searchParams.delete('open');sessionURL.searchParams.delete('note');
   assert.ok((await page.goto(sessionURL.href,{waitUntil:'domcontentloaded'}))?.ok());
   await expect(sessionNote.getByRole('heading',{name:'Physics engine & visualization'})).toBeVisible();
