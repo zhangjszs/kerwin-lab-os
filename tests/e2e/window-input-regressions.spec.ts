@@ -84,3 +84,49 @@ test('move-and-follow shortcut keeps window contents, geometry and workspace foc
  await page.keyboard.press('Control+Alt+ArrowLeft');
  await expect(frame).toBeFocused();
 });
+
+test('unchanged viewport does not rewrite saved layout; real resize still persists',async({page})=>{
+ await page.addInitScript(()=>{
+  localStorage.setItem('lab-os-remember-layout','true');
+  document.addEventListener('DOMContentLoaded',()=>{
+   const native=Storage.prototype.setItem;
+   Storage.prototype.setItem=function(key,value){
+    if(key==='lab-os-layout-v1'){
+     const root=document.documentElement;
+     root.dataset.layoutWrites=String(Number(root.dataset.layoutWrites??0)+1);
+    }
+    return native.call(this,key,value);
+   };
+  });
+ });
+ await page.goto('/?open=workbench');
+ await expect(page.locator('#window-workbench .app-footer')).toBeVisible();
+ const viewport=page.viewportSize()!;
+ await page.setViewportSize({width:960,height:640});
+ const html=page.locator('html');
+ await expect.poll(async()=>Number(await html.getAttribute('data-layout-writes'))).toBeGreaterThan(0);
+ const count=await html.getAttribute('data-layout-writes');
+ await page.evaluate(()=>new Promise<void>(done=>{
+  window.dispatchEvent(new Event('resize'));
+  requestAnimationFrame(()=>requestAnimationFrame(()=>done()));
+ }));
+ await expect(html).toHaveAttribute('data-layout-writes',count!);
+ await page.setViewportSize(viewport);
+});
+
+test('Launcher resets its query on reopen without modifying the running app',async({page})=>{
+ await page.goto('/?open=codeeditor');
+ const window=page.locator('#window-codeeditor');
+ const editor=window.getByRole('textbox',{name:'Source code'});
+ await editor.fill('const preserved = true;');
+ const trigger=page.getByRole('button',{name:'Show applications'});
+ await trigger.click();
+ const search=page.getByRole('textbox',{name:'Search applications'});
+ await search.fill('physvis');
+ await expect(page.locator('.app-grid').getByRole('button',{name:/PhysVis/})).toBeVisible();
+ await search.press('Escape');
+ await trigger.click();
+ await expect(search).toHaveValue('');
+ await search.press('Escape');
+ await expect(editor).toHaveValue('const preserved = true;');
+});

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';import {test} from 'node:test';
-import {initialDesktop,openWindow,closeWindow,focusWindow,minimizeWindow,toggleMaximize,fitBounds,updateBounds} from '../src/core/windows';
+import {initialDesktop,openWindow,closeWindow,focusWindow,minimizeWindow,toggleMaximize,fitBounds,fitDesktop,updateBounds} from '../src/core/windows';
 import {appById,validateRegistry} from '../src/registry/apps';import {executeCommand} from '../src/core/commands';import {embedURL,isReadyMessage} from '../src/core/bridge';
 const v={width:1000,height:700};const work=appById('workbench')!,explorer=appById('explorer')!;
 test('registry and cross-reference validation',()=>validateRegistry());
@@ -12,7 +12,7 @@ test('embed URL preserves query, rejects non-HTTPS',()=>{assert.equal(embedURL('
 test('bridge rejects wrong origin, source, version and event',()=>{const w={} as Window;const valid={origin:'https://example.com',source:w,data:{type:'APP_READY',version:1}};assert.equal(isReadyMessage(valid,valid.origin,w),true);assert.equal(isReadyMessage({...valid,origin:'https://evil.example'},valid.origin,w),false);assert.equal(isReadyMessage({...valid,source:{} as Window},valid.origin,w),false);assert.equal(isReadyMessage({...valid,data:{type:'APP_READY',version:2}},valid.origin,w),false);assert.equal(isReadyMessage({...valid,data:{type:'unknown',version:1}},valid.origin,w),false);});
 
 import {decodeLayout,encodeLayout} from '../src/core/layout';
-import {searchWorkspace} from '../src/core/search';
+import {createWorkspaceSearch,searchWorkspace} from '../src/core/search';
 import {apps,projects} from '../src/registry/apps';
 test('search supports IDs, names, tags and project metadata',()=>{
  assert.equal(searchWorkspace('',apps,projects).apps.length,28);
@@ -122,4 +122,29 @@ test('owner links share the public registry and do not invent social accounts',(
  assert.equal(contactLinks.find(link=>link.label==='GitHub profile')?.href,profile.github);
  assert.ok(contactLinks.every(link=>link.href.startsWith('https://')||link.href==='mailto:'+profile.email));
  assert.ok(!contactLinks.some(link=>link.href.startsWith('https://x.com/')));
+});
+
+test('unchanged desktop fit keeps state and window identity',()=>{
+ const s=openWindow(openWindow(initialDesktop,work,v),explorer,v);
+ assert.equal(fitDesktop(s,v),s);
+ const tight={width:450,height:300};
+ const fit=fitDesktop(s,tight);
+ assert.notEqual(fit,s);
+ assert.deepEqual(fit.windows.map(w=>[w.width,w.height]),[[450,300],[450,300]]);
+ assert.equal(fitDesktop(fit,tight),fit);
+});
+test('compiled search keeps localized ranking, stable order and separate locales',()=>{
+ const text:Record<string,string>={Workbench:'工作台',Projects:'项目工作台'};
+ let translations=0;
+ const en=createWorkspaceSearch(apps,projects);
+ const zh=createWorkspaceSearch(apps,projects,key=>{translations++;return text[key]??key});
+ assert.equal(zh(' ').apps.length,apps.length);
+ assert.equal(translations,0);
+ assert.equal(zh('  工作台 ').apps[0]?.id,'workbench');
+ const indexed=translations;
+ assert.equal(zh('项目工').apps[0]?.id,'explorer');
+ assert.equal(zh('工作台').apps[0]?.id,'workbench');
+ assert.equal(translations,indexed);
+ assert.deepEqual(en('工作台').apps,[]);
+ assert.deepEqual(zh('three.js').projects.map(p=>p.id),['physvis']);
 });

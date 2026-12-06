@@ -60,7 +60,15 @@ export function resizeBounds(b:Bounds,edge:ResizeEdge,dx:number,dy:number,v:View
  if(edge.includes('s'))bot=Math.min(v.height,Math.max(t+minH,bot+dy));
  return fitBounds({x:l,y:t,width:r-l,height:bot-t},v);
 }
-export function fitDesktop(s:DesktopState,v:Viewport):DesktopState{return {...s,windows:s.windows.map(w=>({...w,...fitBounds(w,v)}))};}
+export function fitDesktop(s:DesktopState,v:Viewport):DesktopState{
+ let changed=false;
+ const windows=s.windows.map(w=>{
+  const b=fitBounds(w,v);
+  if(b.x===w.x&&b.y===w.y&&b.width===w.width&&b.height===w.height)return w;
+  changed=true;return {...w,...b};
+ });
+ return changed?{...s,windows}:s;
+}
 export function cycleWindow(s:DesktopState,reverse=false):DesktopState{
  const list=s.windows.filter(w=>workspaceOf(w)===currentWorkspace(s)).map(w=>w.appId);
  if(!list.length)return s;const at=list.indexOf(s.active??'');
