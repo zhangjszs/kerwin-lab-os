@@ -4,10 +4,10 @@ import type {Snapshot,SnapshotEntry} from '../core/contracts';
 import {getSnapshot} from '../services/snapshot';
 import {Icon} from '../design-system/Icon';
 
-export function useRepositorySnapshot(){
+export function useRepositorySnapshot(enabled=true){
  const [snapshot,setSnapshot]=React.useState<Snapshot|null>(null);
  const [error,setError]=React.useState(false);
- React.useEffect(()=>{let active=true;getSnapshot().then(s=>{if(active)setSnapshot(s)}).catch(()=>{if(active)setError(true)});return()=>{active=false}},[]);
+ React.useEffect(()=>{if(!enabled)return;let active=true;getSnapshot().then(s=>{if(active)setSnapshot(s)}).catch(()=>{if(active)setError(true)});return()=>{active=false}},[enabled]);
  return {snapshot,error};
 }
 export function RepositorySummary({repo,entry,loading=false}:{repo:string;entry?:SnapshotEntry;loading?:boolean}){

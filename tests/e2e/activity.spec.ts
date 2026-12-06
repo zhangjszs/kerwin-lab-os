@@ -44,3 +44,34 @@ test('deployment links are public GitHub pages, partial results are labeled and 
  await journey.getByRole('combobox',{name:'Event type'}).selectOption('deployment');
  await expect(journey.getByRole('link',{name:'GitHub deployment status · Success'})).toHaveAttribute('href','https://github.com/'+repo+'/deployments');
 });
+
+test('Workbench delays the public snapshot until activity is in view and reuses the result',async({page})=>{
+ await page.setViewportSize({width:390,height:644});
+ const snapshotRequests:string[]=[];
+ await page.route('**/github-snapshot.json',route=>{
+  snapshotRequests.push(route.request().url());
+  return route.fulfill({json:data});
+ });
+ await page.goto('/');
+ await expect(page.getByRole('heading',{name:"Hi, I'm Kerwin."})).toBeVisible();
+ const section=page.getByRole('region',{name:'Recent activity'});
+ await expect(section).not.toBeInViewport();
+ await expect(section).toHaveAttribute('aria-busy','false');
+ expect(snapshotRequests).toHaveLength(0);
+ await section.scrollIntoViewIfNeeded();
+ await expect(section.getByRole('link',{name:'Release v1.0.0'})).toBeVisible();
+ await expect(section).toHaveAttribute('aria-busy','false');
+ expect(snapshotRequests).toHaveLength(1);
+ await page.getByRole('button',{name:'Launch Projects',exact:true}).click();
+ await expect(page.locator('#window-explorer')).toBeVisible();
+ await page.getByRole('button',{name:'Close Projects',exact:true}).click();
+ await expect(section.getByRole('link',{name:'Release v1.0.0'})).toBeVisible();
+ expect(snapshotRequests).toHaveLength(1);
+});
+
+test('Workbench activity has an eager fallback when viewport observation is unavailable',async({page})=>{
+ await page.addInitScript(()=>{Reflect.deleteProperty(window,'IntersectionObserver')});
+ await page.route('**/github-snapshot.json',route=>route.fulfill({json:data}));
+ await page.goto('/');
+ await expect(page.getByRole('region',{name:'Recent activity'}).getByRole('link',{name:'Release v1.0.0'})).toBeVisible();
+});
