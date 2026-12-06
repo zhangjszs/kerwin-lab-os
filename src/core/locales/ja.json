@@ -579,5 +579,6 @@
   "Destination workspace": "移動先のワークスペース",
   "Choose a workspace": "ワークスペースを選択",
   "Move": "移動",
-  "Moved {name} to {workspace}.": "{name} を {workspace} に移動しました。"
+  "Moved {name} to {workspace}.": "{name} を {workspace} に移動しました。",
+  "Workspaces": "ワークスペース"
 }

@@ -579,5 +579,6 @@
   "Destination workspace": "Zielarbeitsbereich",
   "Choose a workspace": "Arbeitsbereich auswählen",
   "Move": "Verschieben",
-  "Moved {name} to {workspace}.": "{name} wurde nach {workspace} verschoben."
+  "Moved {name} to {workspace}.": "{name} wurde nach {workspace} verschoben.",
+  "Workspaces": "Arbeitsbereiche"
 }

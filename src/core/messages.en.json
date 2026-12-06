@@ -579,5 +579,6 @@
   "Destination workspace",
   "Choose a workspace",
   "Move",
-  "Moved {name} to {workspace}."
+  "Moved {name} to {workspace}.",
+  "Workspaces"
 ]

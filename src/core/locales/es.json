@@ -579,5 +579,6 @@
   "Destination workspace": "Espacio de trabajo de destino",
   "Choose a workspace": "Elegir un espacio de trabajo",
   "Move": "Mover",
-  "Moved {name} to {workspace}.": "Se movió {name} a {workspace}."
+  "Moved {name} to {workspace}.": "Se movió {name} a {workspace}.",
+  "Workspaces": "Espacios de trabajo"
 }

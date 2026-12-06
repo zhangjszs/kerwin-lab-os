@@ -21,7 +21,7 @@ Status is determined by the exact main SHA, CI, production manifest and archive,
 | V1.7 | Playground | Included in the native V2.0 scope (#19) |
 | V2.0 | Interactive Engineering Lab | Native release scope approved; see public manifest and GitHub archive for exact deployed and tagged revisions |
 | V2.x | Rapid iteration (see [agent contract](../AGENTS.md)) | Trunk-first process adopted; formal releases remain gated |
-| V3.0 | Next native desktop milestone | In development: named workspaces, local session restore and window organization; formal release scope not yet committed |
+| V3.0 | Native desktop continuity | In development; see the [Vision 3.0 checklist](V3.0.md). No formal release yet. |
 
 ## Ordered execution and acceptance
 

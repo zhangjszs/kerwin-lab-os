@@ -579,5 +579,6 @@
   "Destination workspace": "대상 작업 공간",
   "Choose a workspace": "작업 공간 선택",
   "Move": "이동",
-  "Moved {name} to {workspace}.": "{name} 창을 {workspace}(으)로 이동했습니다."
+  "Moved {name} to {workspace}.": "{name} 창을 {workspace}(으)로 이동했습니다.",
+  "Workspaces": "작업 공간"
 }

@@ -197,6 +197,15 @@ try{
   await page.getByRole('button',{name:'Launch Settings',exact:true}).click();
   await page.getByRole('checkbox',{name:'Remember window layout'}).uncheck();
   assert.equal(await page.evaluate(()=>localStorage.getItem('lab-os-layout-v1')),null);
+  const quick=page.getByRole('button',{name:'Quick settings',exact:true});
+  const quickWorkspaces=page.locator('#quick-settings').getByRole('group',{name:'Workspaces'});
+  await quick.click();
+  await quickWorkspaces.getByRole('button',{name:'Workspace 2',exact:true}).click();
+  await expect(quick).toBeFocused();
+  await quick.click();
+  await expect(quickWorkspaces.getByRole('button',{name:'Workspace 2',exact:true})).toHaveAttribute('aria-pressed','true');
+  await quickWorkspaces.getByRole('button',{name:'Workspace 1 · Build bench',exact:true}).click();
+  await expect(page.locator('#window-settings')).toBeFocused();
   if(linkOnlyRelease)await verifyLinkOnlyPhysVis(page);
   assert.deepEqual(errors,[]);
  }finally{await desktop.close()}

@@ -579,5 +579,6 @@
   "Destination workspace": "目標工作區",
   "Choose a workspace": "選擇工作區",
   "Move": "移動",
-  "Moved {name} to {workspace}.": "已將 {name} 移到 {workspace}。"
+  "Moved {name} to {workspace}.": "已將 {name} 移到 {workspace}。",
+  "Workspaces": "工作區"
 }

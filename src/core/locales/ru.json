@@ -579,5 +579,6 @@
   "Destination workspace": "Целевое рабочее пространство",
   "Choose a workspace": "Выберите рабочее пространство",
   "Move": "Переместить",
-  "Moved {name} to {workspace}.": "Окно «{name}» перемещено в «{workspace}»."
+  "Moved {name} to {workspace}.": "Окно «{name}» перемещено в «{workspace}».",
+  "Workspaces": "Рабочие пространства"
 }

@@ -24,7 +24,12 @@ code, pre, .terminal { font-family: var(--font-mono); }
 .quick-settings-trigger svg { flex: none; display: block; width: 16px; height: 16px; }
 .down-chevron { display: flex; transform: rotate(90deg); }
 .quick-settings-dismiss { position: fixed; inset: var(--top-height) 0 0; cursor: default; z-index: 0; }
-.quick-settings { position: absolute; z-index: 1; top: calc(100% + 8px); right: 8px; width: min(324px, calc(100vw - 16px)); color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: var(--popover-radius); padding: 18px; box-shadow: var(--shadow-active); font-size: 14px; }
+.quick-settings { position: absolute; z-index: 1; top: calc(100% + 8px); right: 8px; width: min(324px, calc(100vw - 16px)); color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: var(--popover-radius); padding: 18px; box-shadow: var(--shadow-active); font-size: 14px; max-height:calc(100dvh - var(--top-height) - 16px);overflow-y:auto; }
+.quick-workspaces { display:grid;gap:7px;margin-top:12px; }
+.quick-workspace-buttons { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px; }
+.quick-workspace-buttons button { display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:44px;padding:4px; }
+.quick-workspace-buttons button[aria-pressed=true] { background:var(--selected);color:var(--accent-text); }
+.quick-workspace-buttons bdi { max-width:100%;white-space:normal;overflow-wrap:anywhere; }
 .quick-settings-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
 .quick-theme-options { display: flex; flex-direction: column; gap: 7px; }
 .quick-settings-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
