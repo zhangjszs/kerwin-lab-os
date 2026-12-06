@@ -148,3 +148,11 @@ test('compiled search keeps localized ranking, stable order and separate locales
  assert.deepEqual(en('工作台').apps,[]);
  assert.deepEqual(zh('three.js').projects.map(p=>p.id),['physvis']);
 });
+
+test('no-op fitted geometry preserves desktop identity',()=>{
+ const state=openWindow(initialDesktop,work,v),old=state.windows[0];
+ assert.equal(updateBounds(state,'missing',old,v),state);
+ assert.equal(updateBounds(state,'workbench',old,v),state);
+ const clipped=updateBounds(state,'workbench',{...old,x:-100},v);
+ assert.equal(updateBounds(clipped,'workbench',{...old,x:-10},v),clipped);
+});

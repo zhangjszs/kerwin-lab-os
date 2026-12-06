@@ -48,7 +48,11 @@ export function snapWindow(s:DesktopState,id:string,snap:SnapSide|undefined,v:Vi
  const f=focusWindow(s,id);return {...f,windows:f.windows.map(w=>w.appId===id?{...w,snap,maximized:false}:w)};
 }
 export function updateBounds(s:DesktopState,id:string,b:Bounds,v:Viewport):DesktopState{
- return {...s,windows:s.windows.map(w=>w.appId===id&&!w.maximized&&!w.snap?{...w,...fitBounds(b,v)}:w)};
+ const target=s.windows.find(w=>w.appId===id);
+ if(!target||target.maximized||target.snap)return s;
+ const next=fitBounds(b,v);
+ if(next.x===target.x&&next.y===target.y&&next.width===target.width&&next.height===target.height)return s;
+ return {...s,windows:s.windows.map(w=>w===target?{...w,...next}:w)};
 }
 export type ResizeEdge='n'|'s'|'e'|'w'|'ne'|'nw'|'se'|'sw';
 export function resizeBounds(b:Bounds,edge:ResizeEdge,dx:number,dy:number,v:Viewport):Bounds{

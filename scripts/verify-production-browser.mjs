@@ -151,6 +151,16 @@ try{
   await expect(playgroundWindow.locator('[data-metric="path"]')).toHaveText('13');
   await page.keyboard.press('Control+Alt+Shift+ArrowLeft');
   await expect(playgroundWindow).toHaveAttribute('data-workspace','1');
+  // Probe a real pointer gesture before the link-only route replaces the desktop.
+  const floating=await playgroundWindow.boundingBox();
+  assert.ok(floating,'Playground window has no geometry before drag');
+  const dragX=floating.x+90,dragY=floating.y+18;
+  await page.mouse.move(dragX,dragY);
+  await page.mouse.down();
+  await page.mouse.move(dragX+55,dragY+35,{steps:8});
+  await page.mouse.up();
+  await expect.poll(async()=>Math.round((await playgroundWindow.boundingBox()).x)).toBe(Math.round(floating.x+55));
+  await expect(page.locator('body')).not.toHaveClass(/dragging/);
   if(linkOnlyRelease)await verifyLinkOnlyPhysVis(page);
   assert.deepEqual(errors,[]);
  }finally{await desktop.close()}

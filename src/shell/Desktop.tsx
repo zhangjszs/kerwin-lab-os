@@ -20,7 +20,7 @@ import {DesktopMenu,type MenuItem} from './DesktopMenu';
 import {readWallpaper,saveWallpaper,readRememberLayout,saveRememberLayout,readLayout,saveLayout,readDockPins,saveDockPins} from '../services/preferences';
 interface State{bootVisible:boolean;bootStyle:BootStyle;bootDesktopReady:boolean;bootAppPending:string|null;language:Language;preference:LanguagePreference;languageLoading:boolean;languageError:boolean;desktop:DesktopState;theme:Theme;launcher:boolean;clock:Date;mobile:boolean;quickSettings:boolean;wallpaper:WallpaperChoice;rememberLayout:boolean;selections:Partial<Record<ContentAppId,ProjectSelection>>;overview:boolean;calendar:boolean;menu?:{x:number;y:number;id?:string};pins:string[];events:DesktopEvent[];eventSequence:number;snapPreview?:'left'|'right'|'max';}
 export class Desktop extends React.Component<{},State>{
-  private area:HTMLDivElement|null=null;private interval:number|undefined;private observer:ResizeObserver|undefined;private endDrag:(()=>void)|undefined;private restoreFocus:string|null=null;private projectRequest=0;
+  private area:HTMLDivElement|null=null;private interval:number|undefined;private observer:ResizeObserver|undefined;private endDrag:((discard?:boolean)=>void)|undefined;private restoreFocus:string|null=null;private projectRequest=0;
   private initialBootPreferences=readBootPreferences();
   state:State={bootVisible:shouldShowBoot(this.initialBootPreferences,hasSeenBoot(),window.matchMedia('(prefers-reduced-motion: reduce)').matches),bootStyle:this.initialBootPreferences.style,bootDesktopReady:false,bootAppPending:null,language:'en',preference:readLanguagePreference(),languageLoading:false,languageError:false,desktop:initialDesktop,selections:{},theme:this.readTheme(),launcher:false,clock:new Date(),mobile:window.innerWidth<=700,quickSettings:false,wallpaper:readWallpaper(),rememberLayout:readRememberLayout(),overview:false,calendar:false,events:[],eventSequence:0,pins:readDockPins(apps.filter(a=>a.dock).map(a=>a.id),new Set(apps.map(a=>a.id)))};
   private readTheme():Theme{try{return localStorage.getItem('lab-os-theme')==='dark'?'dark':'light'}catch{return 'light'}}
@@ -40,7 +40,7 @@ export class Desktop extends React.Component<{},State>{
   private finishBoot=()=>{markBootSeen();this.setState({bootVisible:false,bootAppPending:null},()=>{if(this.state.desktop.active)this.focusFrame(this.state.desktop.active)})};
   private initialAppSettled=(id:string)=>{if(this.state.bootVisible&&this.state.bootAppPending===id)this.setState({bootAppPending:null})};
   private persistLayout=()=>{if(this.state.rememberLayout&&!this.state.mobile)saveLayout(this.state.desktop)};
-  componentWillUnmount(){this.languageRequest++;window.removeEventListener('languagechange',this.systemLanguageChanged);window.clearInterval(this.interval);window.removeEventListener('resize',this.resize);window.removeEventListener('popstate',this.onPop);document.removeEventListener('keydown',this.onKey);this.observer?.disconnect();this.endDrag?.();}
+  componentWillUnmount(){this.languageRequest++;window.removeEventListener('languagechange',this.systemLanguageChanged);window.clearInterval(this.interval);window.removeEventListener('resize',this.resize);window.removeEventListener('popstate',this.onPop);document.removeEventListener('keydown',this.onKey);this.observer?.disconnect();this.endDrag?.(true);document.body.classList.remove("dragging");}
   private resize=()=>this.setState(s=>{const mobile=window.innerWidth<=700;const desktop=mobile?s.desktop:fitDesktop(s.desktop,this.viewport());return mobile===s.mobile&&desktop===s.desktop?null:{desktop,mobile}});
   private route=(id:string|null)=>{const u=new URL(location.href);for(const key of Object.values(contentParam))u.searchParams.delete(key);if(id)u.searchParams.set('open',id);else u.searchParams.delete('open');if(isContentApp(id)){const selected=this.state.selections[id];if(selected)u.searchParams.set(contentParam[id],selected.id)}history.replaceState(null,'',u.href);};
   private onPop=()=>{const params=new URLSearchParams(location.search),id=params.get('open'),content=readContentId(id,params);if(id&&appById(id))this.openApp(id,false,content?{id:content,request:++this.projectRequest}:null);};
@@ -145,16 +145,47 @@ export class Desktop extends React.Component<{},State>{
     if(this.state.mobile||w.maximized||event.button!==0||(event.target as Element).closest('button')||(edge&&w.snap))return;
     event.preventDefault();this.change(s=>focusWindow(s,w.appId));this.endDrag?.();
     const startX=event.clientX,startY=event.clientY,v=this.viewport(),area=this.area?.getBoundingClientRect();
-    let original:Bounds=w,moved=false,preview:'left'|'right'|'max'|undefined;
-    const move=(e:MouseEvent)=>{let dx=e.clientX-startX,dy=e.clientY-startY;if(!moved&&Math.abs(dx)+Math.abs(dy)<4)return;
-      if(!moved&&w.snap&&!edge){const ratio=Math.max(.1,Math.min(.9,(startX-(area?.left??0)-effectiveBounds(w,v).x)/effectiveBounds(w,v).width));original={x:startX-(area?.left??0)-w.width*ratio,y:startY-(area?.top??0)-22,width:w.width,height:w.height};this.change(s=>snapWindow(s,w.appId,undefined,v),false)}
-      moved=true;const b=edge?resizeBounds(original,edge,dx,dy,this.viewport()):{...original,x:original.x+dx,y:original.y+dy};
-      this.change(s=>updateBounds(s,w.appId,b,this.viewport()),false);
-      preview=!edge&&area?(e.clientY<=area.top+20?'max':v.width>=680&&e.clientX<=area.left+20?'left':v.width>=680&&e.clientX>=area.right-20?'right':undefined):undefined;
-      this.setState({snapPreview:preview});
+    let original:Bounds=w,frame:number|undefined,latest:MouseEvent|undefined,started=false,detachTile=Boolean(w.snap);
+    const apply=(point:MouseEvent|undefined,finish=false,snap=false)=>{
+      if(!point&&!finish)return;
+      const viewport=this.viewport();
+      const preview=point&&!edge&&area?(point.clientY<=area.top+20?'max':viewport.width>=680&&point.clientX<=area.left+20?'left':viewport.width>=680&&point.clientX>=area.right-20?'right':undefined):undefined;
+      const untile=Boolean(point&&detachTile);
+      if(point&&untile&&area){
+        const tile=effectiveBounds(w,v),ratio=Math.max(.1,Math.min(.9,(startX-area.left-tile.x)/tile.width));
+        original={x:startX-area.left-w.width*ratio,y:startY-area.top-22,width:w.width,height:w.height};
+      }
+      if(untile)detachTile=false;
+      const dx=(point?.clientX??startX)-startX,dy=(point?.clientY??startY)-startY;
+      const bounds=edge?resizeBounds(original,edge,dx,dy,viewport):{...original,x:original.x+dx,y:original.y+dy};
+      this.setState(s=>{
+        let desktop=s.desktop;
+        if(point&&!s.mobile&&desktop.windows.some(item=>item.appId===w.appId&&!item.maximized&&!item.minimized&&workspaceOf(item)===currentWorkspace(desktop))){
+          if(untile)desktop=snapWindow(desktop,w.appId,undefined,viewport);
+          desktop=updateBounds(desktop,w.appId,bounds,viewport);
+          if(snap&&preview)desktop=preview==='max'?toggleMaximize(desktop,w.appId):snapWindow(desktop,w.appId,preview,viewport);
+        }
+        const snapPreview=finish||s.mobile?undefined:preview;
+        return desktop===s.desktop&&snapPreview===s.snapPreview?null:{desktop,snapPreview};
+      },finish?()=>{if(!this.endDrag){document.body.classList.remove('dragging');this.persistLayout()}}:undefined);
     };
-    const done=(e?:Event)=>{window.removeEventListener('mousemove',move);window.removeEventListener('mouseup',done);window.removeEventListener('blur',done);document.body.classList.remove('dragging');this.endDrag=undefined;this.setState({snapPreview:undefined});if(moved&&preview&&e?.type==='mouseup')this.change(s=>preview==='max'?toggleMaximize(s,w.appId):snapWindow(s,w.appId,preview,this.viewport()));else this.persistLayout();};
-    this.endDrag=()=>done();document.body.classList.add('dragging');window.addEventListener('mousemove',move);window.addEventListener('mouseup',done);window.addEventListener('blur',done);
+    const flush=()=>{frame=undefined;const point=latest;latest=undefined;apply(point)};
+    const move=(e:MouseEvent)=>{
+      if(!started&&Math.abs(e.clientX-startX)+Math.abs(e.clientY-startY)<4)return;
+      started=true;latest=e;
+      if(frame===undefined)frame=window.requestAnimationFrame(flush);
+    };
+    const done=(e?:MouseEvent,discard=false)=>{
+      window.removeEventListener('mousemove',move);window.removeEventListener('mouseup',done);window.removeEventListener('blur',blur);
+      if(frame!==undefined)window.cancelAnimationFrame(frame);
+      this.endDrag=undefined;
+      if(discard){document.body.classList.remove('dragging');return}
+      // Release coordinates win over any queued movement; blur never applies a snap.
+      apply(e&&started?e:latest,true,Boolean(e));
+    };
+    const blur=()=>done();
+    this.endDrag=discard=>done(undefined,discard);
+    document.body.classList.add('dragging');window.addEventListener('mousemove',move);window.addEventListener('mouseup',done);window.addEventListener('blur',blur);
   };
   private renderWindow=(w:WindowRecord)=>{const t=(text:string,vars?:Record<string,string|number>)=>translate(this.state.language,text,vars);const app=appById(w.appId)!;const active=this.state.desktop.active===w.appId;const visible=!w.minimized&&workspaceOf(w)===currentWorkspace(this.state.desktop)&&(!this.state.mobile||active);const full=w.maximized||this.state.mobile;const bounds=effectiveBounds(w,this.viewport());return <section key={app.id} id={'window-'+app.id} tabIndex={-1} role="region" aria-label={t('{name} window',{name:t(app.name)})} aria-hidden={!visible} className={'window '+(active?'focused ':'')+(full?'maximized ':'')+(w.snap&&!full?'tiled ':'')+(!visible?'hidden':'')} data-workspace={workspaceOf(w)+1} data-snap={w.snap} style={full?{zIndex:w.z}:{left:bounds.x,top:bounds.y,width:bounds.width,height:bounds.height,zIndex:w.z}} onMouseDown={()=>{if(!active)this.change(s=>focusWindow(s,app.id))}}><header className="window-titlebar" onMouseDown={e=>this.drag(e,w)} onContextMenu={e=>this.showMenu(e,app.id)} onDoubleClick={e=>{if(!(e.target as HTMLElement).closest('button')&&!this.state.mobile)this.change(s=>toggleMaximize(s,app.id))}}><span className="window-title"><AppIcon name={app.icon}/><span>{t(app.name)}</span></span><span className="window-controls"><button aria-label={t('Minimize {name}',{name:t(app.name)})} title={t("Minimize")} onClick={()=>this.change(s=>minimizeWindow(s,app.id))}><Icon name="minus" size={15}/></button>{!this.state.mobile&&<button aria-label={t(w.maximized?'Restore {name}':'Maximize {name}',{name:t(app.name)})} title={t(w.maximized?'Restore':'Maximize')} onClick={()=>this.change(s=>toggleMaximize(s,app.id))}><Icon name={w.maximized?'restore':'square'} size={14}/></button>}<button className="close" aria-label={t('Close {name}',{name:t(app.name)})} title={t("Close")} onClick={()=>this.change(s=>closeWindow(s,app.id))}><Icon name="close" size={15}/></button></span></header><div className="window-content"><AppRuntime app={app} desktopInfo={['systemmonitor','softwarecenter','notifications'].includes(app.id)?{windows:this.state.desktop.windows.map(({appId,minimized})=>({appId,minimized})),active:this.state.desktop.active,pins:this.state.pins,events:this.state.events,togglePin:this.togglePin,clearEvents:this.clearEvents}:undefined} notifyTimer={app.id==='clocks'?this.notifyTimer:undefined} onInitialLoadSettled={this.initialAppSettled} openApp={this.openApp} openContent={this.openContent} contentSelection={isContentApp(app.id)?this.state.selections[app.id]:undefined} theme={this.state.theme} setTheme={this.setTheme} wallpaper={this.state.wallpaper} setWallpaper={this.setWallpaper} rememberLayout={this.state.rememberLayout} setRememberLayout={this.setRememberLayout} visible={visible} active={active&&visible} projectSelection={app.id==='explorer'?this.state.selections.explorer:undefined}/></div>{!full&&!w.snap&&(['n','s','e','w','ne','nw','se','sw'] as const).map(edge=><div key={edge} className={'resize-edge resize-'+edge+(edge==='se'?' resize-handle':'')} title={edge==='se'?t('Resize window'):undefined} aria-hidden="true" onMouseDown={e=>{e.stopPropagation();this.drag(e,w,edge)}}/>) }</section>};
   render(){const {language,preference,languageLoading,languageError,desktop,theme,launcher,clock,mobile,quickSettings,wallpaper,overview,calendar,menu,pins,snapPreview}=this.state;const t=(text:string,vars?:Record<string,string|number>)=>translate(language,text,vars);const dockApps=[...pins.map(id=>appById(id)!).filter(Boolean),...apps.filter(a=>!pins.includes(a.id)&&desktop.windows.some(w=>w.appId===a.id))];return <LanguageContext.Provider value={{language,preference,languageLoading,languageError,setLanguage:this.setLanguage}}><main className={'os theme-'+theme+(mobile?' mobile':'')}><header className="topbar" ref={el=>{el?.toggleAttribute('inert',overview)}}>
