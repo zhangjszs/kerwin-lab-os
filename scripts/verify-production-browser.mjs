@@ -191,6 +191,10 @@ try{
   const sessionNote=page.locator('#window-notebook');
   await expect(sessionNote.getByRole('heading',{name:'Physics engine & visualization'})).toBeVisible();
   await expect(playgroundWindow).toHaveAttribute('data-workspace','3');
+  await expect(playgroundWindow).toBeHidden();
+  const includesPlaygroundChunk=()=>performance.getEntriesByType('resource').some(entry=>/\/Playground-[^/]+\.js(?:[?#]|$)/.test(entry.name));
+  assert.equal(await page.evaluate(includesPlaygroundChunk),false,'hidden restored Playground must not import at startup');
+
   sessionURL.searchParams.delete('open');sessionURL.searchParams.delete('note');
   assert.ok((await page.goto(sessionURL.href,{waitUntil:'domcontentloaded'}))?.ok());
   await expect(sessionNote.getByRole('heading',{name:'Physics engine & visualization'})).toBeVisible();
@@ -206,6 +210,11 @@ try{
   await expect(quickWorkspaces.getByRole('button',{name:'Workspace 2',exact:true})).toHaveAttribute('aria-pressed','true');
   await quickWorkspaces.getByRole('button',{name:'Workspace 1 · Build bench',exact:true}).click();
   await expect(page.locator('#window-settings')).toBeFocused();
+  await quick.click();
+  await quickWorkspaces.getByRole('button',{name:'Workspace 3',exact:true}).click();
+  await expect(playgroundWindow.getByRole('heading',{name:/A\* path planning/})).toBeVisible();
+  assert.equal(await page.evaluate(includesPlaygroundChunk),true,'Playground must load when its workspace becomes visible');
+
   if(linkOnlyRelease)await verifyLinkOnlyPhysVis(page);
   assert.deepEqual(errors,[]);
  }finally{await desktop.close()}

@@ -10,8 +10,23 @@ type State={Component:RuntimeComponent|null;failed:boolean};
 export class AppRuntime extends React.Component<Props,State>{
  static contextType=LanguageContext;
  declare context:React.ContextType<typeof LanguageContext>;
-  state:State={Component:null,failed:false};private mounted=false;
-  componentDidMount(){this.mounted=true;const loader=this.props.app.mode==='embed'?()=>import('../adapters/EmbedApp'):this.props.app.mode==='project'?()=>import('../apps/ProjectApp'):nativeLoaders[this.props.app.id];const settled=()=>this.props.onInitialLoadSettled?.(this.props.app.id);if(!loader){this.setState({failed:true},settled);return}loader().then(m=>{if(this.mounted)this.setState({Component:m.default},settled)}).catch(()=>{if(this.mounted)this.setState({failed:true},settled)});}
+  state:State={Component:null,failed:false};
+  private mounted=false;
+  private loadStarted=false;
+  componentDidMount(){this.mounted=true;this.startLoad();}
+  componentDidUpdate(prev:Props){if(!prev.visible&&this.props.visible)this.startLoad();}
+  private startLoad(){
+    const {app,visible}=this.props;
+    // Saved native window records are cheap; start their app on first visibility.
+    // Hiding a running app does not unmount it. Project/embed lifecycles stay unchanged.
+    if(this.loadStarted||(app.mode==='native'&&!visible))return;
+    this.loadStarted=true;
+    const loader=app.mode==='embed'?()=>import('../adapters/EmbedApp'):app.mode==='project'?()=>import('../apps/ProjectApp'):nativeLoaders[app.id];
+    const settled=()=>this.props.onInitialLoadSettled?.(app.id);
+    if(!loader){this.setState({failed:true},settled);return}
+    loader().then(m=>{if(this.mounted)this.setState({Component:m.default},settled)})
+      .catch(()=>{if(this.mounted)this.setState({failed:true},settled)});
+  }
   componentWillUnmount(){this.mounted=false;}
   componentDidCatch(error:Error,info:React.ErrorInfo){
    if(import.meta.env.DEV)console.error('Application render failed:',this.props.app.id,error,info.componentStack);
