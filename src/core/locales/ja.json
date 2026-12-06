@@ -594,5 +594,14 @@
   "Win7 course archive": "Win7 授業アーカイブ",
   "Go back to my university lab to explore the coursework and experiments behind this workspace.": "大学の実習室に戻り、このワークスペースの原点となった課題や実験を見てみましょう。",
   "Enter the Win7 lab": "Win7 実習室に入る",
-  "Browse university projects": "大学の授業プロジェクトを見る"
+  "Browse university projects": "大学の授業プロジェクトを見る",
+  "Try an A* experiment": "A* 実験を試す",
+  "Find a route, then compare how two algorithms search the same grid.": "経路を見つけて、同じグリッドで 2 つのアルゴリズムの探索を比較します。",
+  "Start here": "ここから始める",
+  "Can the robot find a way through?": "ロボットは通り抜けられるでしょうか？",
+  "Compare two searches on the same grid, then close the gap to see what happens.": "同じグリッドで 2 つの探索を比較し、壁のすき間をふさいで結果の変化を見ます。",
+  "Compare A* and uniform-cost search": "A* と一様コスト探索を比較",
+  "Reopen the wall gap": "すき間を再び開く",
+  "Close the wall gap": "壁のすき間をふさぐ",
+  "Same-grid search comparison": "同じグリッドでの探索比較"
 }

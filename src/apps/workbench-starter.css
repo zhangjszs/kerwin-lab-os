@@ -1,0 +1,29 @@
+.workbench .workbench-starter-hint {
+ font-size: 13px;
+ line-height: 1.45;
+ margin: 10px 0 0;
+}
+
+.workbench .workbench-starter .hero-actions > button {
+ min-height: 44px;
+ min-width: 0;
+ max-width: 100%;
+ white-space: normal;
+ overflow-wrap: anywhere;
+}
+
+.workbench .workbench-starter .hero-actions > button svg {
+ flex: none;
+}
+
+@media (max-width: 420px) {
+ .mobile .workbench .workbench-starter {
+  padding: 18px 16px;
+ }
+ .mobile .workbench .workbench-starter .profile-mark {
+  display: none;
+ }
+ .mobile .workbench .workbench-starter .hero-copy > p:not(.workbench-starter-hint) {
+  margin-bottom: 14px;
+ }
+}

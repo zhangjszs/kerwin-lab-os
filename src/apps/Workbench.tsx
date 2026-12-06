@@ -7,7 +7,8 @@ import {profile,contactLinks} from '../registry/profile';
 import {Icon} from '../design-system/Icon';
 import {AppIcon} from '../design-system/AppIcon';
 import {RepositorySummary,useRepositorySnapshot} from '../components/RepositoryActivity';
-export default function Workbench({openApp}:AppContext){
+import './workbench-starter.css';
+export default function Workbench({openApp,openContent}:AppContext){
  const {t}=useLanguage();
  const activity=React.useRef<HTMLElement>(null);
  const [needsSnapshot,requestSnapshot]=React.useReducer(()=>true,false);
@@ -23,7 +24,17 @@ export default function Workbench({openApp}:AppContext){
  },[needsSnapshot]);
  const entries=projects.filter(p=>p.repo);
  return <div className="workbench">
-  <section className="hero"><div className="hero-copy"><span className="eyebrow">{t("Welcome to my workspace")}</span><h1>{t("Hi, I'm Kerwin.")}</h1><p>{t(profile.summary)}</p><div className="hero-actions"><button className="primary" onClick={()=>openApp('engineeringlab')}>{t("Open Engineering Lab")} <Icon name="arrow" size={17}/></button><button className="quiet" onClick={()=>openApp('explorer')}>{t("Browse projects")}</button></div></div><div className="profile-mark" aria-hidden="true"><span>K</span></div></section>
+  <section className="hero workbench-starter"><div className="hero-copy">
+   <span className="eyebrow">{t("Welcome to my workspace")}</span>
+   <h1>{t("Hi, I'm Kerwin.")}</h1>
+   <p>{t(profile.summary)}</p>
+   <div className="hero-actions">
+    <button className="primary" onClick={()=>openContent('playground','astar')} aria-describedby="workbench-starter-hint">{t('Try an A* experiment')} <Icon name="arrow" size={17}/></button>
+    <button className="quiet" onClick={()=>openApp('explorer')}>{t('Browse projects')}</button>
+   </div>
+   <p className="workbench-starter-hint" id="workbench-starter-hint">{t('Find a route, then compare how two algorithms search the same grid.')}</p>
+  </div><div className="profile-mark" aria-hidden="true"><span>K</span></div></section>
+  <section className="work-section"><button className="feature" onClick={()=>openApp('engineeringlab')}><span className="feature-icon"><AppIcon name="engineeringlab"/></span><span className="feature-copy"><strong>{t('Open Engineering Lab')}</strong><span>{t('Research and reproducible evidence')}</span></span><Icon name="arrow"/></button></section>
   <section className="work-section"><div className="section-title"><h2>{t("Featured project")}</h2><span className="muted tiny">{t("Scientific computing")}</span></div><button className="feature" onClick={()=>openApp('physvis')}><span className="feature-icon"><AppIcon name="flask"/></span><span className="feature-copy"><strong>PhysVis</strong><span>{t("Scientific graphics & physical simulation")}</span><small>{t("Independent physics engine · Interactive 2D / 3D experiments")}</small></span><Icon name="arrow"/></button></section>
   <section className="work-section"><button className="feature" onClick={()=>openApp('huatlab')}><span className="feature-icon"><AppIcon name="huatlab"/></span><span className="feature-copy"><strong>{t('HUAT Labwork')}</strong><span>{t('Win7 course archive')}</span></span><Icon name="arrow"/></button></section>
   <section className="work-section contact-section"><div className="section-title"><h2>{t("Contact & links")}</h2></div><div className="contact-links">{contactLinks.map(link=><a key={link.href} className="quiet" href={link.href} target={link.href.startsWith('https:')?'_blank':undefined} rel="noopener noreferrer"><Icon name={link.icon} size={17}/> {t(link.label)} <Icon name="external" size={13}/></a>)}</div><p className="muted contact-note">{t("Public contact details from my existing personal homepage.")}</p></section>

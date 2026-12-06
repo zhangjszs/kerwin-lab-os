@@ -58,8 +58,24 @@ try{
   await expect(page.locator('#window-workbench .app-footer')).toContainText(version);
   const hero=page.locator('#window-workbench .hero-actions');
   await expect(hero.getByRole('button')).toHaveCount(2);
-  await expect(hero.getByRole('button',{name:'Open Engineering Lab',exact:true})).toBeVisible();
+  await expect(hero.getByRole('button',{name:'Try an A* experiment',exact:true})).toBeVisible();
   await expect(hero.getByRole('button',{name:'Browse projects',exact:true})).toBeVisible();
+  await expect(page.locator('#window-workbench').getByRole('button',{name:/Open Engineering Lab/})).toBeVisible();
+  const experimentPage=await desktop.newPage();
+  try{
+   assert.ok((await experimentPage.goto(url.href,{waitUntil:'domcontentloaded'}))?.ok());
+   await experimentPage.getByRole('button',{name:'Try an A* experiment'}).click();
+   const experiment=experimentPage.locator('#window-playground');
+   await expect(experiment.locator('[data-metric="path"]')).toHaveText('13');
+   await experiment.getByRole('button',{name:'Compare A* and uniform-cost search'}).click();
+   await expect(experiment.locator('[data-comparison-algorithm="astar"] td').last()).toHaveText('23');
+   await expect(experiment.locator('[data-comparison-algorithm="uniform"] td').last()).toHaveText('81');
+   await experiment.getByRole('button',{name:'Close the wall gap'}).click();
+   await expect(experiment.getByText('No reachable path.')).toBeVisible();
+   await experiment.getByRole('button',{name:'Reopen the wall gap'}).click();
+   await expect(experiment.locator('[data-metric="path"]')).toHaveText('13');
+  }finally{await experimentPage.close()}
+
   const portalPage=await desktop.newPage();
   try{
    const portalURL=new URL(root);portalURL.searchParams.set('revision',commit);portalURL.searchParams.set('open','huatlab');

@@ -236,7 +236,8 @@ test('Workbench limits its hero to two launch actions and keeps the app launcher
  await page.goto('/');
  const hero=page.locator('#window-workbench .hero-actions');
  await expect(hero.getByRole('button')).toHaveCount(2);
- await expect(hero.getByRole('button',{name:'Open Engineering Lab'})).toBeVisible();
+ await expect(hero.getByRole('button',{name:'Try an A* experiment'})).toBeVisible();
+ await expect(page.locator('#window-workbench').getByRole('button',{name:/Open Engineering Lab/})).toBeVisible();
  await hero.getByRole('button',{name:'Browse projects'}).click();
  await expect(page.locator('#window-explorer')).toBeVisible();
  await page.getByRole('button',{name:'Show applications'}).click();

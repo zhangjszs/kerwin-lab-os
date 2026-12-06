@@ -594,5 +594,14 @@
   "Win7 course archive": "Archivo de cursos Win7",
   "Go back to my university lab to explore the coursework and experiments behind this workspace.": "Vuelve a mi laboratorio universitario y explora los trabajos y experimentos que dieron origen a este espacio.",
   "Enter the Win7 lab": "Entrar al laboratorio Win7",
-  "Browse university projects": "Ver proyectos universitarios"
+  "Browse university projects": "Ver proyectos universitarios",
+  "Try an A* experiment": "Probar un experimento A*",
+  "Find a route, then compare how two algorithms search the same grid.": "Encuentra una ruta y compara cómo buscan dos algoritmos en la misma cuadrícula.",
+  "Start here": "Empezar aquí",
+  "Can the robot find a way through?": "¿Puede el robot encontrar un paso?",
+  "Compare two searches on the same grid, then close the gap to see what happens.": "Compara dos búsquedas en la misma cuadrícula y luego cierra la abertura del muro.",
+  "Compare A* and uniform-cost search": "Comparar A* y búsqueda de coste uniforme",
+  "Reopen the wall gap": "Volver a abrir el paso",
+  "Close the wall gap": "Cerrar el paso",
+  "Same-grid search comparison": "Comparación en la misma cuadrícula"
 }

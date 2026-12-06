@@ -594,5 +594,14 @@
   "Win7 course archive": "Win7 수업 아카이브",
   "Go back to my university lab to explore the coursework and experiments behind this workspace.": "대학 실습실로 돌아가 이 작업 공간의 바탕이 된 과제와 실험을 살펴보세요.",
   "Enter the Win7 lab": "Win7 실습실 들어가기",
-  "Browse university projects": "대학 수업 프로젝트 보기"
+  "Browse university projects": "대학 수업 프로젝트 보기",
+  "Try an A* experiment": "A* 실험 해보기",
+  "Find a route, then compare how two algorithms search the same grid.": "길을 찾은 뒤 같은 격자에서 두 알고리즘의 탐색을 비교합니다.",
+  "Start here": "여기서 시작",
+  "Can the robot find a way through?": "로봇이 통과할 길을 찾을 수 있을까요?",
+  "Compare two searches on the same grid, then close the gap to see what happens.": "같은 격자에서 두 탐색을 비교한 다음, 벽의 틈을 막아 결과가 어떻게 달라지는지 확인하세요.",
+  "Compare A* and uniform-cost search": "A*와 균일 비용 탐색 비교",
+  "Reopen the wall gap": "벽의 틈 다시 열기",
+  "Close the wall gap": "벽의 틈 막기",
+  "Same-grid search comparison": "같은 격자에서 탐색 비교"
 }

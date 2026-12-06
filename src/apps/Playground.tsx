@@ -13,19 +13,37 @@ const pidKeys=['kp','ki','kd','target'] as const;
 function GridExperiment(){
  const {t}=useLanguage();
  const [scenario,setScenario]=React.useState<keyof typeof gridScenarios>('corridor'),[heuristic,setHeuristic]=React.useState(true);
+ const [comparing,setComparing]=React.useState(false);
  const grid=gridScenarios[scenario],result=React.useMemo(()=>planGrid(grid,heuristic),[grid,heuristic]);
+ const other=React.useMemo(()=>comparing?planGrid(grid,!heuristic):null,[comparing,grid,heuristic]);
+ const aStar=heuristic?result:other,uniform=heuristic?other:result;
+ const toggleGap=()=>setScenario(scenario==='blocked'?'corridor':'blocked');
+ const reset=()=>{setScenario('corridor');setHeuristic(true);setComparing(false)};
  const point=(p:{x:number;y:number})=>(p.x+.5)*30+','+(p.y+.5)*30;
  return <section className="experiment-model">
-  <div className="experiment-controls"><label>{t('Scenario')}<select aria-label={t('Scenario')} value={scenario} onChange={e=>setScenario(e.target.value as keyof typeof gridScenarios)}>{Object.entries(gridLabels).map(([id,label])=><option key={id} value={id}>{t(label)}</option>)}</select></label>
-   <label>{t('Algorithm')}<select aria-label={t('Algorithm')} value={heuristic?'astar':'uniform'} onChange={e=>setHeuristic(e.target.value==='astar')}><option value="astar">A*</option><option value="uniform">{t('Uniform-cost search')}</option></select></label>
-   <button className="quiet" onClick={()=>{setScenario('corridor');setHeuristic(true)}}>{t('Reset experiment')}</button></div>
+  <div className="experiment-metrics" aria-live="polite"><div><span>{t('Path length')}</span><strong data-metric="path">{result.cost??'—'}</strong></div><div><span>{t('Expanded nodes')}</span><strong data-metric="expanded">{result.visited.length}</strong></div></div>
+  {result.cost===null&&<p role="status">{t('No reachable path.')}</p>}
+  <section className="experiment-guide" aria-labelledby="experiment-guide-title">
+   <div><span className="eyebrow">{t('Start here')}</span><h4 id="experiment-guide-title">{t('Can the robot find a way through?')}</h4><p>{t('Compare two searches on the same grid, then close the gap to see what happens.')}</p></div>
+   <div className="experiment-controls">
+    <button className={comparing?'quiet':'primary'} aria-pressed={comparing} aria-controls="path-comparison" onClick={()=>setComparing(value=>!value)}>{t('Compare A* and uniform-cost search')}</button>
+    {scenario!=='open'&&<button className="quiet" onClick={toggleGap}>{t(scenario==='blocked'?'Reopen the wall gap':'Close the wall gap')}</button>}
+   </div>
+   <div id="path-comparison" hidden={!comparing} aria-live="polite">
+    {comparing&&aStar&&uniform&&<table className="experiment-compare" aria-label={t('Same-grid search comparison')}>
+     <thead><tr><th scope="col">{t('Algorithm')}</th><th scope="col">{t('Path length')}</th><th scope="col">{t('Expanded nodes')}</th></tr></thead>
+     <tbody><tr data-comparison-algorithm="astar"><th scope="row">A*</th><td>{aStar.cost??'—'}</td><td>{aStar.visited.length}</td></tr><tr data-comparison-algorithm="uniform"><th scope="row">{t('Uniform-cost search')}</th><td>{uniform.cost??'—'}</td><td>{uniform.visited.length}</td></tr></tbody>
+    </table>}
+   </div>
+  </section>
   <svg className="experiment-chart" viewBox={'0 0 '+grid.width*30+' '+grid.height*30} role="img" aria-label={t('Computed path')}>
    {Array.from({length:grid.width*grid.height},(_,i)=>{const x=i%grid.width,y=Math.floor(i/grid.width),same=(p:{x:number;y:number})=>p.x===x&&p.y===y;return <rect key={i} x={x*30+1} y={y*30+1} width={28} height={28} rx={2} className={grid.blocked.some(same)?'experiment-obstacle':result.visited.some(same)?'experiment-visited':'experiment-cell'}/>})}
    {result.path.length>0&&<polyline data-computed-path="true" points={result.path.map(point).join(' ')} fill="none" stroke="#e95420" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round"/>}
    <circle cx={(grid.start.x+.5)*30} cy={(grid.start.y+.5)*30} r={7} fill="#168556"/><circle cx={(grid.goal.x+.5)*30} cy={(grid.goal.y+.5)*30} r={7} fill="#8064b4"/>
   </svg>
-  <div className="experiment-metrics" aria-live="polite"><div><span>{t('Path length')}</span><strong data-metric="path">{result.cost??'—'}</strong></div><div><span>{t('Expanded nodes')}</span><strong data-metric="expanded">{result.visited.length}</strong></div></div>
-  {result.cost===null&&<p role="status">{t('No reachable path.')}</p>}
+  <div className="experiment-controls"><label>{t('Scenario')}<select aria-label={t('Scenario')} value={scenario} onChange={e=>setScenario(e.target.value as keyof typeof gridScenarios)}>{Object.entries(gridLabels).map(([id,label])=><option key={id} value={id}>{t(label)}</option>)}</select></label>
+   <label>{t('Algorithm')}<select aria-label={t('Algorithm')} value={heuristic?'astar':'uniform'} onChange={e=>setHeuristic(e.target.value==='astar')}><option value="astar">A*</option><option value="uniform">{t('Uniform-cost search')}</option></select></label>
+   <button className="quiet" onClick={reset}>{t('Reset experiment')}</button></div>
   <p className="muted">{t('Unit-cost moves in four directions; A* uses Manhattan distance. Green is start, purple is goal, orange is path.')}</p>
  </section>;
 }

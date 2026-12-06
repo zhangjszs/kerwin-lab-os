@@ -594,5 +594,14 @@
   "Win7 course archive",
   "Go back to my university lab to explore the coursework and experiments behind this workspace.",
   "Enter the Win7 lab",
-  "Browse university projects"
+  "Browse university projects",
+  "Try an A* experiment",
+  "Find a route, then compare how two algorithms search the same grid.",
+  "Start here",
+  "Can the robot find a way through?",
+  "Compare two searches on the same grid, then close the gap to see what happens.",
+  "Compare A* and uniform-cost search",
+  "Reopen the wall gap",
+  "Close the wall gap",
+  "Same-grid search comparison"
 ]

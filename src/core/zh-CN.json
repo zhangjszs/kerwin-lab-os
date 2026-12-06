@@ -594,5 +594,14 @@
   "Win7 course archive": "Win7 课程档案",
   "Go back to my university lab to explore the coursework and experiments behind this workspace.": "回到我的大学机房，看看这个工作站背后的课程作业与实验。",
   "Enter the Win7 lab": "进入 Win7 机房",
-  "Browse university projects": "浏览大学课程项目"
+  "Browse university projects": "浏览大学课程项目",
+  "Try an A* experiment": "试做 A* 实验",
+  "Find a route, then compare how two algorithms search the same grid.": "先找一条路径，再比较两种算法如何搜索同一张网格。",
+  "Start here": "从这里开始",
+  "Can the robot find a way through?": "机器人能找到出路吗？",
+  "Compare two searches on the same grid, then close the gap to see what happens.": "先在同一张网格上比较两种搜索，再封住墙上的缺口，看看结果怎么变。",
+  "Compare A* and uniform-cost search": "比较 A* 与一致代价搜索",
+  "Reopen the wall gap": "重新打开缺口",
+  "Close the wall gap": "封住缺口",
+  "Same-grid search comparison": "同一网格的搜索对比"
 }
