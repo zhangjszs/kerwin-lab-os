@@ -21,6 +21,28 @@ async function verifyManifest(){
  assert.ok(response.ok,'Public release manifest unavailable');
  const manifest=await response.json();assert.equal(manifest.version,version);assert.equal(manifest.commit,commit);
 }
+const linkOnlyRelease=version==='2.0.0';
+if(linkOnlyRelease){
+ assert.deepEqual(JSON.parse(await readFile('src/registry/embed-approvals.json','utf8')),[]);
+}
+async function verifyLinkOnlyPhysVis(page){
+ const deepLink=new URL(root);
+ deepLink.searchParams.set('open','physvis');
+ deepLink.searchParams.set('revision',commit);
+ const response=await page.goto(deepLink.href,{waitUntil:'domcontentloaded'});
+ assert.ok(response?.ok(),'PhysVis link-only desktop entry failed to load');
+ const policies=await page.locator('meta[http-equiv]').evaluateAll(tags=>tags
+  .filter(tag=>tag.getAttribute('http-equiv')?.toLowerCase()==='content-security-policy')
+  .map(tag=>tag.getAttribute('content')??''));
+ const directives=policies.flatMap(policy=>policy.split(';')).map(part=>part.trim())
+  .filter(part=>/^frame-src(?:\s|$)/i.test(part));
+ assert.deepEqual(directives,["frame-src 'none'"]);
+ await expect(page.getByRole('link',{name:'Open online demo'}))
+  .toHaveAttribute('href','https://zhangjszs.github.io/physical-modelvis/',{timeout:20000});
+ await expect(page.getByRole('button',{name:'Open inline',exact:true})).toHaveCount(0);
+ await expect(page.locator('iframe')).toHaveCount(0);
+ console.log('Verified V2.0 PhysVis link-only boundary: empty approvals, frame-src none, no inline action or iframe.');
+}
 await verifyManifest();
 const browser=await chromium.launch({headless:true});
 try{
@@ -129,6 +151,7 @@ try{
   await expect(playgroundWindow.locator('[data-metric="path"]')).toHaveText('13');
   await page.keyboard.press('Control+Alt+Shift+ArrowLeft');
   await expect(playgroundWindow).toHaveAttribute('data-workspace','1');
+  if(linkOnlyRelease)await verifyLinkOnlyPhysVis(page);
   assert.deepEqual(errors,[]);
  }finally{await desktop.close()}
  const mobile=await browser.newContext({locale:'en-US',viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});

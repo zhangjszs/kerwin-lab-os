@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.0.0 — Interactive Engineering Lab
+
+- Engineering Lab brings project evidence, technical notes, the Knowledge Graph and interactive experiments into one workspace. Its archived Trackdrive comparison shows published simulator data, not vehicle or field measurements.
+- Playground includes local A*, uniform-cost search and PID experiments with parameter controls, reset and direct links.
+- Native desktop tools include Calculator, Text Editor, Code Editor, Image Viewer, Document Viewer, System Monitor, Clocks, Software Center, Notifications, Engineering Calculator and Contacts. The editors do not execute code.
+- Activities adds keyboard focus handling. A focused desktop window can move to an adjacent workspace without losing its content; the dock and window controls continue to work in the mobile layout.
+- PhysVis remains available through its standalone demo link. Live cross-origin embedding is explicitly outside this release; approvals stay empty and the iframe policy stays default-deny.
+
 ## v1.5.0 — Lab Assistant
 
 - Local rule-based search of registered projects, notes, graph nodes, virtual files and applications with public evidence links.
