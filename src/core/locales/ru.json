@@ -573,5 +573,11 @@
   "Workspace names": "Названия рабочих пространств",
   "Leave a name blank to restore the default.": "Оставьте поле пустым, чтобы вернуть название по умолчанию.",
   "Save": "Сохранить",
-  "Cancel": "Отмена"
+  "Cancel": "Отмена",
+  "Move a window": "Переместить окно",
+  "Window": "Окно",
+  "Destination workspace": "Целевое рабочее пространство",
+  "Choose a workspace": "Выберите рабочее пространство",
+  "Move": "Переместить",
+  "Moved {name} to {workspace}.": "Окно «{name}» перемещено в «{workspace}»."
 }

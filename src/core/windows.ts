@@ -40,6 +40,13 @@ export function moveWindow(s:DesktopState,id:string,workspace:WorkspaceId):Deskt
  if(!WORKSPACES.includes(workspace)||!s.windows.some(w=>w.appId===id))return s;
  return focusWindow({...s,windows:s.windows.map(w=>w.appId===id?{...w,workspace}:w)},id);
 }
+// Organize an open window without changing the viewed workspace or raising it.
+export function relocateWindow(s:DesktopState,id:string,workspace:WorkspaceId):DesktopState{
+ const target=s.windows.find(w=>w.appId===id);
+ if(!target||!WORKSPACES.includes(workspace)||workspaceOf(target)===workspace)return s;
+ const windows=s.windows.map(w=>w===target?{...w,workspace}:w);
+ return {...s,windows,active:s.active===id?top(windows,currentWorkspace(s)):s.active};
+}
 export function toggleMaximize(s:DesktopState,id:string):DesktopState{
  const f=focusWindow(s,id);return {...f,windows:f.windows.map(w=>w.appId===id?{...w,maximized:!w.maximized}:w)};
 }

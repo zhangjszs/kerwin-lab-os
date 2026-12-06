@@ -573,5 +573,11 @@
   "Workspace names": "작업 공간 이름",
   "Leave a name blank to restore the default.": "이름을 비워 두면 기본 이름으로 돌아갑니다.",
   "Save": "저장",
-  "Cancel": "취소"
+  "Cancel": "취소",
+  "Move a window": "창 이동",
+  "Window": "창",
+  "Destination workspace": "대상 작업 공간",
+  "Choose a workspace": "작업 공간 선택",
+  "Move": "이동",
+  "Moved {name} to {workspace}.": "{name} 창을 {workspace}(으)로 이동했습니다."
 }

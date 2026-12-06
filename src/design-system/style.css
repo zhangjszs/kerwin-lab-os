@@ -411,7 +411,9 @@ kbd { font: inherit; font-size: 11px; color: var(--muted); border: 1px solid var
 .workspace-name-form p { margin:0; }
 .workspace-name-fields { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px; }
 .workspace-name-fields label { display:grid;gap:4px;min-width:0;font-size:12px; }
-.workspace-name-fields input { width:100%;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font:inherit; }
+.workspace-name-fields :is(input,select) { width:100%;min-width:0;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font:inherit; }
+.workspace-move-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.workspace-move-status { margin:0 0 8px;overflow-wrap:anywhere; }
 .mobile .workspace-name-fields { grid-template-columns:1fr; }
 
 .overview-window-list { display:grid;gap:8px; }

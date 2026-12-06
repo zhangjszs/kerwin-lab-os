@@ -174,6 +174,17 @@ try{
   await page.keyboard.press('Escape');
   await page.getByRole('button',{name:'Launch Settings',exact:true}).click();
   await page.getByRole('checkbox',{name:'Remember window layout'}).check();
+  await page.keyboard.press('Control+Alt+o');
+  await overview.getByRole('button',{name:'Move a window'}).click();
+  const moveSource=overview.getByRole('combobox',{name:'Window',exact:true});
+  await expect(moveSource).toBeFocused();
+  await moveSource.selectOption('playground');
+  await overview.getByRole('combobox',{name:'Destination workspace'}).selectOption('2');
+  await overview.getByRole('button',{name:'Move',exact:true}).click();
+  await expect(overview.getByRole('status')).toHaveText('Moved Playground to Workspace 3.');
+  await expect(overview.getByRole('button',{name:/^Build bench/})).toHaveAttribute('aria-pressed','true');
+  await expect(playgroundWindow).toHaveAttribute('data-workspace','3');
+  await page.keyboard.press('Escape');
   const sessionURL=new URL(root);sessionURL.searchParams.set('open','notebook');sessionURL.searchParams.set('note','physics');sessionURL.searchParams.set('revision',commit);
   assert.ok((await page.goto(sessionURL.href,{waitUntil:'domcontentloaded'}))?.ok());
   const sessionNote=page.locator('#window-notebook');

@@ -573,5 +573,11 @@
   "Workspace names": "工作區名稱",
   "Leave a name blank to restore the default.": "留白即可恢復預設名稱。",
   "Save": "儲存",
-  "Cancel": "取消"
+  "Cancel": "取消",
+  "Move a window": "移動視窗",
+  "Window": "視窗",
+  "Destination workspace": "目標工作區",
+  "Choose a workspace": "選擇工作區",
+  "Move": "移動",
+  "Moved {name} to {workspace}.": "已將 {name} 移到 {workspace}。"
 }

@@ -573,5 +573,11 @@
   "Workspace names": "ワークスペース名",
   "Leave a name blank to restore the default.": "空欄にすると既定の名前に戻ります。",
   "Save": "保存",
-  "Cancel": "キャンセル"
+  "Cancel": "キャンセル",
+  "Move a window": "ウィンドウを移動",
+  "Window": "ウィンドウ",
+  "Destination workspace": "移動先のワークスペース",
+  "Choose a workspace": "ワークスペースを選択",
+  "Move": "移動",
+  "Moved {name} to {workspace}.": "{name} を {workspace} に移動しました。"
 }

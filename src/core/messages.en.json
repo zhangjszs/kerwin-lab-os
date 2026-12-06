@@ -573,5 +573,11 @@
   "Workspace names",
   "Leave a name blank to restore the default.",
   "Save",
-  "Cancel"
+  "Cancel",
+  "Move a window",
+  "Window",
+  "Destination workspace",
+  "Choose a workspace",
+  "Move",
+  "Moved {name} to {workspace}."
 ]

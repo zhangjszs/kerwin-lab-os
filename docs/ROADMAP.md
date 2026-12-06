@@ -21,7 +21,7 @@ Status is determined by the exact main SHA, CI, production manifest and archive,
 | V1.7 | Playground | Included in the native V2.0 scope (#19) |
 | V2.0 | Interactive Engineering Lab | Native release scope approved; see public manifest and GitHub archive for exact deployed and tagged revisions |
 | V2.x | Rapid iteration (see [agent contract](../AGENTS.md)) | Trunk-first process adopted; formal releases remain gated |
-| V3.0 | Next native desktop milestone | In development: named workspaces and local session restore; formal release scope not yet committed |
+| V3.0 | Next native desktop milestone | In development: named workspaces, local session restore and window organization; formal release scope not yet committed |
 
 ## Ordered execution and acceptance
 
@@ -45,6 +45,8 @@ V2.0 candidate: native Engineering Lab organizes existing PhysVis and ROS2 proje
 The first increment is naming the three existing workspaces in Activities. Names are browser-local preferences, independent of remembered window geometry. Blank names fall back to the current UI language; renaming does not move windows, change shortcuts, or assign new workspace IDs. Verify save, cancel, reload and reset on desktop and mobile. This work does not change the running version or enable embedding.
 
 With Remember window layout enabled, the same local snapshot now records validated public content IDs for open apps. It restores projects, notes, graph nodes, virtual paths and selected experiments, not drafts or app data. An explicit URL content parameter takes priority over the saved selection; invalid IDs fall back to the app default. Legacy geometry-only snapshots still load. Mobile can read the snapshot but cannot overwrite it, and opting out deletes it.
+
+Activities can move an open window to another workspace without following it. The source retains focus on its next eligible window when the active window moves; the moved app stays mounted, preserving its live state. The existing move-and-follow keyboard shortcut remains separate.
 
 ## Current release boundary
 

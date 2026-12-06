@@ -573,5 +573,11 @@
   "Workspace names": "Nombres de los espacios de trabajo",
   "Leave a name blank to restore the default.": "Deja un nombre en blanco para restaurar el predeterminado.",
   "Save": "Guardar",
-  "Cancel": "Cancelar"
+  "Cancel": "Cancelar",
+  "Move a window": "Mover una ventana",
+  "Window": "Ventana",
+  "Destination workspace": "Espacio de trabajo de destino",
+  "Choose a workspace": "Elegir un espacio de trabajo",
+  "Move": "Mover",
+  "Moved {name} to {workspace}.": "Se movió {name} a {workspace}."
 }

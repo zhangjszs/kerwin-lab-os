@@ -573,5 +573,11 @@
   "Workspace names": "Arbeitsbereichsnamen",
   "Leave a name blank to restore the default.": "Lass ein Namensfeld leer, um den Standardnamen wiederherzustellen.",
   "Save": "Speichern",
-  "Cancel": "Abbrechen"
+  "Cancel": "Abbrechen",
+  "Move a window": "Fenster verschieben",
+  "Window": "Fenster",
+  "Destination workspace": "Zielarbeitsbereich",
+  "Choose a workspace": "Arbeitsbereich auswählen",
+  "Move": "Verschieben",
+  "Moved {name} to {workspace}.": "{name} wurde nach {workspace} verschoben."
 }
