@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.0.0 — Native Workspaces
+
+- Name three local workspaces, switch from Quick Settings, and organize windows from Activities without following a moved window. Keyboard switching preserves focus on both populated and empty workspaces.
+- Opt-in session restore remembers eligible public items without persisting drafts or private files. Explicit deep links take precedence; mobile does not overwrite desktop layouts.
+- Restored background apps load when first shown, then retain runtime state while hidden. The eight native desktop utilities and the public contact drawer remain available, including on narrow viewports.
+- PhysVis remains link-only. Cross-origin embedding and Cloudflare changes are outside this release.
+
 ## v2.0.0 — Interactive Engineering Lab
 
 - Engineering Lab brings project evidence, technical notes, the Knowledge Graph and interactive experiments into one workspace. Its archived Trackdrive comparison shows published simulator data, not vehicle or field measurements.

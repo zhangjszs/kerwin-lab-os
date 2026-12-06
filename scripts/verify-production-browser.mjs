@@ -21,7 +21,7 @@ async function verifyManifest(){
  assert.ok(response.ok,'Public release manifest unavailable');
  const manifest=await response.json();assert.equal(manifest.version,version);assert.equal(manifest.commit,commit);
 }
-const linkOnlyRelease=version==='2.0.0';
+const linkOnlyRelease=version==='2.0.0'||version==='3.0.0';
 if(linkOnlyRelease){
  assert.deepEqual(JSON.parse(await readFile('src/registry/embed-approvals.json','utf8')),[]);
 }
@@ -41,7 +41,7 @@ async function verifyLinkOnlyPhysVis(page){
   .toHaveAttribute('href','https://zhangjszs.github.io/physical-modelvis/',{timeout:20000});
  await expect(page.getByRole('button',{name:'Open inline',exact:true})).toHaveCount(0);
  await expect(page.locator('iframe')).toHaveCount(0);
- console.log('Verified V2.0 PhysVis link-only boundary: empty approvals, frame-src none, no inline action or iframe.');
+ console.log('Verified v'+version+' PhysVis link-only boundary: empty approvals, frame-src none, no inline action or iframe.');
 }
 await verifyManifest();
 const browser=await chromium.launch({headless:true});
