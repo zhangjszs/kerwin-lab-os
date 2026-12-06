@@ -60,6 +60,17 @@ try{
   await expect(hero.getByRole('button')).toHaveCount(2);
   await expect(hero.getByRole('button',{name:'Open Engineering Lab',exact:true})).toBeVisible();
   await expect(hero.getByRole('button',{name:'Browse projects',exact:true})).toBeVisible();
+  const portalPage=await desktop.newPage();
+  try{
+   const portalURL=new URL(root);portalURL.searchParams.set('revision',commit);portalURL.searchParams.set('open','huatlab');
+   assert.ok((await portalPage.goto(portalURL.href,{waitUntil:'domcontentloaded'}))?.ok());
+   const portal=portalPage.locator('#window-huatlab');
+   await expect(portal.getByRole('heading',{name:'HUAT Labwork'})).toBeVisible({timeout:20000});
+   await expect(portal.getByRole('link',{name:'Enter the Win7 lab'})).toHaveAttribute('href','https://huat-kerwin-labwork.pages.dev/');
+   await expect(portal.getByRole('link',{name:'Browse university projects'})).toHaveAttribute('href','https://huat-kerwin-labwork.pages.dev/projects/');
+   await expect(portalPage.locator('iframe')).toHaveCount(0);
+  }finally{await portalPage.close()}
+
 
   if(atLeast('1.1.1')){
    await expect(page.getByRole('dialog',{name:'Starting workspace…'})).toHaveCount(0);

@@ -589,5 +589,10 @@
   "Visit the portfolio to browse project write-ups and notes.": "Im Portfolio findest du Projektbeschreibungen und Notizen.",
   "Read the ROS 2 case study and its offline validation; no live vehicle is connected.": "Lies die ROS-2-Fallstudie und die Offline-Validierung. Es ist kein reales Fahrzeug verbunden.",
   "Open the team site for its technical archive and interactive showcase.": "Auf der Teamwebsite findest du das technische Archiv und die interaktive Demo.",
-  "Read the project case study; this window has no live data.": "Lies die Projektfallstudie. Dieses Fenster enthält keine Live-Daten."
+  "Read the project case study; this window has no live data.": "Lies die Projektfallstudie. Dieses Fenster enthält keine Live-Daten.",
+  "HUAT Labwork": "HUAT Labwork",
+  "Win7 course archive": "Win7-Kursarchiv",
+  "Go back to my university lab to explore the coursework and experiments behind this workspace.": "Zurück ins Hochschullabor: Entdecke die Kursprojekte und Experimente, aus denen dieser Arbeitsplatz entstanden ist.",
+  "Enter the Win7 lab": "Win7-Labor öffnen",
+  "Browse university projects": "Hochschulprojekte ansehen"
 }

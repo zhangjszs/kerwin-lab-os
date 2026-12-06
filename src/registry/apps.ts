@@ -51,6 +51,7 @@ export const apps: AppDefinition[] = [
   {id:'files',name:'Files',subtitle:'Read-only virtual resources',icon:'files',color:'#d1a23a',mode:'native',width:980,height:690},
   {id:'assistant',name:'Lab Assistant',subtitle:'Local knowledge and navigation',icon:'assistant',color:'#69559b',mode:'native',width:920,height:690},
   {id:'playground',name:'Playground',subtitle:'Interactive engineering experiments',icon:'playground',color:'#e95420',mode:'native',width:980,height:740},
+  {id:'huatlab',name:'HUAT Labwork',subtitle:'Win7 course archive',icon:'huatlab',color:'#35738e',mode:'native',width:650,height:455},
   {id:'engineeringlab',name:'Engineering Lab',subtitle:'Research and reproducible evidence',icon:'engineeringlab',color:'#2563eb',mode:'native',width:1100,height:760},
   ...projects.filter(p=>p.appId&&p.appId!=='physvis').map((p):AppDefinition=>({id:p.appId!,name:p.name,subtitle:p.subtitle,icon:projectAppIcons[p.appId!]??(p.category==='Robotics'?'flask':p.category==='Data'?'folder':'globe'),color:p.color,mode:'project',width:920,height:680}))
 ];

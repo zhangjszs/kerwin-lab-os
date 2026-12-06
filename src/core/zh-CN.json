@@ -589,5 +589,10 @@
   "Visit the portfolio to browse project write-ups and notes.": "前往个人主页，浏览项目正文和笔记。",
   "Read the ROS 2 case study and its offline validation; no live vehicle is connected.": "阅读 ROS 2 工程案例与离线验证；此处未连接实车。",
   "Open the team site for its technical archive and interactive showcase.": "前往车队网站查看技术档案与交互演示。",
-  "Read the project case study; this window has no live data.": "阅读项目案例；本窗口不提供实时数据。"
+  "Read the project case study; this window has no live data.": "阅读项目案例；本窗口不提供实时数据。",
+  "HUAT Labwork": "HUAT Labwork 课程机房",
+  "Win7 course archive": "Win7 课程档案",
+  "Go back to my university lab to explore the coursework and experiments behind this workspace.": "回到我的大学机房，看看这个工作站背后的课程作业与实验。",
+  "Enter the Win7 lab": "进入 Win7 机房",
+  "Browse university projects": "浏览大学课程项目"
 }

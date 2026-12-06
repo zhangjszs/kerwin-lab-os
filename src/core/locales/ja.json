@@ -589,5 +589,10 @@
   "Visit the portfolio to browse project write-ups and notes.": "ポートフォリオでプロジェクトの解説やノートを読めます。",
   "Read the ROS 2 case study and its offline validation; no live vehicle is connected.": "ROS 2 の事例とオフライン検証を読めます。実車には接続していません。",
   "Open the team site for its technical archive and interactive showcase.": "チームサイトで技術資料とインタラクティブなデモを見られます。",
-  "Read the project case study; this window has no live data.": "プロジェクトの事例を読めます。このウィンドウにライブデータはありません。"
+  "Read the project case study; this window has no live data.": "プロジェクトの事例を読めます。このウィンドウにライブデータはありません。",
+  "HUAT Labwork": "HUAT Labwork",
+  "Win7 course archive": "Win7 授業アーカイブ",
+  "Go back to my university lab to explore the coursework and experiments behind this workspace.": "大学の実習室に戻り、このワークスペースの原点となった課題や実験を見てみましょう。",
+  "Enter the Win7 lab": "Win7 実習室に入る",
+  "Browse university projects": "大学の授業プロジェクトを見る"
 }

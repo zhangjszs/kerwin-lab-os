@@ -10,6 +10,9 @@ A public, Ubuntu/GNOME-inspired engineering desktop by Kerwin Zhang. Explore rob
 
 Screenshots are generated from the real production build by Chromium. The formal release archives them as well.
 
+
+[HUAT Labwork](https://zhangjszs.github.io/kerwin-lab-os/?open=huatlab) is a native shortcut window for the university course archive. It links to the independent [Win7 lab](https://huat-kerwin-labwork.pages.dev/) and [course index](https://huat-kerwin-labwork.pages.dev/projects/) without embedding them.
+
 ## Run locally
 
 Node 22+, npm. From the repository root:

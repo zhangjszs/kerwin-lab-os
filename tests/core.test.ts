@@ -15,7 +15,7 @@ import {decodeLayout,encodeLayout} from '../src/core/layout';
 import {createWorkspaceSearch,searchWorkspace} from '../src/core/search';
 import {apps,projects} from '../src/registry/apps';
 test('search supports IDs, names, tags and project metadata',()=>{
- assert.equal(searchWorkspace('',apps,projects).apps.length,28);
+ assert.equal(searchWorkspace('',apps,projects).apps.length,29);
  assert.equal(searchWorkspace('',apps,projects).projects.length,0);
  assert.equal(searchWorkspace('physvis',apps,projects).apps[0].id,'physvis');
  assert.equal(searchWorkspace('three.js',apps,projects).projects[0].id,'physvis');
@@ -155,4 +155,12 @@ test('no-op fitted geometry preserves desktop identity',()=>{
  assert.equal(updateBounds(state,'workbench',old,v),state);
  const clipped=updateBounds(state,'workbench',{...old,x:-100},v);
  assert.equal(updateBounds(clipped,'workbench',{...old,x:-10},v),clipped);
+});
+
+test('HUAT Labwork is a searchable native portal without an embed URL',()=>{
+ const app=appById('huatlab');
+ assert.equal(app?.mode,'native');
+ assert.equal(app?.url,undefined);
+ assert.equal(searchWorkspace('HUAT Labwork',apps,projects).apps[0].id,'huatlab');
+ assert.equal(executeCommand('open huatlab').open,'huatlab');
 });

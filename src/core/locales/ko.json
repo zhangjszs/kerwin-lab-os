@@ -589,5 +589,10 @@
   "Visit the portfolio to browse project write-ups and notes.": "포트폴리오에서 프로젝트 설명과 노트를 살펴보세요.",
   "Read the ROS 2 case study and its offline validation; no live vehicle is connected.": "ROS 2 사례와 오프라인 검증을 읽어 보세요. 실제 차량에는 연결되어 있지 않습니다.",
   "Open the team site for its technical archive and interactive showcase.": "팀 사이트에서 기술 자료와 인터랙티브 데모를 확인하세요.",
-  "Read the project case study; this window has no live data.": "프로젝트 사례를 읽어 보세요. 이 창은 실시간 데이터를 제공하지 않습니다."
+  "Read the project case study; this window has no live data.": "프로젝트 사례를 읽어 보세요. 이 창은 실시간 데이터를 제공하지 않습니다.",
+  "HUAT Labwork": "HUAT Labwork",
+  "Win7 course archive": "Win7 수업 아카이브",
+  "Go back to my university lab to explore the coursework and experiments behind this workspace.": "대학 실습실로 돌아가 이 작업 공간의 바탕이 된 과제와 실험을 살펴보세요.",
+  "Enter the Win7 lab": "Win7 실습실 들어가기",
+  "Browse university projects": "대학 수업 프로젝트 보기"
 }

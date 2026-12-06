@@ -18,11 +18,13 @@ export const profile={
 } as const;
 
 // Public owner contact links and independently hosted projects. Add X only after confirmation.
+export const HUAT_LABWORK_URL='https://huat-kerwin-labwork.pages.dev/';
+
 export const contactLinks=[
  {label:'Email',href:'mailto:'+profile.email,value:profile.email,icon:'contacts'},
  {label:'GitHub profile',href:profile.github,value:'github.com/zhangjszs',icon:'github'},
  {label:'Personal homepage',href:profile.homepage,value:'zhangjszs.github.io',icon:'globe'},
- {label:'Return to HUAT Win7 Lab',href:'https://huat-kerwin-labwork.pages.dev/',value:'huat-kerwin-labwork.pages.dev',icon:'external'},
+ {label:'Return to HUAT Win7 Lab',href:HUAT_LABWORK_URL,value:'huat-kerwin-labwork.pages.dev',icon:'external'},
  {label:'CSDN',href:'https://blog.csdn.net/zcw_jszs',value:'blog.csdn.net/zcw_jszs',icon:'note'},
  {label:'CNBlogs',href:'https://www.cnblogs.com/jszs0013/',value:'cnblogs.com/jszs0013',icon:'note'}
 ] as const;
