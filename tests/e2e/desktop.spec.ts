@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {test,expect} from '@playwright/test';
 test('desktop explorer, lifecycle, terminal, theme and docs',async({page})=>{
- await page.goto('/');await expect(page.getByRole('heading',{name:'Featured project'})).toBeVisible();
+ await page.goto('/');await expect(page.getByRole('heading',{name:'More to explore'})).toBeVisible();
  await page.getByRole('button',{name:'Launch Projects',exact:true}).click();await page.getByRole('textbox',{name:'Search projects'}).fill('PhysVis');await expect(page.locator('#window-explorer').getByRole('heading',{name:'PhysVis',exact:true})).toBeVisible();await expect(page.locator('#window-explorer').getByRole('heading',{name:'Personal homepage'})).toHaveCount(0);
  await page.getByRole('button',{name:'Maximize Projects'}).click();await expect(page.locator('#window-explorer')).toHaveClass(/maximized/);await page.getByRole('button',{name:'Restore Projects'}).click();await page.getByRole('button',{name:'Minimize Projects'}).click();await expect(page.locator('#window-explorer')).toBeHidden();await page.getByRole('button',{name:'Launch Projects',exact:true}).click();await expect(page.getByRole('textbox',{name:'Search projects'})).toHaveValue('PhysVis');
  await page.getByRole('button',{name:'Launch Terminal',exact:true}).click();await page.getByRole('textbox',{name:'Terminal command'}).fill('open notebook');await page.getByRole('textbox',{name:'Terminal command'}).press('Enter');await expect(page.getByRole('heading',{name:'A workspace, not a monolith'})).toBeVisible();
@@ -38,12 +38,14 @@ test('Yaru default, personal links, settings popover, persistence and launcher',
  const os=page.locator('.os');
  await expect(os).toHaveClass(/theme-light/);
  await expect(page.getByRole('heading',{name:"Hi, I'm Kerwin."})).toBeVisible();
+ await page.getByRole('button',{name:'Contact & links',exact:true}).click();
  await expect(page.getByRole('link',{name:'GitHub profile'})).toHaveAttribute('href','https://github.com/zhangjszs');
- await expect(page.getByRole('link',{name:'Personal homepage',exact:true})).toHaveAttribute('href','https://zhangjszs.github.io/');
- const lab=page.getByRole('link',{name:'Return to HUAT Win7 Lab',exact:true});
+ await expect(page.getByRole('link',{name:/^Personal homepage / })).toHaveAttribute('href','https://zhangjszs.github.io/');
+ const lab=page.getByRole('link',{name:/^Return to HUAT Win7 Lab / });
  await expect(lab).toHaveAttribute('href','https://huat-kerwin-labwork.pages.dev/');
  await expect(lab).toHaveAttribute('target','_blank');
  await expect(lab).toHaveAttribute('rel','noopener noreferrer');
+ await page.getByRole('button',{name:'Close Contacts',exact:true}).click();
  await expect(os).toHaveCSS('color','rgb(46, 46, 46)');
  await expect(page.locator('.window.focused')).toHaveCSS('background-color','rgb(250, 250, 250)');
  await expect(page.locator('.dock')).toHaveCSS('background-color','rgb(29, 29, 29)');
@@ -217,7 +219,7 @@ test('V0.3 opt-in is required even when local OS origin differs from demo',async
  await page.goto('/?open=physvis');await expect(page.locator('#window-physvis .project-preview')).toBeVisible();await expect(page.locator('iframe')).toHaveCount(0);await expect(page.getByRole('button',{name:'Try inline again'})).toHaveCount(0);expect(requests).toBe(0);
 });
 test('V0.3 project details, source-only link and searchable MDX library',async({page})=>{
- await page.goto('/');await expect(page.getByRole('heading',{name:'Background & experience'})).toBeVisible();
+ await page.goto('/');await expect(page.getByRole('heading',{name:"Hi, I'm Kerwin."})).toBeVisible();
  await page.getByRole('button',{name:'Launch Projects',exact:true}).click();
  const search=page.getByRole('textbox',{name:'Search projects'});await search.fill('ROS2-LTS-Final');
  await page.getByRole('button',{name:'Details for ROS2-LTS-Final'}).click();
@@ -236,7 +238,7 @@ test('Workbench limits its hero to two launch actions and keeps the app launcher
  await page.goto('/');
  const hero=page.locator('#window-workbench .hero-actions');
  await expect(hero.getByRole('button')).toHaveCount(2);
- await expect(hero.getByRole('button',{name:'Try an A* experiment'})).toBeVisible();
+ await expect(hero.getByRole('button',{name:'Try the driving demo'})).toBeVisible();
  await expect(page.locator('#window-workbench').getByRole('button',{name:/Open Engineering Lab/})).toBeVisible();
  await hero.getByRole('button',{name:'Browse projects'}).click();
  await expect(page.locator('#window-explorer')).toBeVisible();
@@ -277,7 +279,9 @@ for(const width of [1440,390])test('showcase links, evidence, contrast and layou
    if(name==='PhysVis')await expect(img).toBeVisible();
    if(await img.count())expect(await img.evaluate(async el=>{const i=el as HTMLImageElement;await i.decode();return i.naturalWidth>0})).toBeTruthy();
    const links=preview.locator('.project-links a');await expect(links).toHaveCount(demo?3:2);
-   await expect(links.first()).toHaveClass(/primary/);await expect(links.first()).toHaveAttribute('href',demo??introductions[name]);
+   if(name==='ROS2-LTS-Final')await expect(preview.getByRole('button',{name:'Try the driving demo'})).toHaveClass(/primary/);
+   else await expect(links.first()).toHaveClass(/primary/);
+   await expect(links.first()).toHaveAttribute('href',demo??introductions[name]);
    await expect(links.last()).toHaveAttribute('href','https://github.com/'+repo);
    await expect(preview.getByRole('link',{name:'Read project introduction'})).toHaveAttribute('href',introductions[name]);
    for(const link of await preview.locator('a[href^="https://"]').all()){await expect(link).toHaveAttribute('target','_blank');await expect(link).toHaveAttribute('rel','noopener noreferrer')}

@@ -15,6 +15,8 @@ const path=course.samples.map((p,i)=>(i?'L':'M')+point(p).map(n=>n.toFixed(2)).j
 export default function PerceptionLab({visible,openApp}:AppContext){
  const {language,t}=useLanguage(), zh=language.startsWith('zh');
  const id=useId();
+ const comparisonHintId=useId();
+ const defaultMoreControls=useRef(typeof window!=='undefined'&&window.matchMedia('(min-width: 700px)').matches);
  const root=useRef<HTMLDivElement>(null);
  const text=(ch:string,en:string)=>zh?ch:en;
  useEffect(()=>{
@@ -52,30 +54,38 @@ export default function PerceptionLab({visible,openApp}:AppContext){
      <label>{text('赛道','Course')} <select disabled data-fsac-course aria-label={text('选择赛道','Select course')} defaultValue="autocross">
       <option value="autocross">{text('高速循迹','Autocross')}</option><option value="skidpad">{text('八字环绕','Skidpad')}</option><option value="acceleration">{text('直线加速','Acceleration')}</option>
      </select></label>
-     <div className="scene-buttons" role="group" aria-label={text('演示模式','Simulation mode')}>
-      <button type="button" data-scene-mode="perception" aria-pressed="true" disabled>{text('感知','Perception')}</button>
-      <button type="button" data-scene-mode="planning" aria-pressed="false" disabled>{text('规划','Planning')}</button>
-      <button type="button" data-scene-mode="orbit" aria-pressed="false" disabled>{text('轨道','Orbit')}</button>
-     </div>
-    </div>
-    <div className="scene-buttons" data-scene-layers role="group" aria-label={text('感知显示层','Perception layers')}>
-     <button type="button" data-fsac-layer="raw" aria-pressed="false" disabled>{text('原始回波','Raw returns')}</button>
-     <button type="button" data-fsac-layer="clusters" aria-pressed="true" disabled>{text('锥桶聚类','Cone clusters')}</button>
-     <button type="button" data-fsac-layer="map" aria-pressed="false" disabled>{text('累计地图','Accumulated map')}</button>
-     <button type="button" data-fsac-follow aria-pressed="true" disabled>{text('跟车视角','Follow car')}</button>
-     <button type="button" data-fsac-reset disabled>{text('重放','Replay')}</button>
-    </div>
-    <div className="scene-toolbar">
-     <label>{text('演示速度','Speed')} <input type="range" min="0.25" max="2" step="0.25" defaultValue="1" data-scene-speed disabled/><output data-scene-speed-value>1×</output></label>
      <button type="button" data-scene-pause aria-pressed="false" disabled><span data-scene-pause-label>{text('暂停','Pause')}</span></button>
     </div>
+    <section className="scene-comparison" aria-label={t('Start with raw returns and cone clusters.')}>
+     <p className="scene-caption" id={comparisonHintId}><strong>{t('Start with raw returns and cone clusters.')}</strong>{' '}{t('Toggle the two layers on the same course to see how scattered points become cone groups.')}</p>
+     <div className="scene-buttons" role="group" aria-label={text('感知显示层','Perception layers')} aria-describedby={comparisonHintId}>
+      <button type="button" data-fsac-layer="raw" aria-pressed="false" disabled>{text('原始回波','Raw returns')}</button>
+      <button type="button" data-fsac-layer="clusters" aria-pressed="true" disabled>{text('锥桶聚类','Cone clusters')}</button>
+     </div>
+    </section>
+    <details className="scene-more" open={defaultMoreControls.current}>
+     <summary>{t('More controls')}</summary>
+     <div className="scene-advanced">
+      <div className="scene-buttons" role="group" aria-label={text('演示模式','Simulation mode')}>
+       <button type="button" data-scene-mode="perception" aria-pressed="true" disabled>{text('感知','Perception')}</button>
+       <button type="button" data-scene-mode="planning" aria-pressed="false" disabled>{text('规划','Planning')}</button>
+       <button type="button" data-scene-mode="orbit" aria-pressed="false" disabled>{text('轨道','Orbit')}</button>
+      </div>
+      <div className="scene-buttons" data-scene-layers>
+       <button type="button" data-fsac-layer="map" aria-pressed="false" disabled>{text('累计地图','Accumulated map')}</button>
+       <button type="button" data-fsac-follow aria-pressed="true" disabled>{text('跟车视角','Follow car')}</button>
+       <button type="button" data-fsac-reset disabled>{text('重放','Replay')}</button>
+      </div>
+      <label>{text('演示速度','Speed')} <input type="range" min="0.25" max="2" step="0.25" defaultValue="1" data-scene-speed disabled/><output data-scene-speed-value>1×</output></label>
+     </div>
+    </details>
     <div className="scene-counts">
      <span>{text('视域','Visible cones')} <strong data-fsac-visible>—</strong></span>
      <span>{text('累计','Mapped cones')} <strong data-fsac-known>—</strong></span>
      <span>{text('总数','Total cones')} <strong data-fsac-total>—</strong></span>
      <span>{text('局部轨迹','Local plan')} <strong data-fsac-lookahead>—</strong></span>
     </div>
-    <p className="scene-caption"><strong data-scene-kicker>01 / CONE PERCEPTION</strong> <span data-scene-caption/></p>
+    <p className="scene-caption" aria-live="polite"><strong data-scene-kicker>01 / CONE PERCEPTION</strong> <span data-scene-caption/></p>
    </div>
    <p className="scene-status" data-scene-status role="status">{text('静态赛道预览 · 左红、右蓝、停车黄','Static track preview · red left, blue right, yellow stop area')}</p>
   </div>

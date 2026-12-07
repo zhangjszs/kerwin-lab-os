@@ -58,7 +58,7 @@ try{
   await expect(page.locator('#window-workbench .app-footer')).toContainText(version);
   const hero=page.locator('#window-workbench .hero-actions');
   await expect(hero.getByRole('button')).toHaveCount(2);
-  await expect(hero.getByRole('button',{name:'Try an A* experiment',exact:true})).toBeVisible();
+  await expect(hero.getByRole('button',{name:'Try the driving demo',exact:true})).toBeVisible();
   await expect(hero.getByRole('button',{name:'Browse projects',exact:true})).toBeVisible();
   await expect(page.locator('#window-workbench').getByRole('button',{name:/Open Engineering Lab/})).toBeVisible();
   const experimentPage=await desktop.newPage();
@@ -78,13 +78,20 @@ try{
 
   const perceptionPage=await desktop.newPage();
   try{
-   const sceneURL=new URL(root);sceneURL.searchParams.set('revision',commit);sceneURL.searchParams.set('open','perception');
-   assert.ok((await perceptionPage.goto(sceneURL.href,{waitUntil:'domcontentloaded'}))?.ok());
+   assert.ok((await perceptionPage.goto(url.href,{waitUntil:'domcontentloaded'}))?.ok());
+   await perceptionPage.locator('#window-workbench').getByRole('button',{name:'Try the driving demo',exact:true}).click();
+   await expect(perceptionPage).toHaveURL(/open=perception/);
    const scene=perceptionPage.locator('#window-perception');
    await expect(scene.getByRole('heading',{name:'Driving Perception'})).toBeVisible({timeout:20000});
    await expect(scene.getByText(/not real vehicle data/)).toBeVisible();
    await expect(scene.locator('iframe')).toHaveCount(0);
    await expect(scene.locator('[data-scene-status]')).toBeVisible();
+   await scene.getByRole('button',{name:'View ROS 2 project'}).click();
+   const project=perceptionPage.locator('#window-ros2');
+   await expect(project.getByText('My contribution',{exact:true})).toBeVisible();
+   await expect(project.getByText(/They do not validate the real car/)).toBeVisible();
+   await expect(project.getByRole('link',{name:'Read project introduction'})).toHaveAttribute('href','https://zhangjszs.github.io/projects/ros2-lts-final/');
+   await expect(project.locator('.preview-activity')).not.toHaveAttribute('open','');
   }finally{await perceptionPage.close()}
 
   const portalPage=await desktop.newPage();

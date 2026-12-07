@@ -8,5 +8,5 @@ import {ProjectPreview} from '../components/ProjectPreview';
 export default function ProjectApp({app,openApp}:AppContext&{app:AppDefinition}){
  const {t}=useLanguage();
  const project=projects.find(p=>p.appId===app.id);
- return project?<>{app.id==='ros2'&&<div className="workbench"><button type="button" className="quiet" onClick={()=>openApp('perception')}>{t('Driving Perception')} ↗</button></div>}<ProjectPreview project={project} app={app}/></>:<p className="empty">{t('Project metadata is unavailable.')}</p>;
+ return project?<ProjectPreview project={project} app={app} onDemo={project.id==='ros2'?()=>openApp('perception'):undefined}/>:<p className="empty">{t('Project metadata is unavailable.')}</p>;
 }

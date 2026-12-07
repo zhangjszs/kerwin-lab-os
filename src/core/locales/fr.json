@@ -605,5 +605,15 @@
   "Close the wall gap": "Fermer le passage",
   "Same-grid search comparison": "Comparaison sur la même grille",
   "Driving Perception": "Perception pour la conduite",
-  "FSAC track and cone simulation": "Simulation de piste et de cônes FSAC"
+  "FSAC track and cone simulation": "Simulation de piste et de cônes FSAC",
+  "Try the driving demo": "Essayer la démo de conduite",
+  "I work on autonomous systems and build interactive tools to explain how they work.": "Je travaille sur les systèmes autonomes et crée des outils interactifs pour expliquer leur fonctionnement.",
+  "More to explore": "À découvrir aussi",
+  "My contribution": "Ma contribution",
+  "I helped maintain the FSAC workspace, integrate its modules and verify their behavior in simulation.": "J’ai participé à la maintenance de l’espace FSAC, à l’intégration des modules et à la vérification de leur comportement en simulation.",
+  "What was verified": "Ce qui a été vérifié",
+  "Offline closed-loop tests and fault injection check the software. They do not validate the real car, its sensors or safety hardware.": "Les essais hors ligne en boucle fermée et l’injection de pannes vérifient le logiciel, pas la voiture réelle, ses capteurs ni le matériel de sécurité.",
+  "Start with raw returns and cone clusters.": "Commencez par les retours bruts et les groupes de cônes.",
+  "Toggle the two layers on the same course to see how scattered points become cone groups.": "Alternez entre les deux calques sur le même circuit pour voir les points épars se regrouper en cônes.",
+  "More controls": "Autres commandes"
 }

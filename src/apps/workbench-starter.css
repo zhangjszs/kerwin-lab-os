@@ -1,10 +1,5 @@
-.workbench .workbench-starter-hint {
- font-size: 13px;
- line-height: 1.45;
- margin: 10px 0 0;
-}
-
-.workbench .workbench-starter .hero-actions > button {
+.workbench .workbench-starter .hero-actions > button,
+.workbench .workbench-quick-links button {
  min-height: 44px;
  min-width: 0;
  max-width: 100%;
@@ -12,8 +7,27 @@
  overflow-wrap: anywhere;
 }
 
-.workbench .workbench-starter .hero-actions > button svg {
+.workbench .workbench-starter .hero-actions > button svg,
+.workbench .workbench-quick-links button svg {
  flex: none;
+}
+
+.workbench-quick-links {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+ gap: 8px;
+}
+
+.workbench .workbench-quick-links button {
+ justify-content: space-between;
+ text-align: start;
+}
+
+.workbench-activity summary {
+ cursor: pointer;
+ min-height: 44px;
+ padding-block: 10px;
+ color: var(--muted);
 }
 
 @media (max-width: 420px) {
@@ -23,7 +37,7 @@
  .mobile .workbench .workbench-starter .profile-mark {
   display: none;
  }
- .mobile .workbench .workbench-starter .hero-copy > p:not(.workbench-starter-hint) {
+ .mobile .workbench .workbench-starter .hero-copy > p {
   margin-bottom: 14px;
  }
 }

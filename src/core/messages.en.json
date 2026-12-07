@@ -605,5 +605,15 @@
   "Close the wall gap",
   "Same-grid search comparison",
   "Driving Perception",
-  "FSAC track and cone simulation"
+  "FSAC track and cone simulation",
+  "Try the driving demo",
+  "I work on autonomous systems and build interactive tools to explain how they work.",
+  "More to explore",
+  "My contribution",
+  "I helped maintain the FSAC workspace, integrate its modules and verify their behavior in simulation.",
+  "What was verified",
+  "Offline closed-loop tests and fault injection check the software. They do not validate the real car, its sensors or safety hardware.",
+  "Start with raw returns and cone clusters.",
+  "Toggle the two layers on the same course to see how scattered points become cone groups.",
+  "More controls"
 ]

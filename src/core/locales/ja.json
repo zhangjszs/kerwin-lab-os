@@ -605,5 +605,15 @@
   "Close the wall gap": "壁のすき間をふさぐ",
   "Same-grid search comparison": "同じグリッドでの探索比較",
   "Driving Perception": "自動運転の認識デモ",
-  "FSAC track and cone simulation": "FSAC コースとコーンのシミュレーション"
+  "FSAC track and cone simulation": "FSAC コースとコーンのシミュレーション",
+  "Try the driving demo": "自動運転デモを試す",
+  "I work on autonomous systems and build interactive tools to explain how they work.": "自動運転システムに取り組み、仕組みを伝えるインタラクティブなツールを作っています。",
+  "More to explore": "ほかの実験と資料",
+  "My contribution": "私の担当",
+  "I helped maintain the FSAC workspace, integrate its modules and verify their behavior in simulation.": "FSAC ワークスペースの保守、モジュール統合、シミュレーションでの動作検証に参加しました。",
+  "What was verified": "検証範囲",
+  "Offline closed-loop tests and fault injection check the software. They do not validate the real car, its sensors or safety hardware.": "オフラインの閉ループ試験と故障注入でソフトウェアを確認します。実車、センサー、安全機器の検証ではありません。",
+  "Start with raw returns and cone clusters.": "まず生の反射点とコーンのクラスタを見比べます。",
+  "Toggle the two layers on the same course to see how scattered points become cone groups.": "同じコースで二つのレイヤーを切り替え、散らばった点がコーンの集まりになる様子を確認できます。",
+  "More controls": "その他の操作"
 }

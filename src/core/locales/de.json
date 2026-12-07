@@ -605,5 +605,15 @@
   "Close the wall gap": "Lücke in der Wand schließen",
   "Same-grid search comparison": "Suchvergleich auf demselben Raster",
   "Driving Perception": "Fahrzeugwahrnehmung",
-  "FSAC track and cone simulation": "FSAC-Strecken- und Hütchensimulation"
+  "FSAC track and cone simulation": "FSAC-Strecken- und Hütchensimulation",
+  "Try the driving demo": "Fahrdemo ausprobieren",
+  "I work on autonomous systems and build interactive tools to explain how they work.": "Ich arbeite an autonomen Systemen und erkläre ihre Funktionsweise mit interaktiven Werkzeugen.",
+  "More to explore": "Mehr entdecken",
+  "My contribution": "Mein Beitrag",
+  "I helped maintain the FSAC workspace, integrate its modules and verify their behavior in simulation.": "Ich habe den FSAC-Workspace mitbetreut, Module integriert und ihr Verhalten in der Simulation geprüft.",
+  "What was verified": "Was geprüft wurde",
+  "Offline closed-loop tests and fault injection check the software. They do not validate the real car, its sensors or safety hardware.": "Offline-Tests im geschlossenen Regelkreis und Fehlerinjektion prüfen die Software. Sie validieren weder das Fahrzeug noch Sensoren oder Sicherheitshardware.",
+  "Start with raw returns and cone clusters.": "Beginne mit Rohreflexionen und Kegelclustern.",
+  "Toggle the two layers on the same course to see how scattered points become cone groups.": "Wechsle auf derselben Strecke zwischen den Ebenen und sieh, wie aus verstreuten Punkten Kegelgruppen werden.",
+  "More controls": "Weitere Steuerung"
 }

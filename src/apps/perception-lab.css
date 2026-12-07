@@ -22,3 +22,15 @@
 .perception-lab .scene-counts span { padding-inline-end:.45rem; }
 .perception-lab .scene-caption, .perception-lab .scene-status { margin:0; line-height:1.45; font-size:.825rem; color:#c1cebc; }
 .perception-lab .scene-status { padding:.65rem .75rem; }
+
+.perception-lab .scene-comparison { display:grid; gap:.4rem; }
+.perception-lab .scene-comparison strong { color:#edf1e5; }
+.perception-lab :is([data-mode='planning'],[data-mode='orbit']) .scene-comparison { display:none; }
+.perception-lab .scene-more { border-block:1px solid #38402f; }
+.perception-lab .scene-more summary { width:max-content; max-width:100%; padding-block:.45rem; cursor:pointer; color:#edf1e5; }
+.perception-lab .scene-controls :is(button,select,input,summary):focus-visible { outline:2px solid #ceff56; outline-offset:2px; }
+.perception-lab .scene-advanced { display:grid; gap:.5rem; padding-block-end:.65rem; }
+@media (max-width:699px) {
+ .perception-lab .scene-controls :is(button,select,summary) { min-height:44px; }
+ .perception-lab .scene-more summary { padding-block:.65rem; }
+}

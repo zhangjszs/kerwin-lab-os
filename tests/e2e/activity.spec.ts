@@ -45,7 +45,7 @@ test('deployment links are public GitHub pages, partial results are labeled and 
  await expect(journey.getByRole('link',{name:'GitHub deployment status · Success'})).toHaveAttribute('href','https://github.com/'+repo+'/deployments');
 });
 
-test('Workbench delays the public snapshot until activity is in view and reuses the result',async({page})=>{
+test('Workbench requests the public snapshot only after opening activity and reuses the result',async({page})=>{
  await page.setViewportSize({width:390,height:644});
  const snapshotRequests:string[]=[];
  await page.route('**/github-snapshot.json',route=>{
@@ -54,11 +54,11 @@ test('Workbench delays the public snapshot until activity is in view and reuses 
  });
  await page.goto('/');
  await expect(page.getByRole('heading',{name:"Hi, I'm Kerwin."})).toBeVisible();
+ const activity=page.locator('.workbench-activity');
  const section=page.getByRole('region',{name:'Recent activity'});
- await expect(section).not.toBeInViewport();
- await expect(section).toHaveAttribute('aria-busy','false');
+ await expect(activity).not.toHaveAttribute('open','');
  expect(snapshotRequests).toHaveLength(0);
- await section.scrollIntoViewIfNeeded();
+ await activity.locator('summary').click();
  await expect(section.getByRole('link',{name:'Release v1.0.0'})).toBeVisible();
  await expect(section).toHaveAttribute('aria-busy','false');
  expect(snapshotRequests).toHaveLength(1);
@@ -69,9 +69,10 @@ test('Workbench delays the public snapshot until activity is in view and reuses 
  expect(snapshotRequests).toHaveLength(1);
 });
 
-test('Workbench activity has an eager fallback when viewport observation is unavailable',async({page})=>{
+test('Workbench activity is accessible without viewport observation',async({page})=>{
  await page.addInitScript(()=>{Reflect.deleteProperty(window,'IntersectionObserver')});
  await page.route('**/github-snapshot.json',route=>route.fulfill({json:data}));
  await page.goto('/');
+ await page.locator('.workbench-activity summary').click();
  await expect(page.getByRole('region',{name:'Recent activity'}).getByRole('link',{name:'Release v1.0.0'})).toBeVisible();
 });

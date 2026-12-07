@@ -605,5 +605,15 @@
   "Close the wall gap": "Закрыть проход в стене",
   "Same-grid search comparison": "Сравнение поиска на одной сетке",
   "Driving Perception": "Восприятие для автовождения",
-  "FSAC track and cone simulation": "Моделирование трассы и конусов FSAC"
+  "FSAC track and cone simulation": "Моделирование трассы и конусов FSAC",
+  "Try the driving demo": "Попробовать демо вождения",
+  "I work on autonomous systems and build interactive tools to explain how they work.": "Я работаю над автономными системами и создаю интерактивные инструменты, чтобы объяснить их работу.",
+  "More to explore": "Что ещё посмотреть",
+  "My contribution": "Мой вклад",
+  "I helped maintain the FSAC workspace, integrate its modules and verify their behavior in simulation.": "Я участвовал в поддержке рабочей среды FSAC, интеграции модулей и проверке их поведения в симуляции.",
+  "What was verified": "Что проверено",
+  "Offline closed-loop tests and fault injection check the software. They do not validate the real car, its sensors or safety hardware.": "Офлайн-тесты замкнутого контура и внесение отказов проверяют ПО, но не реальный автомобиль, его датчики или оборудование безопасности.",
+  "Start with raw returns and cone clusters.": "Начните с сырых отражений и кластеров конусов.",
+  "Toggle the two layers on the same course to see how scattered points become cone groups.": "Переключайте слои на одной трассе и смотрите, как разрозненные точки объединяются в группы конусов.",
+  "More controls": "Другие настройки"
 }

@@ -13,7 +13,7 @@ for(const width of [1440,390])test('saved hidden native apps defer initial impor
   localStorage.setItem('lab-os-layout-v1',JSON.stringify({version:1,workspace:0,active:'workbench',windows}));
  });
  await page.goto('/',{waitUntil:'networkidle'});
- await expect(page.getByRole('heading',{name:'Featured project'})).toBeVisible();
+ await expect(page.getByRole('heading',{name:'More to explore'})).toBeVisible();
  await expect(page.locator('#window-terminal')).toHaveAttribute('data-workspace','2');
  expect(assets).toEqual([]);
 
