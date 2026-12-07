@@ -615,5 +615,8 @@
   "Offline closed-loop tests and fault injection check the software. They do not validate the real car, its sensors or safety hardware.": "Las pruebas de lazo cerrado sin conexión y la inyección de fallos comprueban el software, no el vehículo real, sus sensores ni el hardware de seguridad.",
   "Start with raw returns and cone clusters.": "Empieza por los retornos brutos y los grupos de conos.",
   "Toggle the two layers on the same course to see how scattered points become cone groups.": "Alterna las dos capas en el mismo circuito para ver cómo los puntos dispersos forman grupos de conos.",
-  "More controls": "Más controles"
+  "More controls": "Más controles",
+  "Road & planning": "Pista y planificación",
+  "Vehicle-frame point cloud": "Nube de puntos en coordenadas del vehículo",
+  "Simulated returns": "Retornos simulados"
 }

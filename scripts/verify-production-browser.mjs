@@ -86,6 +86,11 @@ try{
    await expect(scene.getByText(/not real vehicle data/)).toBeVisible();
    await expect(scene.locator('iframe')).toHaveCount(0);
    await expect(scene.locator('[data-scene-status]')).toBeVisible();
+   await expect(scene.locator('[data-scene-scan]')).toHaveAttribute('role','img');
+   if(await scene.locator('[data-perception-scene]').getAttribute('data-state')==='ready'){
+    await expect(scene.getByRole('img',{name:/Vehicle-frame point cloud/})).toBeVisible();
+    await expect(scene.locator('[data-scene-scan]')).toHaveAttribute('data-scan-samples',/^[1-9][0-9]{2,}$/);
+   }
    await scene.getByRole('button',{name:'View ROS 2 project'}).click();
    const project=perceptionPage.locator('#window-ros2');
    await expect(project.getByText('My contribution',{exact:true})).toBeVisible();

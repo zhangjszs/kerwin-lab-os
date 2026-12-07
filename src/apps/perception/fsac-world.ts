@@ -1,6 +1,7 @@
 import type * as Three from 'three';
 import { createFsacCourse, type CourseId, type ConeLandmark } from './fsac-track';
 import { createFsacModel, type PerceptionFrame } from './fsac-model';
+import type { ScanFrame } from './point-cloud-view';
 
 type Layer = 'raw' | 'clusters' | 'map';
 type Mode = 'perception' | 'planning' | 'orbit';
@@ -10,7 +11,8 @@ export function createFsacWorld(
 	THREE: typeof import('three'),
 	scene: Three.Scene,
 	compact: boolean,
-	root: HTMLElement
+	root: HTMLElement,
+	onScan: (frame: ScanFrame) => void
 ) {
 	const world = new THREE.Group();
 	scene.add(world);
@@ -331,7 +333,7 @@ export function createFsacWorld(
 			colors.setXYZ(count, r, g, b);
 			count++;
 		};
-		if (layer === 'raw') {
+		{
 			for (let a = 0; a < 45; a++)
 				for (let r = 1; r < 18; r++) {
 					const angle = (a / 44 - 0.5) * frame.halfFov * 2,
@@ -348,6 +350,7 @@ export function createFsacWorld(
 					);
 				}
 		}
+		const groundCount = count;
 		for (const cone of frame.visible) {
 			const distance = Math.hypot(cone.x - pose.x, cone.z - pose.z);
 			const returns = Math.max(8, Math.round((compact ? 36 : 65) * (1 - (distance / frame.range) * 0.7)));
@@ -360,7 +363,9 @@ export function createFsacWorld(
 		}
 		pos.needsUpdate = true;
 		colors.needsUpdate = true;
-		pointsGeometry.setDrawRange(0, count);
+		const start = layer === 'raw' ? 0 : groundCount;
+		pointsGeometry.setDrawRange(start, count - start);
+		onScan({positions: pos.array as Float32Array, count, groundCount, pose, observation: frame});
 		cloud.visible = mode === 'perception' && layer !== 'map';
 		planGroup.visible = mode === 'planning';
 		const pairPoints = frame.pairs.flatMap((pair) => [

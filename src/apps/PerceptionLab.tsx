@@ -16,6 +16,7 @@ export default function PerceptionLab({visible,openApp}:AppContext){
  const {language,t}=useLanguage(), zh=language.startsWith('zh');
  const id=useId();
  const comparisonHintId=useId();
+ const scanTitleId=useId();
  const defaultMoreControls=useRef(typeof window!=='undefined'&&window.matchMedia('(min-width: 700px)').matches);
  const root=useRef<HTMLDivElement>(null);
  const text=(ch:string,en:string)=>zh?ch:en;
@@ -48,7 +49,12 @@ export default function PerceptionLab({visible,openApp}:AppContext){
     <canvas className="scene-canvas" aria-hidden="true"/>
     <div className="scene-interaction" data-scene-interaction tabIndex={-1} role="group" aria-label={text('拖动或按方向键旋转视角，按 R 重置','Drag or use arrows to rotate; press R to reset')}/>
     <div className="scene-detection-labels" data-fsac-labels aria-hidden="true"/>
+    <span className="scene-pane-title" aria-hidden="true">{t('Road & planning')}</span>
    </div>
+   <figure className="scene-scan-pane">
+    <canvas data-scene-scan role="img" aria-labelledby={scanTitleId}/>
+    <figcaption className="scene-pane-title" id={scanTitleId}>{t('Vehicle-frame point cloud')} <small>· {t('Simulated returns')}</small></figcaption>
+   </figure>
    <div className="scene-controls">
     <div className="scene-toolbar">
      <label>{text('赛道','Course')} <select disabled data-fsac-course aria-label={text('选择赛道','Select course')} defaultValue="autocross">

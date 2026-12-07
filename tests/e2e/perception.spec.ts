@@ -47,6 +47,7 @@ test('mobile without WebGL falls back to the programmatic static track',async({p
  const app=page.locator('#window-perception');
  await expect(app.getByRole('img',{name:'Procedural track overview'})).toBeVisible();
  await expect(app.getByRole('status')).toContainText('WebGL is unavailable');
+ await expect(app.locator('[data-scene-scan]')).toBeHidden();
  await expect(app.locator('iframe')).toHaveCount(0);
  expect(await app.evaluate(e=>e.scrollWidth)).toBeLessThanOrEqual(321);
 });
@@ -87,4 +88,35 @@ test('new visitor follows Workbench to the driving demo and ROS 2 evidence on a 
  await project.getByRole('button',{name:'Try the driving demo',exact:true}).click();
  await expect(scene).toBeVisible();
  await expect(scene).toHaveAttribute('data-mode','planning');
+});
+
+test('paired road and point cloud use the same observation and resize without a blank column',async({page})=>{
+ await page.goto('/?open=perception');
+ const app=page.locator('#window-perception');
+ const scene=app.locator('[data-perception-scene]');
+ const scan=app.locator('[data-scene-scan]');
+ const road=app.locator('.scene-viewport');
+ await expect(scene).toHaveAttribute('data-state','ready',{timeout:20000});
+ await expect(scan).toHaveAttribute('data-scan-samples',/^[1-9]\d{2,}$/);
+ await expect(app.getByRole('img',{name:/Vehicle-frame point cloud/})).toBeVisible();
+ expect((await scan.boundingBox())!.x).toBeGreaterThanOrEqual((await road.boundingBox())!.x+(await road.boundingBox())!.width-1);
+ await app.getByRole('button',{name:'Pause 3D simulation'}).click();
+ const serial=await scan.getAttribute('data-scan-frame');
+ await page.waitForTimeout(275);
+ await expect(scan).toHaveAttribute('data-scan-frame',serial!);
+ const initial=await scan.evaluate(el=>(el as HTMLCanvasElement).toDataURL());
+ await app.getByRole('combobox',{name:'Select course'}).selectOption('skidpad');
+ expect(await scan.getAttribute('data-scan-frame')).not.toBe(serial);
+ expect(await scan.evaluate(el=>(el as HTMLCanvasElement).toDataURL())).not.toBe(initial);
+ await app.getByRole('button',{name:'Planning',exact:true}).click();
+ await expect(scene).toHaveAttribute('data-mode','planning');
+ await expect(scan).toBeVisible();
+ await app.getByRole('button',{name:'Orbit',exact:true}).click();
+ await expect(scan).toBeHidden();
+ expect(Math.abs((await scene.boundingBox())!.width-(await road.boundingBox())!.width)).toBeLessThanOrEqual(1);
+ await app.getByRole('button',{name:'Perception',exact:true}).click();
+ await expect(scan).toBeVisible();
+ await page.setViewportSize({width:320,height:690});
+ expect((await scan.boundingBox())!.y).toBeGreaterThan((await road.boundingBox())!.y);
+ expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
 });

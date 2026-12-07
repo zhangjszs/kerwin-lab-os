@@ -615,5 +615,8 @@
   "Offline closed-loop tests and fault injection check the software. They do not validate the real car, its sensors or safety hardware.": "离线闭环测试和故障注入验证的是软件行为，不代表实车、传感器或安全硬件通过验收。",
   "Start with raw returns and cone clusters.": "先看原始回波和锥桶聚类。",
   "Toggle the two layers on the same course to see how scattered points become cone groups.": "在同一条赛道切换两种图层，看看散点如何归并成锥桶簇。",
-  "More controls": "更多控件"
+  "More controls": "更多控件",
+  "Road & planning": "道路与规划",
+  "Vehicle-frame point cloud": "车载点云俯视图",
+  "Simulated returns": "模拟回波"
 }

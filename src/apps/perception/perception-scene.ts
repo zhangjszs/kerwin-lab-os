@@ -1,6 +1,7 @@
 import type * as Three from 'three';
 import { createFsacWorld } from './fsac-world';
 import type { CourseId } from './fsac-track';
+import { createPointCloudView } from './point-cloud-view';
 
 type SceneMode = 'perception' | 'planning' | 'orbit';
 
@@ -13,6 +14,7 @@ const captions: Record<SceneMode, [string, string, string]> = {
 export async function initScene(root: HTMLElement, signal: AbortSignal, label: (zh: string, en: string) => string) {
 	const canvas = root.querySelector<HTMLCanvasElement>('.scene-canvas');
 	const viewport = root.querySelector<HTMLElement>('.scene-viewport');
+	const scanCanvas = root.querySelector<HTMLCanvasElement>('[data-scene-scan]');
 	const pauseButton = root.querySelector<HTMLButtonElement>('[data-scene-pause]');
 	const pauseLabel = root.querySelector<HTMLElement>('[data-scene-pause-label]');
 	const status = root.querySelector<HTMLElement>('[data-scene-status]');
@@ -91,7 +93,8 @@ export async function initScene(root: HTMLElement, signal: AbortSignal, label: (
 		light.position.set(6, 12, 8);
 		scene.add(light);
 
-		const fsac = createFsacWorld(THREE, scene, compact, root);
+		const scan = scanCanvas ? createPointCloudView(scanCanvas) : undefined;
+		const fsac = createFsacWorld(THREE, scene, compact, root, frame => scan?.update(frame));
 		let followCamera = true;
 		const viewButton = root.querySelector<HTMLButtonElement>('[data-fsac-follow]');
 		if (viewButton) {
@@ -254,10 +257,12 @@ export async function initScene(root: HTMLElement, signal: AbortSignal, label: (
 			camera.updateProjectionMatrix();
 			renderOnce?.();
 		};
-		const resizeObserver = new ResizeObserver(resize);
+		const resizeObserver = new ResizeObserver(() => { resize(); scan?.redraw(); });
 		resizeObserver.observe(viewport);
-		resize();
+		if (scanCanvas) resizeObserver.observe(scanCanvas);
 		root.dataset.state = 'ready';
+		resize();
+		scan?.redraw();
 		setControlsAvailable(true);
 		const updateStatus = () => {
 			pauseButton.setAttribute('aria-pressed', String(paused));
@@ -375,7 +380,7 @@ export async function initScene(root: HTMLElement, signal: AbortSignal, label: (
 		);
 		intersectionObserver.observe(root);
 		document.addEventListener('visibilitychange', schedule, { signal: controls.signal });
-		root.addEventListener('lab-visibility', () => { resize(); schedule(); }, { signal: controls.signal });
+		root.addEventListener('lab-visibility', () => { resize(); scan?.redraw(); schedule(); }, { signal: controls.signal });
 		motionQuery.addEventListener(
 			'change',
 			() => {

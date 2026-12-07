@@ -615,5 +615,8 @@
   "Offline closed-loop tests and fault injection check the software. They do not validate the real car, its sensors or safety hardware.",
   "Start with raw returns and cone clusters.",
   "Toggle the two layers on the same course to see how scattered points become cone groups.",
-  "More controls"
+  "More controls",
+  "Road & planning",
+  "Vehicle-frame point cloud",
+  "Simulated returns"
 ]

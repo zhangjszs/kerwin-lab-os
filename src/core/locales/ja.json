@@ -615,5 +615,8 @@
   "Offline closed-loop tests and fault injection check the software. They do not validate the real car, its sensors or safety hardware.": "オフラインの閉ループ試験と故障注入でソフトウェアを確認します。実車、センサー、安全機器の検証ではありません。",
   "Start with raw returns and cone clusters.": "まず生の反射点とコーンのクラスタを見比べます。",
   "Toggle the two layers on the same course to see how scattered points become cone groups.": "同じコースで二つのレイヤーを切り替え、散らばった点がコーンの集まりになる様子を確認できます。",
-  "More controls": "その他の操作"
+  "More controls": "その他の操作",
+  "Road & planning": "道路と経路計画",
+  "Vehicle-frame point cloud": "車両座標の点群俯瞰図",
+  "Simulated returns": "模擬反射点"
 }

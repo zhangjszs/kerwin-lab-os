@@ -615,5 +615,8 @@
   "Offline closed-loop tests and fault injection check the software. They do not validate the real car, its sensors or safety hardware.": "오프라인 폐루프 시험과 결함 주입은 소프트웨어를 점검합니다. 실제 차량, 센서, 안전 하드웨어의 검증을 뜻하지 않습니다.",
   "Start with raw returns and cone clusters.": "먼저 원시 반사점과 콘 군집을 비교하세요.",
   "Toggle the two layers on the same course to see how scattered points become cone groups.": "같은 코스에서 두 레이어를 바꿔 보며 흩어진 점들이 콘 군집이 되는 과정을 확인하세요.",
-  "More controls": "추가 조작"
+  "More controls": "추가 조작",
+  "Road & planning": "도로 및 경로 계획",
+  "Vehicle-frame point cloud": "차량 좌표계 점군 평면도",
+  "Simulated returns": "모의 반사점"
 }
