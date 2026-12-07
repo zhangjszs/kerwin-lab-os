@@ -603,5 +603,7 @@
   "Compare A* and uniform-cost search": "Сравнить A* и поиск по стоимости",
   "Reopen the wall gap": "Снова открыть проход",
   "Close the wall gap": "Закрыть проход в стене",
-  "Same-grid search comparison": "Сравнение поиска на одной сетке"
+  "Same-grid search comparison": "Сравнение поиска на одной сетке",
+  "Driving Perception": "Восприятие для автовождения",
+  "FSAC track and cone simulation": "Моделирование трассы и конусов FSAC"
 }

@@ -603,5 +603,7 @@
   "Compare A* and uniform-cost search": "A*와 균일 비용 탐색 비교",
   "Reopen the wall gap": "벽의 틈 다시 열기",
   "Close the wall gap": "벽의 틈 막기",
-  "Same-grid search comparison": "같은 격자에서 탐색 비교"
+  "Same-grid search comparison": "같은 격자에서 탐색 비교",
+  "Driving Perception": "자율주행 인지 데모",
+  "FSAC track and cone simulation": "FSAC 트랙과 콘 시뮬레이션"
 }

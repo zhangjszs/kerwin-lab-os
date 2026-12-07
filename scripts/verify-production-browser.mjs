@@ -76,6 +76,17 @@ try{
    await expect(experiment.locator('[data-metric="path"]')).toHaveText('13');
   }finally{await experimentPage.close()}
 
+  const perceptionPage=await desktop.newPage();
+  try{
+   const sceneURL=new URL(root);sceneURL.searchParams.set('revision',commit);sceneURL.searchParams.set('open','perception');
+   assert.ok((await perceptionPage.goto(sceneURL.href,{waitUntil:'domcontentloaded'}))?.ok());
+   const scene=perceptionPage.locator('#window-perception');
+   await expect(scene.getByRole('heading',{name:'Driving Perception'})).toBeVisible({timeout:20000});
+   await expect(scene.getByText(/not real vehicle data/)).toBeVisible();
+   await expect(scene.locator('iframe')).toHaveCount(0);
+   await expect(scene.locator('[data-scene-status]')).toBeVisible();
+  }finally{await perceptionPage.close()}
+
   const portalPage=await desktop.newPage();
   try{
    const portalURL=new URL(root);portalURL.searchParams.set('revision',commit);portalURL.searchParams.set('open','huatlab');

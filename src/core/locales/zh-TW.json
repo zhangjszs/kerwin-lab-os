@@ -603,5 +603,7 @@
   "Compare A* and uniform-cost search": "比較 A* 與一致代價搜尋",
   "Reopen the wall gap": "重新打開缺口",
   "Close the wall gap": "封住缺口",
-  "Same-grid search comparison": "同一網格的搜尋比較"
+  "Same-grid search comparison": "同一網格的搜尋比較",
+  "Driving Perception": "智慧駕駛感知示範",
+  "FSAC track and cone simulation": "FSAC 賽道與交通錐模擬"
 }

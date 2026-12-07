@@ -603,5 +603,7 @@
   "Compare A* and uniform-cost search": "A* und Kostensuche vergleichen",
   "Reopen the wall gap": "Lücke wieder öffnen",
   "Close the wall gap": "Lücke in der Wand schließen",
-  "Same-grid search comparison": "Suchvergleich auf demselben Raster"
+  "Same-grid search comparison": "Suchvergleich auf demselben Raster",
+  "Driving Perception": "Fahrzeugwahrnehmung",
+  "FSAC track and cone simulation": "FSAC-Strecken- und Hütchensimulation"
 }

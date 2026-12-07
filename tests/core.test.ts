@@ -15,7 +15,8 @@ import {decodeLayout,encodeLayout} from '../src/core/layout';
 import {createWorkspaceSearch,searchWorkspace} from '../src/core/search';
 import {apps,projects} from '../src/registry/apps';
 test('search supports IDs, names, tags and project metadata',()=>{
- assert.equal(searchWorkspace('',apps,projects).apps.length,29);
+ assert.equal(searchWorkspace('',apps,projects).apps.length,apps.length);
+ assert.equal(searchWorkspace('driving perception',apps,projects).apps[0].id,'perception');
  assert.equal(searchWorkspace('',apps,projects).projects.length,0);
  assert.equal(searchWorkspace('physvis',apps,projects).apps[0].id,'physvis');
  assert.equal(searchWorkspace('three.js',apps,projects).projects[0].id,'physvis');

@@ -603,5 +603,7 @@
   "Compare A* and uniform-cost search",
   "Reopen the wall gap",
   "Close the wall gap",
-  "Same-grid search comparison"
+  "Same-grid search comparison",
+  "Driving Perception",
+  "FSAC track and cone simulation"
 ]

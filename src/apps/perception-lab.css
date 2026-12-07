@@ -1,0 +1,24 @@
+.perception-lab { padding: clamp(.7rem, 2vw, 1.35rem); display: grid; gap: 1rem; }
+.perception-intro { display:flex; align-items:flex-start; justify-content:space-between; gap:.6rem 1rem; flex-wrap:wrap; }
+.perception-intro h1 { margin: 0 0 .35rem; font-size:clamp(1.25rem, 3.5vw, 2rem); }
+.perception-intro p { margin:0; line-height:1.5; }
+.perception-lab .perception-scene { background:#10120f; color:#edf1e5; border-radius:10px; overflow:hidden; min-width:0; }
+.perception-lab .scene-viewport { position:relative; aspect-ratio: 16 / 9; min-height: 185px; max-height: min(425px, 42svh); isolation:isolate; }
+.perception-lab :is(.scene-fallback,.scene-canvas,.scene-interaction,.scene-detection-labels) { position:absolute; inset:0; width:100%; height:100%; }
+.perception-lab .scene-interaction { cursor:grab; touch-action:pan-y; }
+.perception-lab .scene-interaction:focus-visible { outline:2px solid #ceff56; outline-offset:-4px; }
+.perception-lab .scene-detection-labels { pointer-events:none; overflow:hidden; }
+.perception-lab .scene-detection-labels span { position:absolute; font:700 10px monospace; color:#ceff56; }
+.perception-lab [data-state='ready'] .scene-fallback,
+.perception-lab [data-state='static'] :is(.scene-canvas,.scene-interaction,.scene-controls,.scene-detection-labels) { display:none; }
+.perception-lab .scene-controls { display:grid; gap:.5rem; padding:.75rem; border-top:1px solid #38402f; }
+.perception-lab :is(.scene-toolbar,.scene-buttons,.scene-counts) { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; }
+.perception-lab .scene-toolbar { justify-content:space-between; }
+.perception-lab .scene-controls label { display:inline-flex; flex-wrap:wrap; align-items:center; gap:.45rem; }
+.perception-lab .scene-controls input { accent-color:#ceff56; width:clamp(5rem,20vw,9rem); }
+.perception-lab .scene-controls :is(button,select) { background:#202a1b; color:inherit; padding:.42rem .6rem; border:1px solid #505948; border-radius:5px; min-height:38px; }
+.perception-lab .scene-controls [aria-pressed='true'] { border-color:#ceff56; color:#ceff56; }
+.perception-lab [data-mode='orbit'] :is([data-scene-layers],.scene-counts) { display:none; }
+.perception-lab .scene-counts span { padding-inline-end:.45rem; }
+.perception-lab .scene-caption, .perception-lab .scene-status { margin:0; line-height:1.45; font-size:.825rem; color:#c1cebc; }
+.perception-lab .scene-status { padding:.65rem .75rem; }
