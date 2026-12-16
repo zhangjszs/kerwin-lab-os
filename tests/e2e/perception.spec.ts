@@ -59,7 +59,9 @@ test('new visitor follows Workbench to the driving demo and ROS 2 evidence on a 
  page.on('request',r=>{if(r.url().endsWith('/github-snapshot.json'))snapshots.push(r.url())});
  await page.goto('/');
  const workbench=page.locator('#window-workbench');
- const start=workbench.getByRole('button',{name:'Try the driving demo',exact:true});
+ const start=workbench.locator('.workbench-quick-links').getByRole('button',{name:'Try the driving demo',exact:true});
+ await expect(workbench.locator('.hero-actions').getByRole('button',{name:'Open Engineering Lab',exact:true})).toBeInViewport();
+ await start.scrollIntoViewIfNeeded();
  await expect(start).toBeInViewport();
  await start.click();
  await expect(page).toHaveURL(/open=perception/);

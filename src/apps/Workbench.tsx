@@ -19,16 +19,16 @@ export default function Workbench({openApp,openContent}:AppContext){
    <h1>{t("Hi, I'm Kerwin.")}</h1>
    <p>{t('I work on autonomous systems and build interactive tools to explain how they work.')}</p>
    <div className="hero-actions">
-    <button className="primary" onClick={()=>openApp('perception')}>{t('Try the driving demo')} <Icon name="arrow" size={17}/></button>
+    <button className="primary" onClick={()=>openApp('engineeringlab')}>{t('Open Engineering Lab')} <Icon name="arrow" size={17}/></button>
     <button className="quiet" onClick={()=>openApp('explorer')}>{t('Browse projects')}</button>
    </div>
   </div><div className="profile-mark" aria-hidden="true"><span>K</span></div></section>
   <section className="work-section workbench-paths" aria-labelledby="workbench-paths-title">
    <div className="section-title"><h2 id="workbench-paths-title">{t('More to explore')}</h2></div>
    <div className="workbench-quick-links">
+    <button className="quiet" onClick={()=>openApp('perception')}>{t('Try the driving demo')} <Icon name="arrow" size={15}/></button>
     <button className="quiet" onClick={()=>openContent('playground','astar')}>{t('Try an A* experiment')} <Icon name="arrow" size={15}/></button>
     <button className="quiet" onClick={()=>openApp('physvis')}>PhysVis <Icon name="arrow" size={15}/></button>
-    <button className="quiet" onClick={()=>openApp('engineeringlab')}>{t('Open Engineering Lab')} <Icon name="arrow" size={15}/></button>
     <button className="quiet" onClick={()=>openApp('huatlab')}>{t('HUAT Labwork')} · {t('Win7 course archive')} <Icon name="arrow" size={15}/></button>
    </div>
   </section>

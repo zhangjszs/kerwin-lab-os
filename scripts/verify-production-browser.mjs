@@ -58,9 +58,9 @@ try{
   await expect(page.locator('#window-workbench .app-footer')).toContainText(version);
   const hero=page.locator('#window-workbench .hero-actions');
   await expect(hero.getByRole('button')).toHaveCount(2);
-  await expect(hero.getByRole('button',{name:'Try the driving demo',exact:true})).toBeVisible();
+  await expect(hero.getByRole('button',{name:'Open Engineering Lab',exact:true})).toBeVisible();
   await expect(hero.getByRole('button',{name:'Browse projects',exact:true})).toBeVisible();
-  await expect(page.locator('#window-workbench').getByRole('button',{name:/Open Engineering Lab/})).toBeVisible();
+  await expect(page.locator('#window-workbench').locator('.workbench-quick-links').getByRole('button',{name:'Try the driving demo',exact:true})).toBeVisible();
   const experimentPage=await desktop.newPage();
   try{
    assert.ok((await experimentPage.goto(url.href,{waitUntil:'domcontentloaded'}))?.ok());
