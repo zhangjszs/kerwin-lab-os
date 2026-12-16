@@ -62,8 +62,13 @@ export default function PerceptionLab({visible,openApp}:AppContext){
      </select></label>
      <button type="button" data-scene-pause aria-pressed="false" disabled><span data-scene-pause-label>{text('暂停','Pause')}</span></button>
     </div>
+    <div className="scene-buttons" role="group" aria-label={t('Simulation frame comparison')}>
+     <button type="button" data-scene-step disabled>{t('Next observation frame')}</button>
+     <output data-scene-observation aria-live="off" aria-label={t('Observation time')}>—</output>
+    </div>
     <section className="scene-comparison" aria-label={t('Start with raw returns and cone clusters.')}>
      <p className="scene-caption" id={comparisonHintId}><strong>{t('Start with raw returns and cone clusters.')}</strong>{' '}{t('Toggle the two layers on the same course to see how scattered points become cone groups.')}</p>
+     <p className="scene-caption">{t('Pause to compare raw returns, cone clusters and planning at the same instant. Each step advances the simulation by 0.125 s.')}</p>
      <div className="scene-buttons" role="group" aria-label={text('感知显示层','Perception layers')} aria-describedby={comparisonHintId}>
       <button type="button" data-fsac-layer="raw" aria-pressed="false" disabled>{text('原始回波','Raw returns')}</button>
       <button type="button" data-fsac-layer="clusters" aria-pressed="true" disabled>{text('锥桶聚类','Cone clusters')}</button>

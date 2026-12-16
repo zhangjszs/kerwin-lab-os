@@ -605,6 +605,10 @@
   "Close the wall gap": "벽의 틈 막기",
   "Same-grid search comparison": "같은 격자에서 탐색 비교",
   "Driving Perception": "자율주행 인지 데모",
+  "Simulation frame comparison": "시뮬레이션 프레임 비교",
+  "Next observation frame": "다음 관측 프레임",
+  "Observation time": "관측 시각",
+  "Pause to compare raw returns, cone clusters and planning at the same instant. Each step advances the simulation by 0.125 s.": "일시 정지하면 같은 시점의 원시 반사점, 콘 군집과 경로 계획을 비교할 수 있습니다. 한 단계마다 시뮬레이션이 0.125초 진행됩니다.",
   "FSAC track and cone simulation": "FSAC 트랙과 콘 시뮬레이션",
   "Try the driving demo": "자율주행 데모 체험",
   "I work on autonomous systems and build interactive tools to explain how they work.": "자율주행 시스템을 다루고 작동 원리를 보여 주는 대화형 도구를 만듭니다.",
@@ -618,5 +622,9 @@
   "More controls": "추가 조작",
   "Road & planning": "도로 및 경로 계획",
   "Vehicle-frame point cloud": "차량 좌표계 점군 평면도",
-  "Simulated returns": "모의 반사점"
+  "Simulated returns": "모의 반사점",
+  "PID experiment link": "PID 실험 링크",
+  "Copy experiment link": "실험 링크 복사",
+  "Download result CSV": "결과 CSV 다운로드",
+  "Experiment link copied.": "실험 링크를 복사했습니다."
 }

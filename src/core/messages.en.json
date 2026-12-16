@@ -605,6 +605,10 @@
   "Close the wall gap",
   "Same-grid search comparison",
   "Driving Perception",
+  "Simulation frame comparison",
+  "Next observation frame",
+  "Observation time",
+  "Pause to compare raw returns, cone clusters and planning at the same instant. Each step advances the simulation by 0.125 s.",
   "FSAC track and cone simulation",
   "Try the driving demo",
   "I work on autonomous systems and build interactive tools to explain how they work.",
@@ -618,5 +622,9 @@
   "More controls",
   "Road & planning",
   "Vehicle-frame point cloud",
-  "Simulated returns"
+  "Simulated returns",
+  "PID experiment link",
+  "Copy experiment link",
+  "Download result CSV",
+  "Experiment link copied."
 ]

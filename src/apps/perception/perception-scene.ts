@@ -16,6 +16,8 @@ export async function initScene(root: HTMLElement, signal: AbortSignal, label: (
 	const viewport = root.querySelector<HTMLElement>('.scene-viewport');
 	const scanCanvas = root.querySelector<HTMLCanvasElement>('[data-scene-scan]');
 	const pauseButton = root.querySelector<HTMLButtonElement>('[data-scene-pause]');
+	const stepButton = root.querySelector<HTMLButtonElement>('[data-scene-step]');
+	const observationTime = root.querySelector<HTMLOutputElement>('[data-scene-observation]');
 	const pauseLabel = root.querySelector<HTMLElement>('[data-scene-pause-label]');
 	const status = root.querySelector<HTMLElement>('[data-scene-status]');
 	const interaction = root.querySelector<HTMLElement>('[data-scene-interaction]');
@@ -38,7 +40,8 @@ export async function initScene(root: HTMLElement, signal: AbortSignal, label: (
 	updateCaption();
 	let paused = motionQuery.matches;
 	let speed = Number(speedInput?.value) || 1;
-	let renderOnce: (() => void) | undefined;
+	let renderOnce: ((observeNow?: boolean) => void) | undefined;
+	let updateStepState: (() => void) | undefined;
 	let updateSceneMode: (() => void) | undefined;
 	const controls = new AbortController();
 	let disposeScene: (() => void) | undefined;
@@ -48,7 +51,7 @@ export async function initScene(root: HTMLElement, signal: AbortSignal, label: (
 	const setControlsAvailable = (available: boolean) => {
 		root
 			.querySelectorAll<HTMLButtonElement | HTMLInputElement | HTMLSelectElement>(
-				'[data-scene-mode], [data-scene-speed], [data-scene-pause], [data-fsac-course], [data-fsac-layer], [data-fsac-follow], [data-fsac-reset]'
+				'[data-scene-mode], [data-scene-speed], [data-scene-pause], [data-scene-step], [data-fsac-course], [data-fsac-layer], [data-fsac-follow], [data-fsac-reset]'
 			)
 			.forEach((control) => {
 				control.disabled = !available;
@@ -67,6 +70,7 @@ export async function initScene(root: HTMLElement, signal: AbortSignal, label: (
 				});
 				updateCaption();
 				updateSceneMode?.();
+				updateStepState?.();
 				renderOnce?.();
 			},
 			{ signal: controls.signal }
@@ -159,8 +163,12 @@ export async function initScene(root: HTMLElement, signal: AbortSignal, label: (
 		const pointer = new THREE.Vector2();
 		const desiredCamera = new THREE.Vector3();
 		let previousElapsed = elapsed;
-		const update = () => {
-			fsac.update(elapsed - previousElapsed, mode);
+		const update = (observeNow = false) => {
+			fsac.update(elapsed - previousElapsed, mode, observeNow);
+			if (observationTime) {
+				const display = mode === 'orbit' ? '—' : fsac.observationTime().toFixed(3) + ' s';
+				if (observationTime.value !== display) observationTime.value = display;
+			}
 			previousElapsed = elapsed;
 			orbiters.forEach(({ satellite, curve, inclination }, i) => {
 				const p = curve.getPoint((elapsed * (0.025 + i * 0.008) + i * 0.3) % 1);
@@ -190,9 +198,9 @@ export async function initScene(root: HTMLElement, signal: AbortSignal, label: (
 			camera.lookAt(target);
 			fsac.projectLabels(camera, viewport.clientWidth, viewport.clientHeight);
 		};
-		renderOnce = () => {
+		renderOnce = (observeNow = false) => {
 			if (!disposed && root.dataset.visible === 'true') {
-				update();
+				update(observeNow);
 				renderer.render(scene, camera);
 			}
 		};
@@ -264,7 +272,9 @@ export async function initScene(root: HTMLElement, signal: AbortSignal, label: (
 		resize();
 		scan?.redraw();
 		setControlsAvailable(true);
+		updateStepState = () => { if (stepButton) stepButton.disabled = !paused || mode === 'orbit'; };
 		const updateStatus = () => {
+			updateStepState?.();
 			pauseButton.setAttribute('aria-pressed', String(paused));
 			pauseButton.setAttribute('aria-label', paused ? label('继续三维演示', 'Resume 3D simulation') : label('暂停三维演示', 'Pause 3D simulation'));
 			pauseLabel.textContent = paused ? label('继续 ▷', 'Resume ▷') : label('暂停 II', 'Pause II');
@@ -301,9 +311,15 @@ export async function initScene(root: HTMLElement, signal: AbortSignal, label: (
 				}
 				updateStatus();
 				schedule();
+				if (paused) renderOnce?.(true);
 			},
 			{ signal: controls.signal }
 		);
+		stepButton?.addEventListener('click', () => {
+			if (!paused || mode === 'orbit' || root.dataset.visible !== 'true') return;
+			elapsed += 0.125;
+			renderOnce?.(true);
+		}, { signal: controls.signal });
 		speedInput?.addEventListener(
 			'input',
 			() => {

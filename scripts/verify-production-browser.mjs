@@ -74,6 +74,14 @@ try{
    await expect(experiment.getByText('No reachable path.')).toBeVisible();
    await experiment.getByRole('button',{name:'Reopen the wall gap'}).click();
    await expect(experiment.locator('[data-metric="path"]')).toHaveText('13');
+   await experiment.getByRole('button',{name:'PID control',exact:true}).click();
+   await experiment.getByRole('slider',{name:'KP'}).fill('3.1');
+   const response=await experiment.locator('[data-computed-response]').getAttribute('points');
+   const pidUrl=await experiment.getByRole('textbox',{name:'PID experiment link'}).inputValue();
+   assert.equal(new URL(pidUrl).searchParams.get('pid'),'v1.310.100.20.100');
+   assert.ok((await experimentPage.goto(pidUrl,{waitUntil:'domcontentloaded'}))?.ok());
+   await expect(experiment.getByRole('slider',{name:'KP'})).toHaveValue('3.1');
+   await expect(experiment.locator('[data-computed-response]')).toHaveAttribute('points',response);
   }finally{await experimentPage.close()}
 
   const perceptionPage=await desktop.newPage();
@@ -90,6 +98,14 @@ try{
    if(await scene.locator('[data-perception-scene]').getAttribute('data-state')==='ready'){
     await expect(scene.getByRole('img',{name:/Vehicle-frame point cloud/})).toBeVisible();
     await expect(scene.locator('[data-scene-scan]')).toHaveAttribute('data-scan-samples',/^[1-9][0-9]{2,}$/);
+    const step=scene.locator('[data-scene-step]');
+    const pause=scene.locator('[data-scene-pause]');
+    if(await pause.getAttribute('aria-pressed')!=='true')await pause.click();
+    await expect(step).toBeEnabled();
+    const time=scene.locator('[data-scene-observation]');
+    const before=parseFloat(await time.innerText());
+    await step.click();
+    assert.ok(Math.abs(parseFloat(await time.innerText())-before-.125)<.002);
    }
    await scene.getByRole('button',{name:'View ROS 2 project'}).click();
    const project=perceptionPage.locator('#window-ros2');

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {planGrid,gridScenarios,simulatePID,defaultPID,PID_STEPS,PID_DT} from '../src/core/experiments';
 import {labRegistry,virtualFiles,readContentId} from '../src/registry/lab';
+import {encodePIDPreset,readPIDPreset,pidResultCSV} from '../src/core/pid-share';
 import {experiments} from '../src/registry/experiments';
 import {labNeighbors} from '../src/core/lab';
 test('A* and uniform-cost search agree on optimal path and detect unreachable goals',()=>{
@@ -55,4 +56,18 @@ test('A* prefers deeper nodes on equal f and deterministically avoids the open-g
  assert.deepEqual(d,planGrid(scenario,false));
  // Equal g (and f) in uniform-cost search still uses y then x.
  assert.deepEqual(d.visited.slice(0,5),[{x:1,y:1},{x:1,y:0},{x:0,y:1},{x:2,y:1},{x:1,y:2}]);
+});
+
+test('versioned PID links round-trip slider values and reject ambiguous or invalid inputs',()=>{
+ const params={kp:3.1,ki:0,kd:.35,target:1.9};
+ const query=(encoded:string)=>new URLSearchParams('open=playground&experiment=pid&pid='+encoded);
+ assert.deepEqual(readPIDPreset(query(encodePIDPreset(params))),params);
+ assert.deepEqual(readPIDPreset(query('v1.800.400.100.10')),{kp:8,ki:4,kd:1,target:.1});
+ for(const value of ['v2.310.0.35.190','v1.311.0.35.190','v1.310.0.35.0','v1.310.0.35.201','v1.310.0.350.190','v1.310.0.35.190%0A','v1.031.0.35.190','v1.310.0.35.190&pid=v1.310.0.35.190','v1.310.0.35.190&experiment=astar']){
+  assert.equal(readPIDPreset(query(value)),null,value);
+ }
+ const rows=pidResultCSV(params,simulatePID(params)).trimEnd().split('\r\n');
+ assert.equal(rows.length,PID_STEPS+2);
+ assert.equal(rows[1],'v1,3.10,0.00,0.35,1.90,0.00,0,0,1.9');
+ assert.match(rows.at(-1)!,/^v1,3\.10,0\.00,0\.35,1\.90,10\.00,/);
 });

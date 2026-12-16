@@ -13,6 +13,11 @@ Screenshots are generated from the real production build by Chromium. The formal
 
 [HUAT Labwork](https://zhangjszs.github.io/kerwin-lab-os/?open=huatlab) is a native shortcut window for the university course archive. It links to the independent [Win7 lab](https://huat-kerwin-labwork.pages.dev/) and [course index](https://huat-kerwin-labwork.pages.dev/projects/) without embedding them.
 
+## Try an experiment
+
+- [PID Playground](https://zhangjszs.github.io/kerwin-lab-os/?open=playground&experiment=pid): adjust the gains and setpoint, share the exact configuration, or download the 501 locally computed samples as CSV. Unsupported or malformed presets use the defaults.
+- [Driving Perception](https://zhangjszs.github.io/kerwin-lab-os/?open=perception): pause, advance one observation, then switch between raw returns, cone clusters and planning at the same instant. This is a procedural teaching model, not an on-vehicle recording. When WebGL is unavailable, the static track and source links remain accessible.
+
 ## Run locally
 
 Node 22+, npm. From the repository root:

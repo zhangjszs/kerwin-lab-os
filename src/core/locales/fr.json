@@ -605,6 +605,10 @@
   "Close the wall gap": "Fermer le passage",
   "Same-grid search comparison": "Comparaison sur la même grille",
   "Driving Perception": "Perception pour la conduite",
+  "Simulation frame comparison": "Comparaison des images simulées",
+  "Next observation frame": "Observation suivante",
+  "Observation time": "Temps de l’observation",
+  "Pause to compare raw returns, cone clusters and planning at the same instant. Each step advances the simulation by 0.125 s.": "Mettez en pause pour comparer les échos bruts, les groupes de cônes et la planification au même instant. Chaque pas avance la simulation de 0,125 s.",
   "FSAC track and cone simulation": "Simulation de piste et de cônes FSAC",
   "Try the driving demo": "Essayer la démo de conduite",
   "I work on autonomous systems and build interactive tools to explain how they work.": "Je travaille sur les systèmes autonomes et crée des outils interactifs pour expliquer leur fonctionnement.",
@@ -618,5 +622,9 @@
   "More controls": "Autres commandes",
   "Road & planning": "Piste et planification",
   "Vehicle-frame point cloud": "Nuage de points dans le repère véhicule",
-  "Simulated returns": "Retours simulés"
+  "Simulated returns": "Retours simulés",
+  "PID experiment link": "Lien vers l’expérience PID",
+  "Copy experiment link": "Copier le lien de l’expérience",
+  "Download result CSV": "Télécharger les résultats en CSV",
+  "Experiment link copied.": "Lien de l’expérience copié."
 }

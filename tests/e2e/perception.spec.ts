@@ -122,3 +122,26 @@ test('paired road and point cloud use the same observation and resize without a 
  expect((await scan.boundingBox())!.y).toBeGreaterThan((await road.boundingBox())!.y);
  expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
 });
+
+test('paused driving comparison holds one observation across views and advances exactly one frame',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/?open=perception');
+ const root=page.locator('[data-perception-scene]');
+ await expect(root).toHaveAttribute('data-state','ready',{timeout:20000});
+ const clock=root.getByLabel('Observation time');
+ const step=root.getByRole('button',{name:'Next observation frame'});
+ await expect(clock).toHaveText('0.000 s');
+ await step.click();
+ await expect(clock).toHaveText('0.125 s');
+ await root.getByRole('button',{name:'Raw returns',exact:true}).click();
+ await expect(clock).toHaveText('0.125 s');
+ await root.getByRole('button',{name:'Cone clusters',exact:true}).click();
+ await expect(clock).toHaveText('0.125 s');
+ await root.getByRole('button',{name:'Planning',exact:true}).click();
+ await expect(clock).toHaveText('0.125 s');
+ await step.click();
+ await expect(clock).toHaveText('0.250 s');
+ await root.getByRole('button',{name:'Orbit',exact:true}).click();
+ await expect(step).toBeDisabled();
+ await expect(clock).toHaveText('—');
+});

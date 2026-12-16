@@ -605,6 +605,10 @@
   "Close the wall gap": "壁のすき間をふさぐ",
   "Same-grid search comparison": "同じグリッドでの探索比較",
   "Driving Perception": "自動運転の認識デモ",
+  "Simulation frame comparison": "シミュレーションのフレーム比較",
+  "Next observation frame": "次の観測フレーム",
+  "Observation time": "観測時刻",
+  "Pause to compare raw returns, cone clusters and planning at the same instant. Each step advances the simulation by 0.125 s.": "一時停止すると、同じ時刻の生の反射点、コーンのクラスタ、経路計画を比較できます。1 ステップはシミュレーションの 0.125 秒です。",
   "FSAC track and cone simulation": "FSAC コースとコーンのシミュレーション",
   "Try the driving demo": "自動運転デモを試す",
   "I work on autonomous systems and build interactive tools to explain how they work.": "自動運転システムに取り組み、仕組みを伝えるインタラクティブなツールを作っています。",
@@ -618,5 +622,9 @@
   "More controls": "その他の操作",
   "Road & planning": "道路と経路計画",
   "Vehicle-frame point cloud": "車両座標の点群俯瞰図",
-  "Simulated returns": "模擬反射点"
+  "Simulated returns": "模擬反射点",
+  "PID experiment link": "PID 実験リンク",
+  "Copy experiment link": "実験リンクをコピー",
+  "Download result CSV": "結果の CSV をダウンロード",
+  "Experiment link copied.": "実験リンクをコピーしました。"
 }

@@ -1,3 +1,4 @@
+import {PID_PRESET_PARAM} from '../core/pid-share';
 import {LanguageSelect} from '../design-system/LanguageSelect';
 import {LanguageContext,readLanguagePreference,resolveLanguage,loadLanguage,saveLanguage,translate,type Language,type LanguagePreference} from '../core/i18n';
 import React from 'react';
@@ -58,7 +59,7 @@ export class Desktop extends React.Component<{},State>{
   private persistLayout=()=>{if(this.state.rememberLayout&&!this.state.mobile)saveSession(this.state.desktop,this.state.selections)};
   componentWillUnmount(){this.languageRequest++;window.removeEventListener('languagechange',this.systemLanguageChanged);window.clearInterval(this.interval);window.removeEventListener('resize',this.resize);window.removeEventListener('popstate',this.onPop);document.removeEventListener('keydown',this.onKey);this.observer?.disconnect();this.endDrag?.(true);document.body.classList.remove("dragging");}
   private resize=()=>this.setState(s=>{const mobile=window.innerWidth<=700;const desktop=mobile?s.desktop:fitDesktop(s.desktop,this.viewport());return mobile===s.mobile&&desktop===s.desktop?null:{desktop,mobile}});
-  private route=(id:string|null)=>{const u=new URL(location.href);for(const key of Object.values(contentParam))u.searchParams.delete(key);if(id)u.searchParams.set('open',id);else u.searchParams.delete('open');if(isContentApp(id)){const selected=this.state.selections[id];if(selected)u.searchParams.set(contentParam[id],selected.id)}history.replaceState(null,'',u.href);};
+  private route=(id:string|null)=>{const u=new URL(location.href);for(const key of Object.values(contentParam))u.searchParams.delete(key);if(id)u.searchParams.set('open',id);else u.searchParams.delete('open');if(isContentApp(id)){const selected=this.state.selections[id];if(selected)u.searchParams.set(contentParam[id],selected.id)}if(id!=='playground'||u.searchParams.get('experiment')!=='pid')u.searchParams.delete(PID_PRESET_PARAM);history.replaceState(null,'',u.href);};
   private onPop=()=>{const params=new URLSearchParams(location.search),id=params.get('open'),content=readContentId(id,params);if(id&&appById(id))this.openApp(id,false,content?{id:content,request:++this.projectRequest}:null);};
   private onKey=(e:KeyboardEvent)=>{
     if(this.state.bootVisible)return;

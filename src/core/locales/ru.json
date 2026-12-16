@@ -605,6 +605,10 @@
   "Close the wall gap": "Закрыть проход в стене",
   "Same-grid search comparison": "Сравнение поиска на одной сетке",
   "Driving Perception": "Восприятие для автовождения",
+  "Simulation frame comparison": "Сравнение кадров симуляции",
+  "Next observation frame": "Следующий кадр наблюдения",
+  "Observation time": "Время наблюдения",
+  "Pause to compare raw returns, cone clusters and planning at the same instant. Each step advances the simulation by 0.125 s.": "Поставьте симуляцию на паузу, чтобы сравнить исходные отражения, группы конусов и планирование в один момент. Каждый шаг продвигает симуляцию на 0,125 с.",
   "FSAC track and cone simulation": "Моделирование трассы и конусов FSAC",
   "Try the driving demo": "Попробовать демо вождения",
   "I work on autonomous systems and build interactive tools to explain how they work.": "Я работаю над автономными системами и создаю интерактивные инструменты, чтобы объяснить их работу.",
@@ -618,5 +622,9 @@
   "More controls": "Другие настройки",
   "Road & planning": "Трасса и планирование",
   "Vehicle-frame point cloud": "Облако точек в координатах автомобиля",
-  "Simulated returns": "Модельные отражения"
+  "Simulated returns": "Модельные отражения",
+  "PID experiment link": "Ссылка на эксперимент с ПИД",
+  "Copy experiment link": "Скопировать ссылку на эксперимент",
+  "Download result CSV": "Скачать результаты в CSV",
+  "Experiment link copied.": "Ссылка на эксперимент скопирована."
 }

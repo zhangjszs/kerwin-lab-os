@@ -7,3 +7,8 @@
 .experiment-compare th,.experiment-compare td{padding:6px 5px;text-align:end;overflow-wrap:anywhere;border-block-end:1px solid color-mix(in srgb,currentColor 20%,transparent)}
 .experiment-compare th:first-child{width:45%;text-align:start}
 .experiment-compare td{font-variant-numeric:tabular-nums}
+
+.pid-share { display:grid; gap:8px; min-width:0; }
+.pid-share label { display:grid; gap:4px; min-width:0; }
+.pid-share input { width:100%; min-width:0; box-sizing:border-box; }
+.pid-share [role='status']:empty { display:none; }

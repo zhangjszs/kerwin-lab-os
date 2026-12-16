@@ -605,6 +605,10 @@
   "Close the wall gap": "封住缺口",
   "Same-grid search comparison": "同一网格的搜索对比",
   "Driving Perception": "智能驾驶感知演示",
+  "Simulation frame comparison": "仿真逐帧对照",
+  "Next observation frame": "下一观测帧",
+  "Observation time": "观测时刻",
+  "Pause to compare raw returns, cone clusters and planning at the same instant. Each step advances the simulation by 0.125 s.": "暂停后可在同一时刻对照原始回波、锥桶聚类和规划。每点一步，仿真推进 0.125 秒。",
   "FSAC track and cone simulation": "FSAC 赛道与锥桶仿真",
   "Try the driving demo": "体验智能驾驶",
   "I work on autonomous systems and build interactive tools to explain how they work.": "我做自动驾驶系统，也用交互工具讲清楚它们是怎么工作的。",
@@ -618,5 +622,9 @@
   "More controls": "更多控件",
   "Road & planning": "道路与规划",
   "Vehicle-frame point cloud": "车载点云俯视图",
-  "Simulated returns": "模拟回波"
+  "Simulated returns": "模拟回波",
+  "PID experiment link": "PID 实验链接",
+  "Copy experiment link": "复制实验链接",
+  "Download result CSV": "下载结果 CSV",
+  "Experiment link copied.": "已复制实验链接。"
 }

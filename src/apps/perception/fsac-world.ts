@@ -455,7 +455,7 @@ export function createFsacWorld(
 			updateObservation();
 		},
 		reset,
-		update(delta: number, currentMode: Mode) {
+		update(delta: number, currentMode: Mode, observeNow = false) {
 			const changed = mode !== currentMode;
 			mode = currentMode;
 			world.visible = mode !== 'orbit';
@@ -469,7 +469,7 @@ export function createFsacWorld(
 			sensorFan.rotation.y = car.rotation.y;
 			sensorFan.visible = mode === 'perception';
 			sweep.rotation.y = (Math.sin(clock * 3) * 55 * Math.PI) / 180;
-			if (clock - lastObservation > 0.12 || lastObservation < 0 || changed) {
+			if (clock - lastObservation > 0.12 || lastObservation < 0 || changed || observeNow) {
 				updateObservation();
 				lastObservation = clock;
 			}
@@ -479,6 +479,7 @@ export function createFsacWorld(
 				writeLine(trailGeometry, trail);
 			}
 		},
+		observationTime() { return Math.max(0, lastObservation); },
 		camera() {
 			return { pose, center, extent };
 		},

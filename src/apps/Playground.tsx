@@ -5,11 +5,11 @@ import {experiments,isExperimentId,type ExperimentId} from '../registry/experime
 import {contentHref} from '../registry/lab';
 import {projects} from '../registry/apps';
 import {planGrid,gridScenarios,simulatePID,defaultPID,type PIDParams} from '../core/experiments';
+import {encodePIDPreset,pidControls,pidKeys,pidResultCSV,PID_PRESET_PARAM,readPIDPreset} from '../core/pid-share';
 import './playground.css';
 
 const physvis=projects.find(p=>p.id==='physvis');
 const gridLabels={corridor:'Wall with opening',open:'Open grid',blocked:'Blocked grid'} as const;
-const pidKeys=['kp','ki','kd','target'] as const;
 function GridExperiment(){
  const {t}=useLanguage();
  const [scenario,setScenario]=React.useState<keyof typeof gridScenarios>('corridor'),[heuristic,setHeuristic]=React.useState(true);
@@ -49,13 +49,26 @@ function GridExperiment(){
 }
 function PIDExperiment(){
  const {t}=useLanguage();
- const [params,setParams]=React.useState<PIDParams>(defaultPID);
+ const [params,setParams]=React.useState<PIDParams>(()=>readPIDPreset(new URLSearchParams(location.search))??defaultPID);
+ const [copiedLink,setCopiedLink]=React.useState('');
+ const shareInput=React.useRef<HTMLInputElement>(null);
  const result=React.useMemo(()=>simulatePID(params),[params]);
  const yMax=Math.max(2,params.target,...result.samples.map(s=>s.y))*1.1,yMin=Math.min(0,...result.samples.map(s=>s.y));
  const px=(s:{t:number;y:number})=>(36+s.t*48)+','+(12+(yMax-s.y)/(yMax-yMin)*210);
- const max={kp:8,ki:4,kd:1,target:2},min={kp:0,ki:0,kd:0,target:.1};
+ const url=new URL(contentHref('playground','pid',new URL(location.pathname,location.origin).href));
+ url.searchParams.set(PID_PRESET_PARAM,encodePIDPreset(params));
+ const shareUrl=url.href;
+ const copyLink=async()=>{
+  try{await navigator.clipboard.writeText(shareUrl);setCopiedLink(shareUrl)}
+  catch{shareInput.current?.focus();shareInput.current?.select()}
+ };
+ const exportCSV=()=>{
+  const objectUrl=URL.createObjectURL(new Blob([pidResultCSV(params,result)],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');link.href=objectUrl;link.download='kerwin-pid-v1.csv';
+  document.body.append(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+ };
  return <section className="experiment-model">
-  <div className="experiment-controls">{pidKeys.map(k=><label key={k}>{k==='target'?t('Setpoint'):k.toUpperCase()} <output>{params[k].toFixed(2)}</output><input type="range" aria-label={k==='target'?t('Setpoint'):k.toUpperCase()} min={min[k]} max={max[k]} step={k==='kd'?.05:.1} value={params[k]} onChange={e=>setParams(p=>({...p,[k]:Number(e.target.value)}))}/></label>)}<button className="quiet" onClick={()=>setParams(defaultPID)}>{t('Reset experiment')}</button></div>
+  <div className="experiment-controls">{pidKeys.map(k=><label key={k}>{k==='target'?t('Setpoint'):k.toUpperCase()} <output>{params[k].toFixed(2)}</output><input type="range" aria-label={k==='target'?t('Setpoint'):k.toUpperCase()} {...pidControls[k]} value={params[k]} onChange={e=>setParams(p=>({...p,[k]:Number(e.target.value)}))}/></label>)}<button className="quiet" onClick={()=>setParams(defaultPID)}>{t('Reset experiment')}</button></div>
   <svg className="experiment-chart" viewBox="0 0 540 254" role="img" aria-label={t('Computed response')}>
    <path d="M36 12V222H516" fill="none" stroke="currentColor" strokeWidth="1"/>
    {[0,2,4,6,8,10].map(x=><g key={x}><line x1={36+x*48} x2={36+x*48} y1={12} y2={222} stroke="currentColor" opacity=".1"/><text x={36+x*48} y="241" fill="currentColor" fontSize="12" textAnchor="middle">{x}</text></g>)}
@@ -64,6 +77,14 @@ function PIDExperiment(){
    <polyline data-computed-response="true" points={result.samples.map(px).join(' ')} fill="none" stroke="#e95420" strokeWidth="2.5"/>
   </svg>
   <div className="experiment-metrics" aria-live="polite"><div><span>{t('Mean absolute error')}</span><strong data-metric="mae">{result.mae.toFixed(3)}</strong></div><div><span>{t('Overshoot')}</span><strong>{result.overshoot.toFixed(1)}%</strong></div><div><span>{t('Final error')}</span><strong data-metric="final-error">{result.finalError.toFixed(3)}</strong></div></div>
+  <div className="pid-share">
+   <label>{t('PID experiment link')}<input ref={shareInput} value={shareUrl} readOnly onFocus={event=>event.currentTarget.select()}/></label>
+   <div className="experiment-controls">
+    <button className="quiet" type="button" onClick={()=>void copyLink()}>{t('Copy experiment link')}</button>
+    <button className="quiet" type="button" onClick={exportCSV}>{t('Download result CSV')}</button>
+   </div>
+   <span role="status">{copiedLink===shareUrl?t('Experiment link copied.'):''}</span>
+  </div>
   <p className="muted">{t('First-order model, fixed Euler step 0.02 s, 10 s duration, actuator limit ±4. Dashed line is setpoint; orange is response.')}</p>
  </section>;
 }
