@@ -720,5 +720,21 @@
   "Blocked: different route version": "拦截：验证版本与当前路线不符",
   "Blocked: eligibility revoked": "拦截：提交资格已撤销",
   "Blocked: no validation": "拦截：没有验证记录",
-  "Blocked: validation failed": "拦截：验证失败"
+  "Blocked: validation failed": "拦截：验证失败",
+  "End-to-end timing: did faster compute catch an earlier tick?": "端到端测时：算得快，能赶上前一拍吗？",
+  "Synthetic example with one input, a 20 ms publishing cycle and a fixed 2 ms delivery delay. Arrival, publish and receive share one clock.": "合成示例：同一个输入，发布周期 20 ms，交付固定 2 ms。输入到达、发布、接收都用同一时钟。",
+  "Input arrival within the cycle": "输入在周期内的到达时刻",
+  "Compute, wait and delivery on a common timeline": "计算、等周期和交付共用一条时间轴",
+  "Compute time": "计算耗时",
+  "Waiting for next tick": "等待下一拍",
+  "Publish to receive": "发布到接收",
+  "Circle: publish · Square: receive": "圆点：发布 · 方块：接收",
+  "Baseline compute": "基线计算",
+  "Faster compute": "加速计算",
+  "Publish at": "发布时刻",
+  "Receive at": "接收时刻",
+  "End-to-end elapsed": "端到端耗时",
+  "Same tick: faster compute only adds waiting.": "赶上同一拍：计算省下的时间都变成了等待。",
+  "Earlier tick: faster compute saves a full cycle.": "赶上前一拍：加速计算让交付提前一个周期。",
+  "P95 optimistic lower bound in the fixed-tick replay with zero compute time. It applies only to that recorded schedule, not to all 50 Hz systems.": "固定录包中的控制时刻，把计算耗时理想化为零后，得到的 P95 乐观下界。只适用于这段记录，不是所有 50 Hz 系统的下界。"
 }

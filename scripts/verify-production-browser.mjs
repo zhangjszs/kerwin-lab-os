@@ -140,6 +140,10 @@ try{
    await expect(handoff.locator('[data-handoff-route]')).toHaveText('V18');
    await expect(handoff.locator('[data-handoff-proof]')).toHaveText('V17 · PASS');
    await expect(handoff.locator('[data-handoff-guarded]')).toHaveAttribute('data-handoff-guarded','mismatch');
+   const latency=scene.locator('.latency-lesson');
+   await expect(latency.locator('[data-latency-elapsed]')).toHaveText(['20 ms','20 ms']);
+   await latency.getByRole('slider',{name:'Input arrival within the cycle'}).fill('10');
+   await expect(latency.locator('[data-latency-elapsed]')).toHaveText(['32 ms','12 ms']);
    await scene.getByRole('button',{name:'View ROS 2 project'}).click();
    const project=perceptionPage.locator('#window-ros2');
    await expect(project.getByText('My contribution',{exact:true})).toBeVisible();

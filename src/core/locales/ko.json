@@ -720,5 +720,21 @@
   "Blocked: different route version": "차단: 경로 버전 불일치",
   "Blocked: eligibility revoked": "차단: 인계 자격 취소",
   "Blocked: no validation": "차단: 검증 기록 없음",
-  "Blocked: validation failed": "차단: 검증 실패"
+  "Blocked: validation failed": "차단: 검증 실패",
+  "End-to-end timing: did faster compute catch an earlier tick?": "종단 간 시간: 계산이 빨라지면 이전 주기에 맞출 수 있나요?",
+  "Synthetic example with one input, a 20 ms publishing cycle and a fixed 2 ms delivery delay. Arrival, publish and receive share one clock.": "합성 예시: 동일한 입력, 20 ms 발행 주기, 2 ms 고정 전달 지연. 도착·발행·수신은 같은 시계를 사용합니다.",
+  "Input arrival within the cycle": "주기 안의 입력 도착 시점",
+  "Compute, wait and delivery on a common timeline": "계산·대기·전달을 같은 시간축에 표시",
+  "Compute time": "계산 시간",
+  "Waiting for next tick": "다음 주기 대기",
+  "Publish to receive": "발행에서 수신까지",
+  "Circle: publish · Square: receive": "원: 발행 · 사각형: 수신",
+  "Baseline compute": "기준 계산",
+  "Faster compute": "빠른 계산",
+  "Publish at": "발행 시각",
+  "Receive at": "수신 시각",
+  "End-to-end elapsed": "종단 간 소요 시간",
+  "Same tick: faster compute only adds waiting.": "같은 주기: 줄인 계산 시간만큼 대기가 늘어납니다.",
+  "Earlier tick: faster compute saves a full cycle.": "이전 주기: 빠른 계산으로 전달이 한 주기 앞당겨집니다.",
+  "P95 optimistic lower bound in the fixed-tick replay with zero compute time. It applies only to that recorded schedule, not to all 50 Hz systems.": "기록된 주기를 고정하고 계산 시간을 0으로 둔 재생에서의 P95 낙관적 하한입니다. 모든 50 Hz 시스템에 적용되지 않습니다."
 }

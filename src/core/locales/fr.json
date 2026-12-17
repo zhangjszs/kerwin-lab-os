@@ -720,5 +720,21 @@
   "Blocked: different route version": "Bloqué : version différente",
   "Blocked: eligibility revoked": "Bloqué : autorisation révoquée",
   "Blocked: no validation": "Bloqué : pas de vérification",
-  "Blocked: validation failed": "Bloqué : échec de vérification"
+  "Blocked: validation failed": "Bloqué : échec de vérification",
+  "End-to-end timing: did faster compute catch an earlier tick?": "Temps de bout en bout : un calcul plus rapide avance-t-il la publication ?",
+  "Synthetic example with one input, a 20 ms publishing cycle and a fixed 2 ms delivery delay. Arrival, publish and receive share one clock.": "Exemple synthétique : une entrée, un cycle de 20 ms et 2 ms de livraison. Arrivée, publication et réception partagent la même horloge.",
+  "Input arrival within the cycle": "Arrivée de l’entrée dans le cycle",
+  "Compute, wait and delivery on a common timeline": "Calcul, attente et livraison sur une même chronologie",
+  "Compute time": "Temps de calcul",
+  "Waiting for next tick": "Attente du prochain cycle",
+  "Publish to receive": "De la publication à la réception",
+  "Circle: publish · Square: receive": "Cercle : publication · carré : réception",
+  "Baseline compute": "Calcul de référence",
+  "Faster compute": "Calcul accéléré",
+  "Publish at": "Publication à",
+  "Receive at": "Réception à",
+  "End-to-end elapsed": "Durée de bout en bout",
+  "Same tick: faster compute only adds waiting.": "Même cycle : le gain de calcul devient de l’attente.",
+  "Earlier tick: faster compute saves a full cycle.": "Cycle précédent : la réception gagne un cycle entier.",
+  "P95 optimistic lower bound in the fixed-tick replay with zero compute time. It applies only to that recorded schedule, not to all 50 Hz systems.": "Borne inférieure optimiste du P95 en rejeu avec cycles enregistrés fixes et calcul nul ; ne vaut pas pour tous les systèmes à 50 Hz."
 }

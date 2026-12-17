@@ -720,5 +720,21 @@
   "Blocked: different route version": "Bloqueado: versión diferente",
   "Blocked: eligibility revoked": "Bloqueado: autorización revocada",
   "Blocked: no validation": "Bloqueado: sin verificación",
-  "Blocked: validation failed": "Bloqueado: falló la verificación"
+  "Blocked: validation failed": "Bloqueado: falló la verificación",
+  "End-to-end timing: did faster compute catch an earlier tick?": "Tiempo integral: ¿un cálculo más rápido alcanza un ciclo anterior?",
+  "Synthetic example with one input, a 20 ms publishing cycle and a fixed 2 ms delivery delay. Arrival, publish and receive share one clock.": "Ejemplo sintético: una entrada, ciclo de 20 ms y entrega fija de 2 ms. Llegada, publicación y recepción usan el mismo reloj.",
+  "Input arrival within the cycle": "Llegada de la entrada dentro del ciclo",
+  "Compute, wait and delivery on a common timeline": "Cálculo, espera y entrega en la misma línea temporal",
+  "Compute time": "Tiempo de cálculo",
+  "Waiting for next tick": "Espera del próximo ciclo",
+  "Publish to receive": "De publicación a recepción",
+  "Circle: publish · Square: receive": "Círculo: publicación · cuadrado: recepción",
+  "Baseline compute": "Cálculo de referencia",
+  "Faster compute": "Cálculo acelerado",
+  "Publish at": "Publicación en",
+  "Receive at": "Recepción en",
+  "End-to-end elapsed": "Duración integral",
+  "Same tick: faster compute only adds waiting.": "Mismo ciclo: el tiempo de cálculo ahorrado se convierte en espera.",
+  "Earlier tick: faster compute saves a full cycle.": "Ciclo anterior: la recepción se adelanta un ciclo completo.",
+  "P95 optimistic lower bound in the fixed-tick replay with zero compute time. It applies only to that recorded schedule, not to all 50 Hz systems.": "Cota inferior optimista del P95 en la reproducción con ciclos grabados fijos y cálculo nulo; no se aplica a todos los sistemas de 50 Hz."
 }

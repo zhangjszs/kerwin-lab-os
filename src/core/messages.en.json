@@ -720,5 +720,21 @@
   "Blocked: different route version",
   "Blocked: eligibility revoked",
   "Blocked: no validation",
-  "Blocked: validation failed"
+  "Blocked: validation failed",
+  "End-to-end timing: did faster compute catch an earlier tick?",
+  "Synthetic example with one input, a 20 ms publishing cycle and a fixed 2 ms delivery delay. Arrival, publish and receive share one clock.",
+  "Input arrival within the cycle",
+  "Compute, wait and delivery on a common timeline",
+  "Compute time",
+  "Waiting for next tick",
+  "Publish to receive",
+  "Circle: publish · Square: receive",
+  "Baseline compute",
+  "Faster compute",
+  "Publish at",
+  "Receive at",
+  "End-to-end elapsed",
+  "Same tick: faster compute only adds waiting.",
+  "Earlier tick: faster compute saves a full cycle.",
+  "P95 optimistic lower bound in the fixed-tick replay with zero compute time. It applies only to that recorded schedule, not to all 50 Hz systems."
 ]

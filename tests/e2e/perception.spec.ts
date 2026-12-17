@@ -291,3 +291,21 @@ test('F001 handoff replay distinguishes a stale approval, a stable route and rev
  await expect(verdict).toHaveAttribute('data-handoff-guarded','revoked',{timeout:6500});
  expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
 });
+
+test('latency playback demonstrates both unchanged delivery and catching an earlier tick',async({page})=>{
+ await page.setViewportSize({width:320,height:690});
+ await page.goto('/?open=perception');
+ const app=page.locator('#window-perception'), lesson=app.locator('.latency-lesson');
+ await expect(lesson.locator('[data-latency-mode]')).toHaveAttribute('data-latency-mode','same');
+ await expect(lesson.locator('[data-latency-elapsed]')).toHaveText(['20 ms','20 ms']);
+ await lesson.getByRole('slider',{name:'Input arrival within the cycle'}).fill('10');
+ await expect(lesson.locator('[data-latency-mode]')).toHaveAttribute('data-latency-mode','earlier');
+ await expect(lesson.locator('[data-latency-publish]')).toHaveText(['40 ms','20 ms']);
+ await expect(lesson.locator('[data-latency-elapsed]')).toHaveText(['32 ms','12 ms']);
+ await lesson.getByRole('button',{name:'Reset',exact:true}).click();
+ await expect(lesson.locator('[data-latency-bar="0-0"]')).toHaveAttribute('width','0');
+ await lesson.getByRole('button',{name:'Play walkthrough'}).click();
+ await expect(lesson.locator('[data-latency-bar="0-0"]')).not.toHaveAttribute('width','0');
+ await expect(lesson.locator('[data-latency-cursor]')).toHaveCount(0,{timeout:6500});
+ expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+});

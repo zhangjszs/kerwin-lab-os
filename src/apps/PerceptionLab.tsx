@@ -7,6 +7,7 @@ import PointCloudWalkthrough from './perception/PointCloudWalkthrough';
 import PoseSyncWalkthrough from './perception/PoseSyncWalkthrough';
 import PathClearanceWalkthrough from './perception/PathClearanceWalkthrough';
 import RouteHandoffWalkthrough from './perception/RouteHandoffWalkthrough';
+import LatencyWalkthrough from './perception/LatencyWalkthrough';
 import './perception-lab.css';
 
 const course=createFsacCourse('autocross');
@@ -112,5 +113,6 @@ export default function PerceptionLab({visible,openApp}:AppContext){
   <PoseSyncWalkthrough visible={visible}/>
   <PathClearanceWalkthrough visible={visible}/>
   <RouteHandoffWalkthrough visible={visible}/>
+  <LatencyWalkthrough visible={visible}/>
  </div>;
 }

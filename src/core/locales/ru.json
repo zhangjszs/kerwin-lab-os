@@ -720,5 +720,21 @@
   "Blocked: different route version": "Заблокировано: другая версия маршрута",
   "Blocked: eligibility revoked": "Заблокировано: допуск отозван",
   "Blocked: no validation": "Заблокировано: нет проверки",
-  "Blocked: validation failed": "Заблокировано: проверка не пройдена"
+  "Blocked: validation failed": "Заблокировано: проверка не пройдена",
+  "End-to-end timing: did faster compute catch an earlier tick?": "Сквозное время: успеет ли быстрый расчёт к более раннему такту?",
+  "Synthetic example with one input, a 20 ms publishing cycle and a fixed 2 ms delivery delay. Arrival, publish and receive share one clock.": "Синтетический пример: один вход, цикл 20 мс и доставка 2 мс. Прибытие, отправка и приём используют общие часы.",
+  "Input arrival within the cycle": "Время входа внутри цикла",
+  "Compute, wait and delivery on a common timeline": "Расчёт, ожидание и доставка на одной шкале",
+  "Compute time": "Время расчёта",
+  "Waiting for next tick": "Ожидание следующего такта",
+  "Publish to receive": "От отправки до приёма",
+  "Circle: publish · Square: receive": "Круг: отправка · квадрат: приём",
+  "Baseline compute": "Базовый расчёт",
+  "Faster compute": "Ускоренный расчёт",
+  "Publish at": "Отправка в",
+  "Receive at": "Приём в",
+  "End-to-end elapsed": "Сквозная задержка",
+  "Same tick: faster compute only adds waiting.": "Тот же такт: экономия расчёта превращается в ожидание.",
+  "Earlier tick: faster compute saves a full cycle.": "Более ранний такт: доставка выигрывает целый цикл.",
+  "P95 optimistic lower bound in the fixed-tick replay with zero compute time. It applies only to that recorded schedule, not to all 50 Hz systems.": "Оптимистичная нижняя граница P95 при фиксированных записанных тактах и нулевом расчёте; не для всех систем 50 Гц."
 }

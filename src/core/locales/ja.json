@@ -720,5 +720,21 @@
   "Blocked: different route version": "拒否：経路の版が一致しない",
   "Blocked: eligibility revoked": "拒否：資格が取り消された",
   "Blocked: no validation": "拒否：検証記録なし",
-  "Blocked: validation failed": "拒否：検証不合格"
+  "Blocked: validation failed": "拒否：検証不合格",
+  "End-to-end timing: did faster compute catch an earlier tick?": "端から端までの計測：計算を速めると早い周期に間に合うか？",
+  "Synthetic example with one input, a 20 ms publishing cycle and a fixed 2 ms delivery delay. Arrival, publish and receive share one clock.": "合成例：同じ入力、公開周期 20 ms、配送遅延 2 ms。到着・公開・受信は同じ時計を使います。",
+  "Input arrival within the cycle": "周期内の入力到着時刻",
+  "Compute, wait and delivery on a common timeline": "計算・待機・配送を同じ時系列で表示",
+  "Compute time": "計算時間",
+  "Waiting for next tick": "次の周期まで待機",
+  "Publish to receive": "公開から受信",
+  "Circle: publish · Square: receive": "丸：公開 · 四角：受信",
+  "Baseline compute": "基準計算",
+  "Faster compute": "高速計算",
+  "Publish at": "公開時刻",
+  "Receive at": "受信時刻",
+  "End-to-end elapsed": "総所要時間",
+  "Same tick: faster compute only adds waiting.": "同じ周期：計算の短縮分だけ待ち時間が増えます。",
+  "Earlier tick: faster compute saves a full cycle.": "早い周期：計算の高速化で受信が 1 周期早まります。",
+  "P95 optimistic lower bound in the fixed-tick replay with zero compute time. It applies only to that recorded schedule, not to all 50 Hz systems.": "記録した周期を固定し、計算時間をゼロとした再生での P95 の楽観的下限です。すべての 50 Hz 系には当てはまりません。"
 }

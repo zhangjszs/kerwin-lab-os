@@ -30,3 +30,10 @@
 .handoff-readout dd{margin:0;font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
 .handoff-outcomes h3{font-size:1rem;margin-bottom:.4rem}
 @container (max-width:540px){.handoff-timeline{grid-template-columns:1fr}.handoff-timeline li b{display:inline}.handoff-outcomes{grid-template-columns:1fr}}
+.latency-legend{display:flex;gap:.4rem .9rem;flex-wrap:wrap}
+.latency-legend span{display:inline-flex;gap:.35rem;align-items:center}
+.latency-legend i{width:.65rem;height:.65rem;border:1px solid #526274;border-radius:.12rem}
+.latency-readouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.latency-readouts>div{display:grid;gap:.35rem;padding:.75rem;border:1px solid var(--line,#70798970);border-radius:.6rem}
+.latency-readouts h3{font-size:1rem}
+@container (max-width:530px){.latency-readouts{grid-template-columns:1fr}}
