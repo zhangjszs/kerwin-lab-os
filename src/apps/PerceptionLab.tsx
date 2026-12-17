@@ -3,6 +3,7 @@ import React,{useEffect,useId,useRef} from 'react';
 import type {AppContext} from '../core/contracts';
 import {useLanguage} from '../core/i18n';
 import {createFsacCourse} from './perception/fsac-track';
+import PointCloudWalkthrough from './perception/PointCloudWalkthrough';
 import './perception-lab.css';
 
 const course=createFsacCourse('autocross');
@@ -15,6 +16,7 @@ const path=course.samples.map((p,i)=>(i?'L':'M')+point(p).map(n=>n.toFixed(2)).j
 export default function PerceptionLab({visible,openApp}:AppContext){
  const {language,t}=useLanguage(), zh=language.startsWith('zh');
  const id=useId();
+ const lessonHeading=useId();
  const comparisonHintId=useId();
  const scanTitleId=useId();
  const defaultMoreControls=useRef(typeof window!=='undefined'&&window.matchMedia('(min-width: 700px)').matches);
@@ -35,7 +37,10 @@ export default function PerceptionLab({visible,openApp}:AppContext){
  return <div className="perception-lab">
   <header className="perception-intro">
    <div><h1>{t('Driving Perception')}</h1><p>{text('原个人主页的交互演示 · 程序化赛道和预设车辆运动，不是实车数据。','The original portfolio demo · procedural course and preset vehicle motion, not real vehicle data.')}</p></div>
+   <div className="scene-buttons">
+    <button className="quiet" type="button" onClick={()=>{const heading=document.getElementById(lessonHeading);heading?.scrollIntoView({block:'start'});heading?.focus({preventScroll:true})}}>{t('Point cloud walkthrough')}</button>
    <button className="quiet" type="button" onClick={()=>openApp('ros2')}>{text('查看 ROS 2 项目','View ROS 2 project')}</button>
+   </div>
   </header>
   <div key={String(zh)} className="perception-scene" ref={root} data-perception-scene data-state="static" data-mode="perception" data-visible={String(visible)}>
    <div className="scene-viewport">
@@ -100,5 +105,6 @@ export default function PerceptionLab({visible,openApp}:AppContext){
    </div>
    <p className="scene-status" data-scene-status role="status">{text('静态赛道预览 · 左红、右蓝、停车黄','Static track preview · red left, blue right, yellow stop area')}</p>
   </div>
+  <PointCloudWalkthrough headingId={lessonHeading}/>
  </div>;
 }

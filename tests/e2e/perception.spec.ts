@@ -145,3 +145,44 @@ test('paused driving comparison holds one observation across views and advances 
  await expect(step).toBeDisabled();
  await expect(clock).toHaveText('—');
 });
+
+test('the point-cloud walkthrough keeps coordinates, selection and evidence without WebGL',async({page})=>{
+ await page.setViewportSize({width:320,height:690});
+ await page.addInitScript(()=>{
+  localStorage.setItem('lab-os-language','zh-CN');
+  const original=HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext=function(kind:string,...args:unknown[]){
+   if(kind.startsWith('webgl'))return null;
+   return Reflect.apply(original,this,[kind,...args]);
+  } as typeof original;
+ });
+ await page.goto('/?open=perception');
+ const app=page.locator('#window-perception');
+ const lesson=app.locator('.cloud-lesson');
+ const launch=app.getByRole('button',{name:'点云处理导览'});
+ await launch.focus();
+ await launch.press('Enter');
+ await expect(lesson.getByRole('heading',{name:'点云处理导览'})).toBeFocused();
+ const frame=lesson.locator('[data-cloud-frame]');
+ const point=frame.locator('[data-cloud-point="0"]');
+ const coords=await point.evaluate(el=>[el.getAttribute('cx'),el.getAttribute('cy')]);
+ await expect(frame).toHaveAttribute('data-cloud-frame','synthetic-01');
+ await lesson.locator('[data-cloud-stage="1"]').click();
+ expect(await frame.locator('[data-cloud-rejected]').count()).toBeGreaterThan(0);
+ await lesson.locator('[data-cloud-stage="2"]').click();
+ const first=frame.locator('[data-cloud-marker="1"] circle').first();
+ await first.click();
+ await expect(lesson.getByRole('button',{name:'候选 1',exact:true})).toHaveAttribute('aria-pressed','true');
+ await expect(frame.locator('[data-cloud-selected]')).toHaveCount(3);
+ await lesson.locator('[data-cloud-stage="0"]').click();
+ await expect(frame.locator('[data-cloud-selected]')).toHaveCount(3);
+ expect(await point.evaluate(el=>[el.getAttribute('cx'),el.getAttribute('cy')])).toEqual(coords);
+ await lesson.locator('summary').click();
+ await lesson.getByRole('button',{name:'分格 + 并查集',exact:true}).click();
+ await lesson.getByRole('button',{name:'下一步',exact:true}).click();
+ await expect(lesson.getByText('A–B、B–C 符合距离条件。A–C 超过半径。')).toBeVisible();
+ await lesson.getByRole('button',{name:'下一步',exact:true}).click();
+ await expect(lesson.locator('[data-cloud-match]')).toBeVisible();
+ await expect(lesson.getByText('7.40 → 0.80 ms')).toBeVisible();
+ expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+});

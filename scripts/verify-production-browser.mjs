@@ -107,6 +107,19 @@ try{
     await step.click();
     assert.ok(Math.abs(parseFloat(await time.innerText())-before-.125)<.002);
    }
+   const walkthrough=scene.locator('.cloud-lesson');
+   await scene.getByRole('button',{name:'Point cloud walkthrough'}).click();
+   const frame=walkthrough.locator('[data-cloud-frame]');
+   await expect(frame).toHaveAttribute('data-cloud-frame','synthetic-01');
+   await walkthrough.locator('[data-cloud-stage="1"]').click();
+   assert.ok(await frame.locator('[data-cloud-rejected]').count());
+   await walkthrough.locator('[data-cloud-stage="2"]').click();
+   await walkthrough.getByRole('button',{name:'Candidate 1',exact:true}).click();
+   await expect(frame.locator('[data-cloud-selected]')).toHaveCount(3);
+   await walkthrough.locator('summary').click();
+   await walkthrough.getByRole('button',{name:'Grid + union–find'}).click();
+   await expect(walkthrough.locator('[data-cloud-match]')).toBeVisible();
+   await expect(walkthrough.getByText('7.40 → 0.80 ms')).toBeVisible();
    await scene.getByRole('button',{name:'View ROS 2 project'}).click();
    const project=perceptionPage.locator('#window-ros2');
    await expect(project.getByText('My contribution',{exact:true})).toBeVisible();

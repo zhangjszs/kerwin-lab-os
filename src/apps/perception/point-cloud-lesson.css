@@ -1,0 +1,17 @@
+.cloud-lesson {container-type:inline-size;display:grid;gap:1rem;min-width:0;padding:1rem;border:1px solid var(--line,#70798970);border-radius:1rem}
+.cloud-lesson h2,.cloud-lesson h3,.cloud-lesson p,.cloud-figure{margin:0}
+.cloud-lesson header,.cloud-readout,.cloud-method[open],.cloud-evidence>div{display:grid;gap:.55rem}
+.cloud-eyebrow{font-size:.73rem;letter-spacing:.08em;font-weight:700}
+.cloud-toggle{display:flex;flex-wrap:wrap;gap:.4rem;align-items:start}
+.cloud-toggle button{font:inherit;border:1px solid currentColor;border-radius:.5rem;padding:.36rem .65rem;background:transparent;color:inherit;cursor:pointer;min-height:2.25rem}
+.cloud-toggle button[aria-pressed="true"]{background:#913c1e;color:#fff;border-color:#913c1e}
+.cloud-grid,.cloud-evidence{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1rem;align-items:start}
+.cloud-lesson svg{display:block;width:100%;height:auto;border-radius:.65rem;overflow:hidden}
+.cloud-lesson svg text{fill:#f3f7ff;font:12px monospace}
+.cloud-figure figcaption,.cloud-counts{font-size:.8rem;margin-top:.35rem}
+.cloud-counts{display:flex;flex-wrap:wrap;gap:.35rem .75rem}
+.cloud-marker,.cloud-method summary{cursor:pointer}
+.cloud-selection,.cloud-metric{font-variant-numeric:tabular-nums}
+.cloud-method,.cloud-evidence{padding:.75rem;border:1px solid var(--line,#70798970);border-radius:.7rem}
+.cloud-metric{font-size:1.45rem}
+@container (max-width: 530px){.cloud-grid,.cloud-evidence{grid-template-columns:1fr}}
