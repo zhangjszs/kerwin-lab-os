@@ -1,0 +1,10 @@
+.pose-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.pose-controls label{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.35rem;min-width:0}
+.pose-controls label span{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pose-controls input{grid-column:1/-1;width:100%;margin:0;min-height:2rem;accent-color:#a34a2e}
+.pose-table{width:100%;border-collapse:collapse;font-size:.87rem;table-layout:fixed}
+.pose-table th,.pose-table td{padding:.4rem;text-align:start;vertical-align:top;border-bottom:1px solid #70798955;overflow-wrap:anywhere}
+.pose-table :is(th,td):first-child{width:14%}
+.pose-table :is(th,td):last-child{width:36%}
+.pose-table [data-pose-state="selected"]{background:#b6623028;font-weight:700}
+@container (max-width:400px){.pose-controls{grid-template-columns:1fr}.pose-table th,.pose-table td{padding:.3rem}}

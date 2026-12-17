@@ -4,6 +4,7 @@ import type {AppContext} from '../core/contracts';
 import {useLanguage} from '../core/i18n';
 import {createFsacCourse} from './perception/fsac-track';
 import PointCloudWalkthrough from './perception/PointCloudWalkthrough';
+import PoseSyncWalkthrough from './perception/PoseSyncWalkthrough';
 import './perception-lab.css';
 
 const course=createFsacCourse('autocross');
@@ -106,5 +107,6 @@ export default function PerceptionLab({visible,openApp}:AppContext){
    <p className="scene-status" data-scene-status role="status">{text('静态赛道预览 · 左红、右蓝、停车黄','Static track preview · red left, blue right, yellow stop area')}</p>
   </div>
   <PointCloudWalkthrough headingId={lessonHeading}/>
+  <PoseSyncWalkthrough/>
  </div>;
 }

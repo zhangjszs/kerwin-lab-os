@@ -186,3 +186,20 @@ test('the point-cloud walkthrough keeps coordinates, selection and evidence with
  await expect(lesson.getByText('7.40 → 0.80 ms')).toBeVisible();
  expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
 });
+
+test('F001 pose timeline distinguishes arrival, device time and freshness at 320px',async({page})=>{
+ await page.setViewportSize({width:320,height:690});
+ await page.goto('/?open=perception');
+ const app=page.locator('#window-perception'), lesson=app.locator('.pose-lesson');
+ const wait=lesson.getByRole('slider',{name:'Wait budget'});
+ await expect(lesson.locator('[data-pose-selected]')).toHaveAttribute('data-pose-selected','B');
+ await expect(lesson.locator('[data-pose-immediate]')).toHaveAttribute('data-pose-immediate','A');
+ await expect(lesson.locator('[data-pose-row="D"]')).toHaveAttribute('data-pose-state','future');
+ await wait.fill('0');
+ await expect(lesson.locator('[data-pose-selected]')).toHaveAttribute('data-pose-selected','A');
+ await lesson.getByRole('slider',{name:'Maximum pose age'}).fill('5');
+ await expect(lesson.locator('[data-pose-selected]')).toHaveText('No eligible pose');
+ await wait.fill('18');
+ await expect(lesson.locator('[data-pose-selected]')).toHaveAttribute('data-pose-selected','C');
+ expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+});

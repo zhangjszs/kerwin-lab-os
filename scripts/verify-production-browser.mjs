@@ -120,6 +120,12 @@ try{
    await walkthrough.getByRole('button',{name:'Grid + union–find'}).click();
    await expect(walkthrough.locator('[data-cloud-match]')).toBeVisible();
    await expect(walkthrough.getByText('7.40 → 0.80 ms')).toBeVisible();
+   const sync=scene.locator('.pose-lesson');
+   await expect(sync.locator('[data-pose-selected]')).toHaveAttribute('data-pose-selected','B');
+   await sync.getByRole('slider',{name:'Wait budget'}).fill('0');
+   await expect(sync.locator('[data-pose-selected]')).toHaveAttribute('data-pose-selected','A');
+   await sync.getByRole('slider',{name:'Maximum pose age'}).fill('5');
+   await expect(sync.locator('[data-pose-selected]')).toHaveText('No eligible pose');
    await scene.getByRole('button',{name:'View ROS 2 project'}).click();
    const project=perceptionPage.locator('#window-ros2');
    await expect(project.getByText('My contribution',{exact:true})).toBeVisible();
