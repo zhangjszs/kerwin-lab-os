@@ -1,7 +1,7 @@
 import React,{useEffect,useState} from 'react';
 import {useLanguage} from '../../core/i18n';
 
-export function useLessonReplay(visible:boolean,initial=0){
+export function useLessonReplay(visible:boolean,initial=0,durationMs=3900){
  const [position,setPosition]=useState(initial),[playing,setPlaying]=useState(false),[reduced,setReduced]=useState(false);
  useEffect(()=>{
   const media=window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -20,12 +20,12 @@ export function useLessonReplay(visible:boolean,initial=0){
   const origin=performance.now();
   const timer=window.setInterval(()=>{
    if(document.hidden){setPlaying(false);return}
-   const value=Math.min(1,position+(performance.now()-origin)/3900);
+   const value=Math.min(1,position+(performance.now()-origin)/durationMs);
    setPosition(value===1?1:Math.floor(value*100)/100);
   },40);
   return ()=>window.clearInterval(timer);
   // Seeks always stop playback, so position is sampled only at the start of this run.
- },[playing,visible]);
+ },[playing,visible,durationMs]);
  useEffect(()=>{if(position>=1&&playing)setPlaying(false)},[position,playing]);
  const seek=(value:number)=>{setPlaying(false);setPosition(Math.max(0,Math.min(1,value)))};
  return {position,playing,reduced,seek,toggle:()=>{
@@ -36,14 +36,14 @@ export function useLessonReplay(visible:boolean,initial=0){
  }};
 }
 
-export function LessonTransport({replay,anchors}:{replay:ReturnType<typeof useLessonReplay>;anchors:readonly number[]}){
+export function LessonTransport({replay,anchors,playLabel='Play walkthrough'}:{playLabel?:string;replay:ReturnType<typeof useLessonReplay>;anchors:readonly number[]}){
  const {t}=useLanguage();
  const {position,playing,reduced,toggle,seek}=replay;
  const next=anchors.find(value=>value>position+0.000001)??1;
  const display=reduced?(anchors.filter(value=>value<=position).slice(-1)[0]??0):position;
  return <div className="lesson-transport">
   <div className="cloud-toggle">
-   <button type="button" data-lesson-play aria-pressed={playing} onClick={toggle}>{t(playing?'Pause':'Play walkthrough')}</button>
+   <button type="button" data-lesson-play aria-pressed={playing} onClick={toggle}>{t(playing?'Pause':playLabel)}</button>
    <button type="button" disabled={position>=1} onClick={()=>seek(next)}>{t('Advance one step')}</button>
    <button type="button" disabled={position===0&&!playing} onClick={()=>seek(0)}>{t('Reset')}</button>
   </div>

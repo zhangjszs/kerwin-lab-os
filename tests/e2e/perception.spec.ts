@@ -17,8 +17,8 @@ test('driving scene is lazy, supports the original modes and cleans up on close'
  await expect(scene.locator('[data-fsac-total]')).toHaveText(/^[1-9]\d*$/);
  await expect(scene.locator('[data-fsac-visible]')).toHaveText(/^\d+$/);
  await app.getByRole('combobox',{name:'Select course'}).selectOption('skidpad');
- await app.getByRole('button',{name:'Raw returns'}).click();
- await expect(app.getByRole('button',{name:'Raw returns'})).toHaveAttribute('aria-pressed','true');
+ await scene.getByRole('button',{name:'Raw returns',exact:true}).click();
+ await expect(scene.getByRole('button',{name:'Raw returns',exact:true})).toHaveAttribute('aria-pressed','true');
  await app.getByRole('button',{name:'Planning',exact:true}).click();
  await expect(scene).toHaveAttribute('data-mode','planning');
  await app.getByRole('button',{name:'Pause 3D simulation'}).click();
@@ -71,10 +71,10 @@ test('new visitor follows Workbench to the driving demo and ROS 2 evidence on a 
  await expect(app.getByText('Start with raw returns and cone clusters.',{exact:true})).toBeVisible();
  await expect(app.getByRole('button',{name:'Resume 3D simulation'})).toBeInViewport();
  await expect(app.getByRole('button',{name:'Planning',exact:true})).toBeHidden();
- await app.getByRole('button',{name:'Raw returns'}).click();
- await expect(app.getByRole('button',{name:'Raw returns'})).toHaveAttribute('aria-pressed','true');
- await app.getByRole('button',{name:'Cone clusters'}).click();
- await expect(app.getByRole('button',{name:'Cone clusters'})).toHaveAttribute('aria-pressed','true');
+ await scene.getByRole('button',{name:'Raw returns',exact:true}).click();
+ await expect(scene.getByRole('button',{name:'Raw returns',exact:true})).toHaveAttribute('aria-pressed','true');
+ await scene.getByRole('button',{name:'Cone clusters',exact:true}).click();
+ await expect(scene.getByRole('button',{name:'Cone clusters',exact:true})).toHaveAttribute('aria-pressed','true');
  await app.getByText('More controls',{exact:true}).click();
  await app.getByRole('button',{name:'Planning',exact:true}).click();
  await expect(scene).toHaveAttribute('data-mode','planning');
@@ -158,7 +158,7 @@ test('the point-cloud walkthrough keeps coordinates, selection and evidence with
  });
  await page.goto('/?open=perception');
  const app=page.locator('#window-perception');
- const lesson=app.locator('.cloud-lesson');
+ const lesson=app.locator('.cloud-lesson:has([data-cloud-frame])');
  const launch=app.getByRole('button',{name:'点云处理导览'});
  await launch.focus();
  await launch.press('Enter');
@@ -206,7 +206,7 @@ test('F001 pose timeline distinguishes arrival, device time and freshness at 320
 
 test('lesson replay animates, pauses, steps and finishes on the original F001 data',async({page})=>{
  await page.goto('/?open=perception');
- const app=page.locator('#window-perception'),cloud=app.locator('.cloud-lesson').first(),pose=app.locator('.pose-lesson');
+ const app=page.locator('#window-perception'),cloud=app.locator('.cloud-lesson:has([data-cloud-frame])'),pose=app.locator('.pose-lesson');
  await cloud.getByRole('button',{name:'Play walkthrough'}).click();
  await expect(cloud.locator('[data-cloud-sweep]')).toHaveCount(1);
  await cloud.getByRole('button',{name:'Pause',exact:true}).click();
@@ -236,7 +236,7 @@ test('lesson replay animates, pauses, steps and finishes on the original F001 da
 test('reduced motion preserves steps without the moving cloud sweep',async({page})=>{
  await page.emulateMedia({reducedMotion:'reduce'});
  await page.goto('/?open=perception');
- const lesson=page.locator('#window-perception .cloud-lesson').first();
+ const lesson=page.locator('#window-perception .cloud-lesson:has([data-cloud-frame])');
  await lesson.getByRole('button',{name:'Play walkthrough'}).click();
  await expect(lesson.locator('[data-cloud-stage="1"]')).toHaveAttribute('aria-pressed','true');
  await expect(lesson.locator('[data-cloud-sweep]')).toHaveCount(0);
@@ -307,5 +307,37 @@ test('latency playback demonstrates both unchanged delivery and catching an earl
  await lesson.getByRole('button',{name:'Play walkthrough'}).click();
  await expect(lesson.locator('[data-latency-bar="0-0"]')).not.toHaveAttribute('width','0');
  await expect(lesson.locator('[data-latency-cursor]')).toHaveCount(0,{timeout:6500});
+ expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+});
+
+test('the full pipeline plays from F001 to one receipt and keeps blocked and retry branches separate',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.goto('/?open=perception');
+ const app=page.locator('#window-perception'),flow=app.locator('#perception-pipeline');
+ const final=flow.locator('[data-pipeline-step="7"]');
+ await expect(flow).toHaveAttribute('data-pipeline-stage','scan');
+ await app.getByRole('button',{name:'One frame through the full pipeline',exact:true}).click();
+ await expect(flow.getByRole('heading',{level:2})).toBeFocused();
+ await flow.getByRole('button',{name:'Play full pipeline'}).click();
+ await expect(flow).toHaveAttribute('data-pipeline-playing','true');
+ await expect.poll(()=>flow.locator('progress').evaluate((progress:HTMLProgressElement)=>progress.value)).toBeGreaterThan(0);
+ await flow.getByRole('button',{name:'Pause',exact:true}).click();
+ await expect(flow).toHaveAttribute('data-pipeline-playing','false');
+ await flow.getByRole('button',{name:'Reset',exact:true}).click();
+ await flow.getByRole('button',{name:'Advance one step'}).click();
+ await expect(flow).toHaveAttribute('data-pipeline-stage','filter');
+ await flow.getByRole('button',{name:'Play full pipeline'}).click();
+ await expect(flow.locator('[data-pipeline-receipts]')).toHaveAttribute('data-pipeline-receipts','1',{timeout:16000});
+ await expect(flow).toHaveAttribute('data-pipeline-stage','recovery',{timeout:16000});
+ await expect(flow).toHaveAttribute('data-pipeline-playing','false',{timeout:16000});
+ await flow.getByRole('button',{name:'Replace route mid-check'}).click();
+ await flow.locator('[data-pipeline-step="5"]').click();
+ await expect(flow.locator('[data-pipeline-receipts]')).toHaveText('Blocked: different route version');
+ await final.click();
+ await expect(flow.locator('[data-pipeline-receipts]')).toHaveText('Not published');
+ await flow.getByRole('button',{name:'Retry after lost acknowledgement'}).click();
+ await final.click();
+ await expect(flow.locator('[data-pipeline-receipts]')).toHaveAttribute('data-pipeline-duplicate','true');
  expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
 });

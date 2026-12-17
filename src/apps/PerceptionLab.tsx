@@ -8,6 +8,7 @@ import PoseSyncWalkthrough from './perception/PoseSyncWalkthrough';
 import PathClearanceWalkthrough from './perception/PathClearanceWalkthrough';
 import RouteHandoffWalkthrough from './perception/RouteHandoffWalkthrough';
 import LatencyWalkthrough from './perception/LatencyWalkthrough';
+import PipelineWalkthrough from './perception/PipelineWalkthrough';
 import './perception-lab.css';
 
 const course=createFsacCourse('autocross');
@@ -21,6 +22,7 @@ export default function PerceptionLab({visible,openApp}:AppContext){
  const {language,t}=useLanguage(), zh=language.startsWith('zh');
  const id=useId();
  const lessonHeading=useId();
+ const pipelineHeading=useId();
  const comparisonHintId=useId();
  const scanTitleId=useId();
  const defaultMoreControls=useRef(typeof window!=='undefined'&&window.matchMedia('(min-width: 700px)').matches);
@@ -42,6 +44,7 @@ export default function PerceptionLab({visible,openApp}:AppContext){
   <header className="perception-intro">
    <div><h1>{t('Driving Perception')}</h1><p>{text('原个人主页的交互演示 · 程序化赛道和预设车辆运动，不是实车数据。','The original portfolio demo · procedural course and preset vehicle motion, not real vehicle data.')}</p></div>
    <div className="scene-buttons">
+    <button className="quiet" type="button" onClick={()=>{const heading=document.getElementById(pipelineHeading);heading?.scrollIntoView({block:'start'});heading?.focus({preventScroll:true})}}>{t('One frame through the full pipeline')}</button>
     <button className="quiet" type="button" onClick={()=>{const heading=document.getElementById(lessonHeading);heading?.scrollIntoView({block:'start'});heading?.focus({preventScroll:true})}}>{t('Point cloud walkthrough')}</button>
    <button className="quiet" type="button" onClick={()=>openApp('ros2')}>{text('查看 ROS 2 项目','View ROS 2 project')}</button>
    </div>
@@ -109,6 +112,7 @@ export default function PerceptionLab({visible,openApp}:AppContext){
    </div>
    <p className="scene-status" data-scene-status role="status">{text('静态赛道预览 · 左红、右蓝、停车黄','Static track preview · red left, blue right, yellow stop area')}</p>
   </div>
+  <PipelineWalkthrough visible={visible} headingId={pipelineHeading}/>
   <PointCloudWalkthrough headingId={lessonHeading} visible={visible}/>
   <PoseSyncWalkthrough visible={visible}/>
   <PathClearanceWalkthrough visible={visible}/>

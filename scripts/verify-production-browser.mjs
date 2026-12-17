@@ -92,6 +92,14 @@ try{
    const scene=perceptionPage.locator('#window-perception');
    await expect(scene.getByRole('heading',{name:'Driving Perception'})).toBeVisible({timeout:20000});
    await expect(scene.getByText(/not real vehicle data/)).toBeVisible();
+   const flow=scene.locator('#perception-pipeline');
+   await expect(flow).toHaveAttribute('data-pipeline-stage','scan');
+   await scene.getByRole('button',{name:'One frame through the full pipeline',exact:true}).click();
+   await expect(flow.getByRole('heading',{level:2})).toBeFocused();
+   await flow.getByRole('button',{name:'Play full pipeline'}).click();
+   await expect(flow).toHaveAttribute('data-pipeline-stage','recovery',{timeout:20000});
+   await expect(flow).toHaveAttribute('data-pipeline-playing','false',{timeout:20000});
+   await expect(flow.locator('[data-pipeline-receipts]')).toHaveText('Received once');
    await expect(scene.locator('iframe')).toHaveCount(0);
    await expect(scene.locator('[data-scene-status]')).toBeVisible();
    await expect(scene.locator('[data-scene-scan]')).toHaveAttribute('role','img');
@@ -187,7 +195,11 @@ try{
   if(atLeast('1.3.0')){
    const missionURL=new URL(root);missionURL.searchParams.set('open','mission');missionURL.searchParams.set('revision',commit);
    assert.ok((await page.goto(missionURL.href,{waitUntil:'domcontentloaded'}))?.ok());
-   const mission=page.locator('#window-mission');await expect(mission.getByRole('heading',{name:'Mission Control'})).toBeVisible({timeout:20000});
+   const mission=page.locator('#window-mission');
+   await expect(mission.getByRole('heading',{name:'Mission Control'})).toBeVisible({timeout:20000}).catch(async error=>{
+    console.error('Mission deep-link diagnostic:',page.url(),await mission.innerText({timeout:1000}).catch(()=>'(window missing)'));
+    throw error;
+   });
    await expect(mission.locator('.engineering-card')).toHaveCount(5,{timeout:20000});
    await mission.getByRole('combobox',{name:'Project'}).selectOption('physvis');await expect(mission.locator('.engineering-card')).toHaveCount(1);
    await expect(mission.locator('[data-feed-kind="ci"] [data-feed-status]')).toBeVisible();await expect(mission.locator('[data-feed-kind="deployment"] [data-feed-status]')).toBeVisible();
@@ -360,6 +372,20 @@ try{
    await assistant.getByRole('button',{name:'Find notes: SimulationResult',exact:true}).click();await expect(assistant.locator('[data-resource-id="note:physics"]')).toBeVisible();
    await expect(page.locator('iframe')).toHaveCount(0);
   }
+  const drivingURL=new URL(root);drivingURL.searchParams.set('open','perception');drivingURL.searchParams.set('revision',commit);
+  assert.ok((await page.goto(drivingURL.href,{waitUntil:'domcontentloaded'}))?.ok());
+  const driving=page.locator('#window-perception');
+  const flow=driving.locator('#perception-pipeline');
+  await expect(flow.getByRole('heading',{level:2})).toBeVisible({timeout:20000});
+  await flow.getByRole('button',{name:'Replace route mid-check'}).click();
+  await flow.locator('[data-pipeline-step="5"]').click();
+  await expect(flow.locator('[data-pipeline-receipts]')).toHaveText('Blocked: different route version');
+  await flow.locator('[data-pipeline-step="7"]').click();
+  await expect(flow.locator('[data-pipeline-receipts]')).toHaveText('Not published');
+  await flow.getByRole('button',{name:'Retry after lost acknowledgement'}).click();
+  await flow.locator('[data-pipeline-step="7"]').click();
+  await expect(flow.locator('[data-pipeline-receipts]')).toHaveAttribute('data-pipeline-duplicate','true');
+  assert.ok(await driving.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)<=1);
   const pidURL=new URL(root);pidURL.searchParams.set('open','playground');pidURL.searchParams.set('experiment','pid');pidURL.searchParams.set('revision',commit);
   assert.ok((await page.goto(pidURL.href,{waitUntil:'domcontentloaded'}))?.ok());
   const playground=page.locator('#window-playground');
