@@ -680,5 +680,10 @@
   "Arrived after deadline": "Arrivée hors délai",
   "Too old": "Trop ancienne",
   "Eligible": "Admissible",
-  "Ten offline replay runs retained every INS message in the isolated history. This does not validate sensor calibration or prove every live deadline was met.": "Dix rejeux hors ligne ont conservé tous les messages INS dans l’historique isolé. Cela ne valide ni l’étalonnage des capteurs ni toutes les échéances en direct."
+  "Ten offline replay runs retained every INS message in the isolated history. This does not validate sensor calibration or prove every live deadline was met.": "Dix rejeux hors ligne ont conservé tous les messages INS dans l’historique isolé. Cela ne valide ni l’étalonnage des capteurs ni toutes les échéances en direct.",
+  "Play walkthrough": "Lire la démonstration",
+  "Advance one step": "Avancer d’une étape",
+  "Walkthrough progress": "Progression de la démonstration",
+  "Candidate so far": "Candidat provisoire",
+  "Awaiting arrival": "Pas encore arrivé"
 }

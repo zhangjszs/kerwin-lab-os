@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import {useLanguage} from '../../core/i18n';
 import {baseline,candidate,candidates,center,frame,kept,radius,sameMembership,type Point} from './point-cloud-lesson';
+import {LessonTransport,useLessonReplay} from './lesson-replay';
 import './point-cloud-lesson.css';
 
 const labels=['Raw point cloud','After filtering','Cluster candidates'] as const;
@@ -14,9 +15,13 @@ const clusterId=new Map(candidates.flatMap((group,i)=>group.map(j=>[j,i] as cons
 const colors=['#ffd074','#7cdbff','#a3e5a2','#ff9ca6','#d4bbff','#6de8d3','#faf3ac'];
 const project=([x,y]:Point)=>[190+x*48,244-y*24] as const;
 
-export default function PointCloudWalkthrough({headingId}:{headingId:string}){
+const milestones=[0,.34,.68,1] as const;
+export default function PointCloudWalkthrough({headingId,visible}:{headingId:string;visible:boolean}){
  const {t}=useLanguage();
- const [stage,setStage]=useState(0),[picked,setPicked]=useState<number|null>(null);
+ const replay=useLessonReplay(visible),[picked,setPicked]=useState<number|null>(null);
+ const stage=replay.position<.34?0:replay.position<.68?1:2;
+ const animated=!replay.reduced&&!milestones.some(n=>Math.abs(n-replay.position)<1e-8);
+ const phase=Math.min(1,Math.max(0,(replay.position-milestones[stage])/.26));
  const [method,setMethod]=useState<'tree'|'grid'>('tree'),[step,setStep]=useState(0);
  const groups=method==='tree'?baseline:candidate;
  const group=picked===null?null:candidates[picked];
@@ -27,8 +32,9 @@ export default function PointCloudWalkthrough({headingId}:{headingId:string}){
    <h2 id={headingId} tabIndex={-1}>{t('Point cloud walkthrough')}</h2>
    <p>{t('One fixed synthetic frame, from raw returns to cone candidates. No recorded sensor data.')}</p>
   </header>
+  <LessonTransport replay={replay} anchors={milestones}/>
   <div className="cloud-toggle" role="group" aria-label={t('Processing stage')}>
-   {labels.map((label,i)=><button key={label} type="button" aria-pressed={stage===i} data-cloud-stage={i} onClick={()=>setStage(i)}>{String(i+1).padStart(2,'0')} · {t(label)}</button>)}
+   {labels.map((label,i)=><button key={label} type="button" aria-pressed={stage===i} data-cloud-stage={i} onClick={()=>replay.seek(milestones[i])}>{String(i+1).padStart(2,'0')} · {t(label)}</button>)}
   </div>
   <div className="cloud-grid">
    <figure className="cloud-figure">
@@ -37,17 +43,18 @@ export default function PointCloudWalkthrough({headingId}:{headingId:string}){
      {[-3,-2,-1,0,1,2,3].map(x=><path key={x} d={'M'+(190+x*48)+' 14V244'} stroke={x===0?'#55738e':'#263b51'}/>)}
      {[1,2,3,4,5,6,7,8,9].map(y=><path key={y} d={'M28 '+(244-y*24)+'H352'} stroke="#263b51"/>)}
      <text x="13" y="18">y / m</text><text x="334" y="240">x / m</text>
+     {animated&&stage===0&&<path data-cloud-sweep d={'M28 '+(242-224*phase)+'H352'} stroke="#7cdbff" strokeWidth="1.5" opacity={.5}/>}
      {frame.map((p,i)=>{
       const [x,y]=project(p), rejected=!keptSet.has(i), groupIndex=clusterId.get(i), selected=ids.has(i);
       if(stage===2&&rejected)return null;
-      if(stage===1&&rejected)return <path data-cloud-rejected key={i} d={'M'+(x-2)+' '+(y-2)+'l4 4m0 -4l-4 4'} stroke="#8492a0" opacity=".55"/>;
+      if(stage===1&&rejected)return <path data-cloud-rejected key={i} d={'M'+(x-2)+' '+(y-2)+'l4 4m0 -4l-4 4'} stroke="#8492a0" opacity={animated ? .95-.72*phase : .55}/>;
       return <circle data-cloud-point={i} data-cloud-selected={selected?true:undefined} key={i} cx={x} cy={y}
        r={selected?3.7:stage===2?2.8:2.3} fill={selected?'#fff5c7':stage===2&&groupIndex!==undefined?colors[groupIndex]:'#bbc5d1'}
-       opacity={group&&!selected ? .32 : 1}/>;
+       opacity={group&&!selected ? .32 : animated&&stage===0&&y<242-224*phase ? .18 : 1}/>;
      })}
      {stage===2&&candidates.map((members,i)=>{
       const [x,y]=project(center(members));
-      return <g key={i} data-cloud-marker={i+1} onClick={()=>setPicked(picked===i?null:i)} className="cloud-marker">
+      return <g key={i} data-cloud-marker={i+1} onClick={()=>setPicked(picked===i?null:i)} className="cloud-marker" opacity={animated?Math.max(.15,Math.min(1,phase*2-i*.19)):1}>
        <circle cx={x} cy={y} r={18} fill="transparent"/>
        <circle cx={x} cy={y} r={12} fill="none" stroke={colors[i]} strokeWidth={picked===i?2.5:1}/>
        <text x={x+13} y={y-6}>{'#'+(i+1)}</text>

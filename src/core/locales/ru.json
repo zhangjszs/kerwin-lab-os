@@ -680,5 +680,10 @@
   "Arrived after deadline": "Пришла после срока",
   "Too old": "Устарела",
   "Eligible": "Допустима",
-  "Ten offline replay runs retained every INS message in the isolated history. This does not validate sensor calibration or prove every live deadline was met.": "Десять офлайн-прогонов сохранили все сообщения INS в изолированной истории. Это не подтверждает калибровку датчиков или соблюдение всех онлайн-сроков."
+  "Ten offline replay runs retained every INS message in the isolated history. This does not validate sensor calibration or prove every live deadline was met.": "Десять офлайн-прогонов сохранили все сообщения INS в изолированной истории. Это не подтверждает калибровку датчиков или соблюдение всех онлайн-сроков.",
+  "Play walkthrough": "Запустить демонстрацию",
+  "Advance one step": "Шаг вперёд",
+  "Walkthrough progress": "Ход демонстрации",
+  "Candidate so far": "Предварительный кандидат",
+  "Awaiting arrival": "Ещё не поступила"
 }

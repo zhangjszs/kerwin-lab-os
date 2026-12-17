@@ -680,5 +680,10 @@
   "Arrived after deadline": "超时到达",
   "Too old": "位姿过旧",
   "Eligible": "可选",
-  "Ten offline replay runs retained every INS message in the isolated history. This does not validate sensor calibration or prove every live deadline was met.": "十轮离线回放中，隔离历史保存了全部 INS 消息。这不能证明传感器已标定，也不能证明在线时限全部达标。"
+  "Ten offline replay runs retained every INS message in the isolated history. This does not validate sensor calibration or prove every live deadline was met.": "十轮离线回放中，隔离历史保存了全部 INS 消息。这不能证明传感器已标定，也不能证明在线时限全部达标。",
+  "Play walkthrough": "播放演示",
+  "Advance one step": "单步前进",
+  "Walkthrough progress": "演示进度",
+  "Candidate so far": "当前候选，尚未定案",
+  "Awaiting arrival": "尚未到达"
 }

@@ -680,5 +680,10 @@
   "Arrived after deadline": "期限後に到着",
   "Too old": "古すぎる",
   "Eligible": "候補",
-  "Ten offline replay runs retained every INS message in the isolated history. This does not validate sensor calibration or prove every live deadline was met.": "10 回のオフライン再生で隔離した履歴に全 INS メッセージを保持しました。校正やオンライン期限を保証する結果ではありません。"
+  "Ten offline replay runs retained every INS message in the isolated history. This does not validate sensor calibration or prove every live deadline was met.": "10 回のオフライン再生で隔離した履歴に全 INS メッセージを保持しました。校正やオンライン期限を保証する結果ではありません。",
+  "Play walkthrough": "解説を再生",
+  "Advance one step": "一段進む",
+  "Walkthrough progress": "再生の進捗",
+  "Candidate so far": "現時点の候補（未確定）",
+  "Awaiting arrival": "到着待ち"
 }

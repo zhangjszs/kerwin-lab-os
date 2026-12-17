@@ -203,3 +203,44 @@ test('F001 pose timeline distinguishes arrival, device time and freshness at 320
  await expect(lesson.locator('[data-pose-selected]')).toHaveAttribute('data-pose-selected','C');
  expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
 });
+
+test('lesson replay animates, pauses, steps and finishes on the original F001 data',async({page})=>{
+ await page.goto('/?open=perception');
+ const app=page.locator('#window-perception'),cloud=app.locator('.cloud-lesson').first(),pose=app.locator('.pose-lesson');
+ await cloud.getByRole('button',{name:'Play walkthrough'}).click();
+ await expect(cloud.locator('[data-cloud-sweep]')).toHaveCount(1);
+ await cloud.getByRole('button',{name:'Pause',exact:true}).click();
+ const sweep=await cloud.locator('[data-cloud-sweep]').getAttribute('d');
+ await page.waitForTimeout(220);
+ await expect(cloud.locator('[data-cloud-sweep]')).toHaveAttribute('d',sweep!);
+ await cloud.getByRole('button',{name:'Advance one step'}).click();
+ await expect(cloud.locator('[data-cloud-stage="1"]')).toHaveAttribute('aria-pressed','true');
+ await expect(cloud.locator('[data-cloud-rejected]').first()).toBeVisible();
+ await cloud.getByRole('button',{name:'Play walkthrough'}).click();
+ await expect(cloud.locator('[data-cloud-stage="2"]')).toHaveAttribute('aria-pressed','true');
+ await expect(cloud.locator('[data-cloud-frame]')).toHaveAttribute('data-cloud-frame','synthetic-01');
+ await pose.getByRole('button',{name:'Play walkthrough'}).click();
+ await expect(pose.locator('[data-pose-cursor]')).toHaveCount(1);
+ const before=await pose.locator('[data-pose-cursor]').getAttribute('d');
+ await expect(pose.locator('[data-pose-cursor]')).not.toHaveAttribute('d',before!);
+ await pose.getByRole('button',{name:'Pause',exact:true}).click();
+ const paused=await pose.locator('[data-pose-cursor]').getAttribute('d');
+ await page.waitForTimeout(220);
+ await expect(pose.locator('[data-pose-cursor]')).toHaveAttribute('d',paused!);
+ await pose.getByRole('button',{name:'Play walkthrough'}).click();
+ await expect(pose.locator('[data-pose-cursor]')).toHaveCount(0,{timeout:6000});
+ await expect(pose.locator('[data-pose-selected]')).toHaveAttribute('data-pose-selected','B');
+ await expect(pose.locator('[data-pose-row="D"]')).toHaveAttribute('data-pose-state','future');
+});
+
+test('reduced motion preserves steps without the moving cloud sweep',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/?open=perception');
+ const lesson=page.locator('#window-perception .cloud-lesson').first();
+ await lesson.getByRole('button',{name:'Play walkthrough'}).click();
+ await expect(lesson.locator('[data-cloud-stage="1"]')).toHaveAttribute('aria-pressed','true');
+ await expect(lesson.locator('[data-cloud-sweep]')).toHaveCount(0);
+ await lesson.getByRole('button',{name:'Pause',exact:true}).click();
+ await lesson.getByRole('button',{name:'Advance one step'}).click();
+ await expect(lesson.locator('[data-cloud-stage="2"]')).toHaveAttribute('aria-pressed','true');
+});

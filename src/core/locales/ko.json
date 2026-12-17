@@ -680,5 +680,10 @@
   "Arrived after deadline": "마감 이후 도착",
   "Too old": "너무 오래됨",
   "Eligible": "사용 가능",
-  "Ten offline replay runs retained every INS message in the isolated history. This does not validate sensor calibration or prove every live deadline was met.": "오프라인 재생 10회에서 격리 이력이 모든 INS 메시지를 보존했습니다. 센서 보정이나 온라인 기한 충족을 입증하지 않습니다."
+  "Ten offline replay runs retained every INS message in the isolated history. This does not validate sensor calibration or prove every live deadline was met.": "오프라인 재생 10회에서 격리 이력이 모든 INS 메시지를 보존했습니다. 센서 보정이나 온라인 기한 충족을 입증하지 않습니다.",
+  "Play walkthrough": "안내 재생",
+  "Advance one step": "한 단계 진행",
+  "Walkthrough progress": "재생 진행률",
+  "Candidate so far": "현재 후보(미확정)",
+  "Awaiting arrival": "도착 전"
 }

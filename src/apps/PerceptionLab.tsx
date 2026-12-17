@@ -106,7 +106,7 @@ export default function PerceptionLab({visible,openApp}:AppContext){
    </div>
    <p className="scene-status" data-scene-status role="status">{text('静态赛道预览 · 左红、右蓝、停车黄','Static track preview · red left, blue right, yellow stop area')}</p>
   </div>
-  <PointCloudWalkthrough headingId={lessonHeading}/>
-  <PoseSyncWalkthrough/>
+  <PointCloudWalkthrough headingId={lessonHeading} visible={visible}/>
+  <PoseSyncWalkthrough visible={visible}/>
  </div>;
 }

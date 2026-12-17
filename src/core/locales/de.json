@@ -680,5 +680,10 @@
   "Arrived after deadline": "Zu spät angekommen",
   "Too old": "Zu alt",
   "Eligible": "Zulässig",
-  "Ten offline replay runs retained every INS message in the isolated history. This does not validate sensor calibration or prove every live deadline was met.": "Zehn Offline-Durchläufe behielten alle INS-Nachrichten im isolierten Verlauf. Das belegt weder die Sensorkalibrierung noch die Einhaltung aller Online-Fristen."
+  "Ten offline replay runs retained every INS message in the isolated history. This does not validate sensor calibration or prove every live deadline was met.": "Zehn Offline-Durchläufe behielten alle INS-Nachrichten im isolierten Verlauf. Das belegt weder die Sensorkalibrierung noch die Einhaltung aller Online-Fristen.",
+  "Play walkthrough": "Ablauf abspielen",
+  "Advance one step": "Einen Schritt weiter",
+  "Walkthrough progress": "Fortschritt",
+  "Candidate so far": "Bisheriger Kandidat",
+  "Awaiting arrival": "Noch nicht eingetroffen"
 }

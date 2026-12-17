@@ -680,5 +680,10 @@
   "Arrived after deadline",
   "Too old",
   "Eligible",
-  "Ten offline replay runs retained every INS message in the isolated history. This does not validate sensor calibration or prove every live deadline was met."
+  "Ten offline replay runs retained every INS message in the isolated history. This does not validate sensor calibration or prove every live deadline was met.",
+  "Play walkthrough",
+  "Advance one step",
+  "Walkthrough progress",
+  "Candidate so far",
+  "Awaiting arrival"
 ]

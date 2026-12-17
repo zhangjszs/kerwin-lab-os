@@ -107,11 +107,12 @@ try{
     await step.click();
     assert.ok(Math.abs(parseFloat(await time.innerText())-before-.125)<.002);
    }
-   const walkthrough=scene.locator('.cloud-lesson');
+   const walkthrough=scene.locator('.cloud-lesson:has([data-cloud-frame])');
    await scene.getByRole('button',{name:'Point cloud walkthrough'}).click();
    const frame=walkthrough.locator('[data-cloud-frame]');
    await expect(frame).toHaveAttribute('data-cloud-frame','synthetic-01');
-   await walkthrough.locator('[data-cloud-stage="1"]').click();
+   await walkthrough.getByRole('button',{name:'Advance one step'}).click();
+   await expect(walkthrough.locator('[data-cloud-stage="1"]')).toHaveAttribute('aria-pressed','true');
    assert.ok(await frame.locator('[data-cloud-rejected]').count());
    await walkthrough.locator('[data-cloud-stage="2"]').click();
    await walkthrough.getByRole('button',{name:'Candidate 1',exact:true}).click();
@@ -126,6 +127,9 @@ try{
    await expect(sync.locator('[data-pose-selected]')).toHaveAttribute('data-pose-selected','A');
    await sync.getByRole('slider',{name:'Maximum pose age'}).fill('5');
    await expect(sync.locator('[data-pose-selected]')).toHaveText('No eligible pose');
+   await sync.getByRole('button',{name:'Play walkthrough'}).click();
+   await expect(sync.locator('[data-pose-cursor]')).toHaveCount(1);
+   await sync.getByRole('button',{name:'Pause',exact:true}).click();
    await scene.getByRole('button',{name:'View ROS 2 project'}).click();
    const project=perceptionPage.locator('#window-ros2');
    await expect(project.getByText('My contribution',{exact:true})).toBeVisible();
