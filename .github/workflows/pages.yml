@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: node --check scripts/verify-production-browser.mjs
       - run: npm test
       - run: npm run snapshot
@@ -79,7 +79,7 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - run: npm run verify:release
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
       - run: npm run verify:browser
   archive-release:
