@@ -685,5 +685,18 @@
   "Advance one step",
   "Walkthrough progress",
   "Candidate so far",
-  "Awaiting arrival"
+  "Awaiting arrival",
+  "Path clearance: why reject a candidate?",
+  "Reuse the cone centres from F001. On each segment, measure the shortest distance from the centreline to a cone centre.",
+  "Route candidates",
+  "Straight candidate",
+  "Offset candidate",
+  "Minimum centreline clearance",
+  "Route segments and nearest cone centre",
+  "Below the clearance limit",
+  "Passes this centreline check",
+  "Checking route",
+  "Segments checked",
+  "Closest cone",
+  "Only centreline-to-cone distance is checked here. This is not a vehicle envelope or a closed-loop safety check."
 ]

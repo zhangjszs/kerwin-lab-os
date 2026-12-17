@@ -685,5 +685,18 @@
   "Advance one step": "한 단계 진행",
   "Walkthrough progress": "재생 진행률",
   "Candidate so far": "현재 후보(미확정)",
-  "Awaiting arrival": "도착 전"
+  "Awaiting arrival": "도착 전",
+  "Path clearance: why reject a candidate?": "경로 여유 거리: 왜 이 후보를 거부할까요?",
+  "Reuse the cone centres from F001. On each segment, measure the shortest distance from the centreline to a cone centre.": "F001의 콘 중심을 재사용하고 각 구간에서 경로 중심선과 콘 중심 사이의 최단 거리를 구합니다.",
+  "Route candidates": "경로 후보",
+  "Straight candidate": "직선 후보",
+  "Offset candidate": "우회 후보",
+  "Minimum centreline clearance": "중심선 최소 간격 기준",
+  "Route segments and nearest cone centre": "경로 구간과 가장 가까운 콘 중심",
+  "Below the clearance limit": "거부: 간격이 기준 미만",
+  "Passes this centreline check": "중심선 검사 통과",
+  "Checking route": "경로 검사 중",
+  "Segments checked": "검사한 구간",
+  "Closest cone": "가장 가까운 콘",
+  "Only centreline-to-cone distance is checked here. This is not a vehicle envelope or a closed-loop safety check.": "중심선과 콘 중심 거리만 확인합니다. 차량 외곽이나 폐루프 안전 검증이 아닙니다."
 }

@@ -685,5 +685,18 @@
   "Advance one step": "單步前進",
   "Walkthrough progress": "示範進度",
   "Candidate so far": "目前候選，尚未定案",
-  "Awaiting arrival": "尚未抵達"
+  "Awaiting arrival": "尚未抵達",
+  "Path clearance: why reject a candidate?": "路徑淨空：為什麼拒絕這條候選？",
+  "Reuse the cone centres from F001. On each segment, measure the shortest distance from the centreline to a cone centre.": "沿用 F001 的錐桶中心，逐段計算路徑中心線到錐桶中心的最短距離。",
+  "Route candidates": "候選路徑",
+  "Straight candidate": "直線路徑",
+  "Offset candidate": "繞行路徑",
+  "Minimum centreline clearance": "中心線最小淨距門檻",
+  "Route segments and nearest cone centre": "路徑線段與最近錐桶中心",
+  "Below the clearance limit": "拒絕：淨距低於門檻",
+  "Passes this centreline check": "通過此次中心線檢查",
+  "Checking route": "正在檢查路徑",
+  "Segments checked": "已檢查線段",
+  "Closest cone": "最近錐桶",
+  "Only centreline-to-cone distance is checked here. This is not a vehicle envelope or a closed-loop safety check.": "這裡只檢查中心線到錐桶中心的距離，不代表車身包絡或實車閉環安全驗證。"
 }

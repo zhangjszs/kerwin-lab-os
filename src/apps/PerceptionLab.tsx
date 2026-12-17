@@ -5,6 +5,7 @@ import {useLanguage} from '../core/i18n';
 import {createFsacCourse} from './perception/fsac-track';
 import PointCloudWalkthrough from './perception/PointCloudWalkthrough';
 import PoseSyncWalkthrough from './perception/PoseSyncWalkthrough';
+import PathClearanceWalkthrough from './perception/PathClearanceWalkthrough';
 import './perception-lab.css';
 
 const course=createFsacCourse('autocross');
@@ -108,5 +109,6 @@ export default function PerceptionLab({visible,openApp}:AppContext){
   </div>
   <PointCloudWalkthrough headingId={lessonHeading} visible={visible}/>
   <PoseSyncWalkthrough visible={visible}/>
+  <PathClearanceWalkthrough visible={visible}/>
  </div>;
 }

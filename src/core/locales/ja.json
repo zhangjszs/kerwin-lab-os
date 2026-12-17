@@ -685,5 +685,18 @@
   "Advance one step": "一段進む",
   "Walkthrough progress": "再生の進捗",
   "Candidate so far": "現時点の候補（未確定）",
-  "Awaiting arrival": "到着待ち"
+  "Awaiting arrival": "到着待ち",
+  "Path clearance: why reject a candidate?": "経路離隔：候補をなぜ棄却する？",
+  "Reuse the cone centres from F001. On each segment, measure the shortest distance from the centreline to a cone centre.": "F001 のコーン中心を使い、各区間で経路中心線からコーン中心までの最短距離を求めます。",
+  "Route candidates": "経路候補",
+  "Straight candidate": "直進候補",
+  "Offset candidate": "迂回候補",
+  "Minimum centreline clearance": "中心線の最小離隔しきい値",
+  "Route segments and nearest cone centre": "経路区間と最も近いコーン中心",
+  "Below the clearance limit": "棄却：離隔がしきい値未満",
+  "Passes this centreline check": "中心線の離隔検査を通過",
+  "Checking route": "経路を検査中",
+  "Segments checked": "確認済み区間",
+  "Closest cone": "最も近いコーン",
+  "Only centreline-to-cone distance is checked here. This is not a vehicle envelope or a closed-loop safety check.": "ここで確認するのは中心線とコーン中心の距離のみです。車体包絡や閉ループの安全性は検証しません。"
 }

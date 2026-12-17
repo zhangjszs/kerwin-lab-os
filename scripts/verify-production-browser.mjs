@@ -130,6 +130,10 @@ try{
    await sync.getByRole('button',{name:'Play walkthrough'}).click();
    await expect(sync.locator('[data-pose-cursor]')).toHaveCount(1);
    await sync.getByRole('button',{name:'Pause',exact:true}).click();
+   const clearance=scene.locator('.path-lesson');
+   await expect(clearance.locator('[data-path-verdict]')).toHaveAttribute('data-path-verdict','reject');
+   await clearance.getByRole('button',{name:'Offset candidate'}).click();
+   await expect(clearance.locator('[data-path-verdict]')).toHaveAttribute('data-path-verdict','pass');
    await scene.getByRole('button',{name:'View ROS 2 project'}).click();
    const project=perceptionPage.locator('#window-ros2');
    await expect(project.getByText('My contribution',{exact:true})).toBeVisible();

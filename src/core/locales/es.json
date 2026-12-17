@@ -685,5 +685,18 @@
   "Advance one step": "Avanzar un paso",
   "Walkthrough progress": "Progreso de la demostración",
   "Candidate so far": "Candidato provisional",
-  "Awaiting arrival": "Aún no ha llegado"
+  "Awaiting arrival": "Aún no ha llegado",
+  "Path clearance: why reject a candidate?": "Distancia libre: ¿por qué rechazar esta ruta?",
+  "Reuse the cone centres from F001. On each segment, measure the shortest distance from the centreline to a cone centre.": "Usar los centros de conos de F001 y medir en cada segmento la distancia mínima del eje al centro de un cono.",
+  "Route candidates": "Rutas candidatas",
+  "Straight candidate": "Ruta recta",
+  "Offset candidate": "Ruta desplazada",
+  "Minimum centreline clearance": "Distancia mínima al eje",
+  "Route segments and nearest cone centre": "Segmentos y centro del cono más cercano",
+  "Below the clearance limit": "Rechazo: distancia insuficiente",
+  "Passes this centreline check": "Supera esta comprobación del eje",
+  "Checking route": "Comprobando la ruta",
+  "Segments checked": "Segmentos comprobados",
+  "Closest cone": "Cono más cercano",
+  "Only centreline-to-cone distance is checked here. This is not a vehicle envelope or a closed-loop safety check.": "Solo se verifica la distancia del eje al centro del cono, no el contorno del vehículo ni la seguridad en lazo cerrado."
 }

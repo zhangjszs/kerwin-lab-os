@@ -685,5 +685,18 @@
   "Advance one step": "Avancer d’une étape",
   "Walkthrough progress": "Progression de la démonstration",
   "Candidate so far": "Candidat provisoire",
-  "Awaiting arrival": "Pas encore arrivé"
+  "Awaiting arrival": "Pas encore arrivé",
+  "Path clearance: why reject a candidate?": "Dégagement : pourquoi rejeter cette trajectoire ?",
+  "Reuse the cone centres from F001. On each segment, measure the shortest distance from the centreline to a cone centre.": "Réutiliser les centres de cônes de F001 et mesurer, par segment, la distance minimale entre le centre d’un cône et l’axe.",
+  "Route candidates": "Trajectoires candidates",
+  "Straight candidate": "Trajectoire droite",
+  "Offset candidate": "Trajectoire décalée",
+  "Minimum centreline clearance": "Dégagement minimal de l’axe",
+  "Route segments and nearest cone centre": "Segments et centre du cône le plus proche",
+  "Below the clearance limit": "Rejet : dégagement insuffisant",
+  "Passes this centreline check": "Contrôle de l’axe réussi",
+  "Checking route": "Contrôle en cours",
+  "Segments checked": "Segments contrôlés",
+  "Closest cone": "Cône le plus proche",
+  "Only centreline-to-cone distance is checked here. This is not a vehicle envelope or a closed-loop safety check.": "Seule la distance de l’axe au centre d’un cône est vérifiée, ni le gabarit du véhicule ni la sécurité en boucle fermée."
 }

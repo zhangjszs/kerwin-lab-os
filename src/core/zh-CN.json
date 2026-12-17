@@ -685,5 +685,18 @@
   "Advance one step": "单步前进",
   "Walkthrough progress": "演示进度",
   "Candidate so far": "当前候选，尚未定案",
-  "Awaiting arrival": "尚未到达"
+  "Awaiting arrival": "尚未到达",
+  "Path clearance: why reject a candidate?": "路径净空：为什么拒绝这条候选？",
+  "Reuse the cone centres from F001. On each segment, measure the shortest distance from the centreline to a cone centre.": "复用 F001 的锥桶中心，逐段计算路径中心线到锥桶中心的最短距离。",
+  "Route candidates": "候选路径",
+  "Straight candidate": "直线路径",
+  "Offset candidate": "绕行路径",
+  "Minimum centreline clearance": "中心线最小净距阈值",
+  "Route segments and nearest cone centre": "路径线段与最近锥桶中心",
+  "Below the clearance limit": "拒绝：净距低于阈值",
+  "Passes this centreline check": "通过本次中心线检查",
+  "Checking route": "正在检查路径",
+  "Segments checked": "已检查线段",
+  "Closest cone": "最近锥桶",
+  "Only centreline-to-cone distance is checked here. This is not a vehicle envelope or a closed-loop safety check.": "这里只检查中心线到锥桶中心的距离，不代表车身包络或实车闭环安全验证。"
 }

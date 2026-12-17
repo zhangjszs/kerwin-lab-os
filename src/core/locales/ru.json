@@ -685,5 +685,18 @@
   "Advance one step": "Шаг вперёд",
   "Walkthrough progress": "Ход демонстрации",
   "Candidate so far": "Предварительный кандидат",
-  "Awaiting arrival": "Ещё не поступила"
+  "Awaiting arrival": "Ещё не поступила",
+  "Path clearance: why reject a candidate?": "Просвет маршрута: почему кандидат отклонён?",
+  "Reuse the cone centres from F001. On each segment, measure the shortest distance from the centreline to a cone centre.": "Используем центры конусов из F001 и на каждом отрезке измеряем кратчайшее расстояние от осевой линии до центра конуса.",
+  "Route candidates": "Кандидаты маршрута",
+  "Straight candidate": "Прямой маршрут",
+  "Offset candidate": "Маршрут с обходом",
+  "Minimum centreline clearance": "Минимальный просвет осевой линии",
+  "Route segments and nearest cone centre": "Отрезки маршрута и ближайший центр конуса",
+  "Below the clearance limit": "Отклонено: просвет ниже порога",
+  "Passes this centreline check": "Проверка осевой линии пройдена",
+  "Checking route": "Идёт проверка маршрута",
+  "Segments checked": "Проверено отрезков",
+  "Closest cone": "Ближайший конус",
+  "Only centreline-to-cone distance is checked here. This is not a vehicle envelope or a closed-loop safety check.": "Проверяется только расстояние от осевой линии до центра конуса, не габариты автомобиля и не безопасность замкнутого контура."
 }

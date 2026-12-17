@@ -244,3 +244,24 @@ test('reduced motion preserves steps without the moving cloud sweep',async({page
  await lesson.getByRole('button',{name:'Advance one step'}).click();
  await expect(lesson.locator('[data-cloud-stage="2"]')).toHaveAttribute('aria-pressed','true');
 });
+
+test('F001 clearance playback distinguishes the rejected line, alternate route and stricter threshold',async({page})=>{
+ await page.setViewportSize({width:320,height:690});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/?open=perception');
+ const app=page.locator('#window-perception'),lesson=app.locator('.path-lesson');
+ const verdict=lesson.locator('[data-path-verdict]');
+ await expect(verdict).toHaveAttribute('data-path-verdict','reject');
+ await expect(lesson.getByText('#1 · 0.24 m')).toBeVisible();
+ await lesson.getByRole('button',{name:'Offset candidate'}).click();
+ await expect(verdict).toHaveAttribute('data-path-verdict','pass');
+ await lesson.getByRole('button',{name:'Reset',exact:true}).click();
+ await expect(verdict).toHaveAttribute('data-path-verdict','pending');
+ await lesson.getByRole('button',{name:'Advance one step'}).click();
+ await expect(lesson.locator('[data-path-state="pending"]')).toHaveCount(3);
+ await lesson.getByRole('button',{name:'Play walkthrough'}).click();
+ await expect(verdict).toHaveAttribute('data-path-verdict','pass',{timeout:6000});
+ await lesson.getByRole('slider',{name:'Minimum centreline clearance'}).fill('1');
+ await expect(verdict).toHaveAttribute('data-path-verdict','reject');
+ expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+});
