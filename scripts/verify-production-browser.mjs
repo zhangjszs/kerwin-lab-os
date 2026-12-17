@@ -134,6 +134,12 @@ try{
    await expect(clearance.locator('[data-path-verdict]')).toHaveAttribute('data-path-verdict','reject');
    await clearance.getByRole('button',{name:'Offset candidate'}).click();
    await expect(clearance.locator('[data-path-verdict]')).toHaveAttribute('data-path-verdict','pass');
+   const handoff=scene.locator('.handoff-lesson');
+   const advance=handoff.getByRole('button',{name:'Advance one step'});
+   for(let i=0;i<4;i++)await advance.click();
+   await expect(handoff.locator('[data-handoff-route]')).toHaveText('V18');
+   await expect(handoff.locator('[data-handoff-proof]')).toHaveText('V17 · PASS');
+   await expect(handoff.locator('[data-handoff-guarded]')).toHaveAttribute('data-handoff-guarded','mismatch');
    await scene.getByRole('button',{name:'View ROS 2 project'}).click();
    const project=perceptionPage.locator('#window-ros2');
    await expect(project.getByText('My contribution',{exact:true})).toBeVisible();

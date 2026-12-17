@@ -265,3 +265,29 @@ test('F001 clearance playback distinguishes the rejected line, alternate route a
  await expect(verdict).toHaveAttribute('data-path-verdict','reject');
  expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
 });
+
+test('F001 handoff replay distinguishes a stale approval, a stable route and revocation',async({page})=>{
+ await page.setViewportSize({width:320,height:690});
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await page.goto('/?open=perception');
+ const app=page.locator('#window-perception'), lesson=app.locator('.handoff-lesson');
+ const verdict=lesson.locator('[data-handoff-guarded]');
+ const step=lesson.getByRole('button',{name:'Advance one step'});
+ await expect(lesson.locator('[data-handoff-route]')).toHaveText('V17');
+ await step.click();
+ await step.click();
+ await expect(lesson.locator('[data-handoff-route]')).toHaveText('V18');
+ await expect(lesson.locator('[data-handoff-proof]')).toHaveText('—');
+ await step.click();
+ await expect(lesson.locator('[data-handoff-proof]')).toHaveText('V17 · PASS');
+ await step.click();
+ await expect(verdict).toHaveAttribute('data-handoff-guarded','mismatch');
+ await expect(lesson.locator('[data-handoff-boolean]')).toHaveText('Incorrectly allowed');
+ await lesson.getByRole('button',{name:'Keep the same route'}).click();
+ for(let i=0;i<4;i++)await step.click();
+ await expect(verdict).toHaveAttribute('data-handoff-guarded','pass');
+ await lesson.getByRole('button',{name:'Revoke eligibility'}).click();
+ await lesson.getByRole('button',{name:'Play walkthrough'}).click();
+ await expect(verdict).toHaveAttribute('data-handoff-guarded','revoked',{timeout:6500});
+ expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+});

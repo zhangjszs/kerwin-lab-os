@@ -21,3 +21,12 @@
 .path-limit{display:grid;grid-template-columns:1fr auto;gap:.3rem;min-width:0}
 .path-limit span{white-space:nowrap;font-variant-numeric:tabular-nums}
 .path-limit input{width:100%;grid-column:1/-1;margin:0;min-height:2rem;accent-color:#a34a2e}
+.handoff-timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.4rem;list-style:none;padding:0;margin:0}
+.handoff-timeline li,.handoff-outcomes>div,.handoff-readout dl>div{padding:.65rem;border:1px solid var(--line,#70798970);border-radius:.55rem;overflow-wrap:anywhere}
+.handoff-timeline li b{display:block;font-size:.8rem;font-variant-numeric:tabular-nums}
+.handoff-timeline li[aria-current="step"]{outline:2px solid #ad542f;outline-offset:-2px;background:#b662301a}
+.handoff-timeline li[data-done="true"]{border-color:#638871}
+.handoff-readout dl,.handoff-outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:0 0 .65rem}
+.handoff-readout dd{margin:0;font-size:1.25rem;font-weight:700;font-variant-numeric:tabular-nums}
+.handoff-outcomes h3{font-size:1rem;margin-bottom:.4rem}
+@container (max-width:540px){.handoff-timeline{grid-template-columns:1fr}.handoff-timeline li b{display:inline}.handoff-outcomes{grid-template-columns:1fr}}
