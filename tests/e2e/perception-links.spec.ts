@@ -80,3 +80,45 @@ test('cold boot with motion leaves focus on the linked lesson',async({page})=>{
  await expect(heading).toBeFocused({timeout:10000});
  await expect(heading).toBeInViewport({ratio:.9});
 });
+
+test('mobile share includes current stage and scenario, with manual copy when the clipboard is denied',async({page})=>{
+ await page.setViewportSize({width:320,height:640});
+ await page.addInitScript(()=>{
+  Object.defineProperty(navigator,'clipboard',{value:{writeText:()=>Promise.reject(new Error('Clipboard denied'))}});
+ });
+ await page.goto('/?open=perception&lesson=pipeline&step=1&scenario=stable&debug=1#unused');
+ const pipeline=page.locator('#perception-pipeline');
+ await pipeline.locator('[data-pipeline-mode]').selectOption('replace');
+ await pipeline.locator('[data-pipeline-jump]').selectOption('5');
+ await pipeline.getByText('Share this replay stage',{exact:true}).click();
+ const share=pipeline.getByRole('textbox',{name:'Replay link'});
+ const href=new URL('/?open=perception&lesson=pipeline&step=6&scenario=replace',page.url()).href;
+ await expect(share).toHaveValue(href);
+ await expect(pipeline.getByText('Opens this stage paused, with default inputs and no extra injected fault.')).toBeVisible();
+ await pipeline.getByRole('button',{name:'Copy experiment link'}).click();
+ await expect(share).toBeFocused();
+ expect(await share.evaluate((el:HTMLInputElement)=>[el.selectionStart,el.selectionEnd])).toEqual([0,href.length]);
+ await expect(page).toHaveURL(/debug=1#unused$/);
+ await page.goto(href);
+ await expect(pipeline.locator('[data-pipeline-event]')).toContainText('Blocked: different route version');
+ await expect(pipeline).toHaveAttribute('data-pipeline-playing','false');
+});
+
+test('the desktop share button copies the live scenario and stage to the clipboard',async({context,page})=>{
+ await context.grantPermissions(['clipboard-read','clipboard-write']);
+ await page.goto('/?open=perception&lesson=pipeline&step=8&scenario=restart');
+ const pipeline=page.locator('#perception-pipeline');
+ await pipeline.getByText('Share this replay stage',{exact:true}).click();
+ const copy=pipeline.getByRole('button',{name:'Copy experiment link'});
+ await copy.click();
+ const output=pipeline.getByText('Experiment link copied.',{exact:true});
+ await expect(output).toBeVisible();
+ let href=await page.evaluate(()=>navigator.clipboard.readText());
+ expect(new URL(href).search).toBe('?open=perception&lesson=pipeline&step=8&scenario=restart');
+ await pipeline.locator('[data-pipeline-jump]').selectOption('6');
+ await expect(output).not.toBeVisible();
+ await copy.click();
+ await expect(output).toBeVisible();
+ href=await page.evaluate(()=>navigator.clipboard.readText());
+ expect(new URL(href).search).toBe('?open=perception&lesson=pipeline&step=7&scenario=restart');
+});

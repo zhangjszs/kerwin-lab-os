@@ -835,5 +835,8 @@
   "Effective consumption": "Procesamientos efectivos",
   "Communication delay": "Retardo de comunicación",
   "The sender restarts; the receiver’s processed-ID record remains available.": "El emisor se reinicia; el receptor conserva el registro de identificadores procesados.",
-  "Acknowledgement timed out": "Tiempo de espera del acuse agotado"
+  "Acknowledgement timed out": "Tiempo de espera del acuse agotado",
+  "Share this replay stage": "Compartir esta etapa de la reproducción",
+  "Replay link": "Enlace de reproducción",
+  "Opens this stage paused, with default inputs and no extra injected fault.": "Abre esta etapa en pausa, con las entradas predeterminadas y sin fallos inyectados adicionales."
 }

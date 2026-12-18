@@ -65,3 +65,8 @@
 .pipeline-clock-strip span[data-clock-segment=wait]{background:#ffca80}
 .pipeline-clock-strip span[data-clock-segment=delay]{background:#a5ecd9}
 .pipeline-clock-strip span[data-active=true]{opacity:1}
+
+.pipeline-share label{display:grid;gap:.25rem;min-width:0}
+.pipeline-share input{box-sizing:border-box;width:100%;min-width:0;background:Canvas;color:CanvasText;border:1px solid #86969c;border-radius:.35rem;padding:.45rem}
+.pipeline-share button{margin-block:.45rem .15rem}
+.pipeline-share [role=status]{display:block;overflow-wrap:anywhere}

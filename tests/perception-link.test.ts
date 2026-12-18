@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readPerceptionLink,writePerceptionParams,standaloneLessons,perceptionScenarios} from '../src/core/perception-link';
+import {pipelineShareHref,readPerceptionLink,writePerceptionParams,standaloneLessons,perceptionScenarios} from '../src/core/perception-link';
 import {contentHref} from '../src/registry/lab';
 
 test('route parser uses one-based stages and allowlisted lessons and scenarios',()=>{
@@ -25,4 +25,13 @@ test('routing keeps unrelated query keys and drops lesson keys outside perceptio
  assert.equal(params.toString(),'open=workbench&theme=dark');
  const content=new URL(contentHref('playground','pid','https://local.invalid/?open=perception&lesson=pipeline&step=7&scenario=stable&theme=dark'));
  assert.equal(content.search,'?open=playground&theme=dark&experiment=pid');
+});
+
+test('a replay share address keeps the host and deployment path but only shares the selected stage and scenario',()=>{
+ const source='https://user:password@demo.example/kerwin-lab-os/?open=perception&lesson=pose&debug=1&step=3&scenario=stable#old';
+ for(const scenario of perceptionScenarios)for(let step=1;step<=8;step++){
+  const shared=new URL(pipelineShareHref(source,step,scenario));
+  assert.equal(shared.href,`https://demo.example/kerwin-lab-os/?open=perception&lesson=pipeline&step=${step}&scenario=${scenario}`);
+  assert.deepEqual(readPerceptionLink(shared.searchParams),{lesson:'pipeline',step,scenario});
+ }
 });

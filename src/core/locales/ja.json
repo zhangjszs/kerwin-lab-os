@@ -835,5 +835,8 @@
   "Effective consumption": "実際の処理数",
   "Communication delay": "通信遅延",
   "The sender restarts; the receiver’s processed-ID record remains available.": "送信側が再起動しても、受信側の処理済み ID 記録は残ります。",
-  "Acknowledgement timed out": "受信確認がタイムアウト"
+  "Acknowledgement timed out": "受信確認がタイムアウト",
+  "Share this replay stage": "この再生ステージを共有",
+  "Replay link": "再生リンク",
+  "Opens this stage paused, with default inputs and no extra injected fault.": "このステージを一時停止状態で開きます。既定の入力を使い、追加の障害注入は引き継ぎません。"
 }

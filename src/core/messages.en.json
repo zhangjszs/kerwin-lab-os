@@ -835,5 +835,8 @@
   "Effective consumption",
   "Communication delay",
   "The sender restarts; the receiver’s processed-ID record remains available.",
-  "Acknowledgement timed out"
+  "Acknowledgement timed out",
+  "Share this replay stage",
+  "Replay link",
+  "Opens this stage paused, with default inputs and no extra injected fault."
 ]

@@ -835,5 +835,8 @@
   "Effective consumption": "有效消費",
   "Communication delay": "通訊延遲",
   "The sender restarts; the receiver’s processed-ID record remains available.": "傳送端重新啟動；接收端仍保留已處理 ID 的記錄。",
-  "Acknowledgement timed out": "等待確認逾時"
+  "Acknowledgement timed out": "等待確認逾時",
+  "Share this replay stage": "分享目前的回放階段",
+  "Replay link": "回放連結",
+  "Opens this stage paused, with default inputs and no extra injected fault.": "開啟後停在此階段，使用預設輸入，不帶額外注入的故障。"
 }

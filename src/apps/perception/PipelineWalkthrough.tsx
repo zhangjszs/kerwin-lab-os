@@ -1,6 +1,6 @@
 import React,{useId,useMemo,useRef,useState} from 'react';
 import {useLanguage} from '../../core/i18n';
-import type {PipelineLink} from '../../core/perception-link';
+import {pipelineShareHref,type PipelineLink} from '../../core/perception-link';
 import {minCandidatePoints} from './point-cloud-lesson';
 import {lidarArrival,lidarStamp} from './pose-sync-lesson';
 import {LessonTransport,useLessonReplay} from './lesson-replay';
@@ -19,6 +19,25 @@ const options=[
 const rules={future:'After frame timestamp',late:'Arrived after deadline',stale:'Too old',eligible:'Eligible'} as const;
 const clockKeys=[['arrival','Arrival'],['compute','Compute time'],['ready','Ready'],['wait','Waiting for next tick'],['publish','Publish at'],['receive','Receive at'],['elapsed','End-to-end elapsed']] as const;
 const fmt=(value:number)=>Number.isFinite(value)?value.toFixed(2):'—';
+
+function PipelineShare({step,scenario}:{step:number;scenario:PipelineMode}){
+ const {t}=useLanguage();
+ const input=useRef<HTMLInputElement>(null);
+ const [copied,setCopied]=useState('');
+ const href=pipelineShareHref(window.location.href,step,scenario);
+ const copy=async()=>{
+  setCopied('');
+  try{await navigator.clipboard.writeText(href);setCopied(href)}
+  catch{if(input.current?.value===href){input.current.focus();input.current.select()}}
+ };
+ return <details className="pipeline-extra pipeline-share">
+  <summary>{t('Share this replay stage')}</summary>
+  <p>{t('Opens this stage paused, with default inputs and no extra injected fault.')}</p>
+  <label>{t('Replay link')}<input ref={input} value={href} readOnly onFocus={e=>e.currentTarget.select()}/></label>
+  <button type="button" className="quiet" onClick={()=>void copy()}>{t('Copy experiment link')}</button>
+  <span role="status">{copied===href?t('Experiment link copied.'):''}</span>
+ </details>;
+}
 
 export default function PipelineWalkthrough({visible,headingId,link}:{visible:boolean;headingId:string;link?:PipelineLink}){
  const {t}=useLanguage();
@@ -53,6 +72,7 @@ export default function PipelineWalkthrough({visible,headingId,link}:{visible:bo
    <h2 id={headingId} tabIndex={-1}>{t('One frame through the full pipeline')}</h2>
    <p>{t('Synthetic teaching replay. No vehicle data, live command or measured latency.')}</p>
   </header>
+  <PipelineShare step={index+1} scenario={mode}/>
   <div className="pipeline-console" ref={controls}>
    <LessonTransport replay={replay} anchors={pipelineSteps(mode,fault)} playLabel="Play full pipeline" onStart={scroll} onStep={scroll}/>
    <div className="pipeline-nav">

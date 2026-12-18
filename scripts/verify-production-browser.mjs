@@ -397,6 +397,10 @@ try{
   await expect(flow).toHaveAttribute('data-pipeline-playing','false');
   await expect(flow.locator('[data-pipeline-event]')).toContainText('Blocked: different route version');
   await expect(flow.locator('[data-pipeline-now]')).toBeInViewport({ratio:.98});
+  await flow.getByText('Share this replay stage',{exact:true}).click();
+  const share=new URL(root);share.search='?open=perception&lesson=pipeline&step=6&scenario=replace';
+  await expect(flow.getByRole('textbox',{name:'Replay link'})).toHaveValue(share.href);
+  await expect(flow.getByText('Opens this stage paused, with default inputs and no extra injected fault.')).toBeVisible();
   const pidURL=new URL(root);pidURL.searchParams.set('open','playground');pidURL.searchParams.set('experiment','pid');pidURL.searchParams.set('revision',commit);
   assert.ok((await page.goto(pidURL.href,{waitUntil:'domcontentloaded'}))?.ok());
   const playground=page.locator('#window-playground');

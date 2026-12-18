@@ -33,3 +33,11 @@ export function writePerceptionParams(params:URLSearchParams,link?:PerceptionLin
   params.set('scenario',link.scenario);
  }
 }
+
+// A shared position names a lesson, not the sender's URL state or experiment inputs.
+export function pipelineShareHref(href:string,step:number,scenario:PerceptionScenario){
+ const url=new URL(href);
+ url.username='';url.password='';url.hash='';url.search='?open=perception';
+ writePerceptionParams(url.searchParams,{lesson:'pipeline',step,scenario});
+ return url.href;
+}

@@ -835,5 +835,8 @@
   "Effective consumption": "Traitements effectifs",
   "Communication delay": "Délai de communication",
   "The sender restarts; the receiver’s processed-ID record remains available.": "L’émetteur redémarre ; le registre des ID traités reste disponible chez le récepteur.",
-  "Acknowledgement timed out": "Délai d’accusé de réception dépassé"
+  "Acknowledgement timed out": "Délai d’accusé de réception dépassé",
+  "Share this replay stage": "Partager cette étape de la lecture",
+  "Replay link": "Lien de lecture",
+  "Opens this stage paused, with default inputs and no extra injected fault.": "Ouvre cette étape en pause, avec les entrées par défaut et sans panne injectée supplémentaire."
 }

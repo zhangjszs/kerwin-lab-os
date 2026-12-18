@@ -835,5 +835,8 @@
   "Effective consumption": "Tatsächliche Verarbeitungen",
   "Communication delay": "Übertragungsverzögerung",
   "The sender restarts; the receiver’s processed-ID record remains available.": "Der Sender startet neu; beim Empfänger bleibt der Nachweis der verarbeiteten ID erhalten.",
-  "Acknowledgement timed out": "Zeitüberschreitung beim Warten auf die Bestätigung"
+  "Acknowledgement timed out": "Zeitüberschreitung beim Warten auf die Bestätigung",
+  "Share this replay stage": "Diese Wiedergabephase teilen",
+  "Replay link": "Wiedergabelink",
+  "Opens this stage paused, with default inputs and no extra injected fault.": "Öffnet diese Phase pausiert mit Standardeingaben und ohne zusätzlich injizierten Fehler."
 }
