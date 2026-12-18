@@ -1,3 +1,4 @@
+import {writePerceptionParams} from '../core/perception-link';
 import {PID_PRESET_PARAM} from '../core/pid-share';
 import {projects} from './apps';
 import {notes} from './notes';
@@ -22,5 +23,5 @@ export function readContentId(app:string|null,params:URLSearchParams):string|nul
 export function contentHref(app:ContentAppId,id:string,href:string=location.href):string{
  const url=new URL(href);for(const key of Object.values(contentParam))url.searchParams.delete(key);
  url.searchParams.set('open',app);if(validContent(app,id))url.searchParams.set(contentParam[app],id);
- url.searchParams.delete(PID_PRESET_PARAM);url.hash='';return url.href;
+ url.searchParams.delete(PID_PRESET_PARAM);writePerceptionParams(url.searchParams);url.hash='';return url.href;
 }

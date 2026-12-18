@@ -7,7 +7,7 @@ import './pose-sync-lesson.css';
 const x=(value:number)=>158+6*value;
 const signed=(v:number)=>v>0?'+'+v:v<0?'−'+Math.abs(v):'0';
 const reasons={future:'After frame timestamp',late:'Arrived after deadline',stale:'Too old',eligible:'Eligible'} as const;
-export default function PoseSyncWalkthrough({visible}:{visible:boolean}){
+export default function PoseSyncWalkthrough({visible,headingId}:{visible:boolean;headingId?:string}){
  const {t}=useLanguage(),id=useId();
  const [budget,setBudget]=useState(15),[maxAge,setMaxAge]=useState(20);
  const deadline=lidarArrival+budget;
@@ -20,9 +20,9 @@ export default function PoseSyncWalkthrough({visible}:{visible:boolean}){
  const settled=replay.position>=1;
  const immediate=selectPose(poseSamples,lidarArrival,maxAge),selected=now>=lidarArrival?selectPose(poseSamples,now,maxAge):null;
  const result=(p:PoseSample|null)=>p?p.id+' · '+t('Age {n} ms',{n:-p.stamp}):t('No eligible pose');
- return <section className="cloud-lesson pose-lesson" aria-labelledby={id}>
+ return <section className="cloud-lesson pose-lesson" aria-labelledby={headingId??id}>
   <header><p className="cloud-eyebrow">ROS 1 / 02 · F001</p>
-   <h2 id={id}>{t('Pose sync: which observation belongs to this frame?')}</h2>
+   <h2 id={headingId??id} tabIndex={-1}>{t('Pose sync: which observation belongs to this frame?')}</h2>
    <p>{t('Synthetic timeline. LiDAR captures F001 at 0 ms and it arrives at +10 ms. A pose can be measured earlier but arrive later.')}</p>
   </header>
   <LessonTransport replay={replay} anchors={anchors}/>

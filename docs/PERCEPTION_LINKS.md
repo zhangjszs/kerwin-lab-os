@@ -1,0 +1,21 @@
+# Driving Perception links
+
+Links are local desktop routes, not bookmarked runtime state. The published origin and base path are `https://zhangjszs.github.io/kerwin-lab-os/`. New routes are verified on the candidate build until deployed.
+
+- `?open=perception` opens the existing app introduction without moving focus to a lesson.
+- `?open=perception&lesson=pipeline&step=6&scenario=replace` opens the paused step-6 result for the V18 replacement case. Step numbers are one-based, 1–8; scenarios are `stable`, `replace`, `revoke`, `restart`. Invalid or missing step/scenario falls back individually to 1/`stable`, and an unknown lesson falls back to the app introduction.
+- `?open=perception&lesson=cloud|pose|clearance|handoff|latency` (choose one) scrolls and focuses the standalone lesson heading. `step` and `scenario` are ignored for those lessons.
+- A lesson navigation request while the window is already open does not reopen the window. Back and Forward replay the destination; opening another app clears dedicated query keys. These query keys are not stored in saved desktop layouts.
+
+## ROS 1 series targets
+
+| Article | Path under Lab OS |
+| --- | --- |
+| 01 Clustering | `?open=perception&lesson=cloud` |
+| 02 End-to-end timing | `?open=perception&lesson=latency` |
+| 03 Pose sync | `?open=perception&lesson=pose` |
+| 04 Validation and handoff | `?open=perception&lesson=pipeline&step=6&scenario=replace`, with an additional link to `lesson=clearance` |
+| 05 Scheduling | `?open=perception&lesson=pipeline&step=7&scenario=stable` |
+| 06 Delivery and recovery | `?open=perception&lesson=pipeline&step=8&scenario=restart` |
+
+For 05, the fixed-period clock is a synthetic example, not a measurement of the hybrid scheduler. For 06, deduplication requires the receiver's processed-ID record to survive; the replay is not an exactly-once guarantee for ROS. Experimental screenshots and automated tests are not deployed evidence.

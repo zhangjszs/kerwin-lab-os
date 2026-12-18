@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {checks,closestOnSegment,coneCenters,nearestPoint} from '../src/apps/perception/path-clearance-lesson';
+import {checks,closestOnSegment,coneCenters,defaultClearanceThreshold,nearestPoint,previewClearance,shiftTeachingCone} from '../src/apps/perception/path-clearance-lesson';
 
 test('nearest clearance checks the segment interior, clamped endpoints and zero length',()=>{
  assert.deepEqual(nearestPoint([1,1],[0,0],[2,0]),{foot:[1,0],distance:1});
@@ -15,4 +15,18 @@ test('both F001 teaching routes use the same cone centres and differ at the defa
  assert.ok(Math.abs(original-.24)<1e-9);
  assert.ok(original<.55 && alternate>.55 && alternate<1);
  assert.equal(checks[0].find(row=>row.distance===original)?.cone,0);
+});
+test('the synthetic obstacle changes geometry but not the original centers; unrounded threshold equality passes',()=>{
+ const normal=previewClearance(coneCenters,defaultClearanceThreshold);
+ assert.deepEqual(normal.passes,[false,true]);
+ const alternateMinimum=normal.minima[1];
+ assert.deepEqual(previewClearance(coneCenters,alternateMinimum).passes,[false,true]);
+ assert.deepEqual(previewClearance(coneCenters,alternateMinimum+1e-8).passes,[false,false]);
+ assert.deepEqual(previewClearance([],defaultClearanceThreshold).passes,[false,false]);
+ assert.deepEqual(previewClearance([],defaultClearanceThreshold).nearest,[null,null]);
+ const moved=shiftTeachingCone(coneCenters,[-.8,0]);
+ assert.notDeepEqual(moved[0],coneCenters[0]);
+ assert.deepEqual(moved.slice(1),coneCenters.slice(1));
+ assert.deepEqual(previewClearance(moved,defaultClearanceThreshold).passes,[true,false]);
+ assert.deepEqual(previewClearance(coneCenters,defaultClearanceThreshold).passes,[false,true]);
 });

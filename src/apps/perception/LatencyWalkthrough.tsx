@@ -10,7 +10,7 @@ const cases=['Baseline compute','Faster compute'] as const;
 const ticks=[0,20,40];
 const format=(n:number)=>n+' ms';
 
-export default function LatencyWalkthrough({visible}:{visible:boolean}){
+export default function LatencyWalkthrough({visible,headingId}:{visible:boolean;headingId?:string}){
  const {t}=useLanguage(),id=useId();
  const [phase,setPhase]=useState(2);
  const replay=useLessonReplay(visible,1);
@@ -20,9 +20,9 @@ export default function LatencyWalkthrough({visible}:{visible:boolean}){
  const progress=replay.reduced?(anchors.filter(n=>n<=replay.position+1e-8).slice(-1)[0]??0):replay.position;
  const time=progress*horizon;
  const mode=rows[0].publish===rows[1].publish?'same':'earlier';
- return <section className="cloud-lesson latency-lesson" aria-labelledby={id}>
+ return <section className="cloud-lesson latency-lesson" aria-labelledby={headingId??id}>
   <header><p className="cloud-eyebrow">ROS 1 / 05 · F001</p>
-   <h2 id={id}>{t('End-to-end timing: did faster compute catch an earlier tick?')}</h2>
+   <h2 id={headingId??id} tabIndex={-1}>{t('End-to-end timing: did faster compute catch an earlier tick?')}</h2>
    <p>{t('Synthetic example with one input, a 20 ms publishing cycle and a fixed 2 ms delivery delay. Arrival, publish and receive share one clock.')}</p>
   </header>
   <label className="path-limit">{t('Input arrival within the cycle')} <span aria-hidden="true">{format(phase)}</span>
@@ -65,6 +65,7 @@ export default function LatencyWalkthrough({visible}:{visible:boolean}){
    <div><p className="cloud-eyebrow">{t('Historical ROS 1 benchmark')}</p><strong className="cloud-metric">19.04 ms</strong></div>
    <div><p>{t('P95 optimistic lower bound in the fixed-tick replay with zero compute time. It applies only to that recorded schedule, not to all 50 Hz systems.')}</p>
     <a href="https://zhangjszs.github.io/blog/ros1-performance-02-latency/">{t('Read the measurement notes')}</a>
+    <a href="https://zhangjszs.github.io/blog/ros1-performance-05-scheduling/">{t('Native computation and hybrid scheduling')}</a>
    </div>
   </aside>
  </section>;

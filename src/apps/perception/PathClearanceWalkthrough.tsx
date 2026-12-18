@@ -6,7 +6,7 @@ import {checks,coneCenters,paths,type XY} from './path-clearance-lesson';
 const anchors=[0,.25,.5,.75,1] as const;
 const xy=([x,y]:XY)=>[190+x*25,243-y*25] as const;
 const labels=['Straight candidate','Offset candidate'] as const;
-export default function PathClearanceWalkthrough({visible}:{visible:boolean}){
+export default function PathClearanceWalkthrough({visible,headingId}:{visible:boolean;headingId?:string}){
  const {t}=useLanguage(),id=useId();
  const [pathId,setPathId]=useState(0),[limit,setLimit]=useState(.55);
  const replay=useLessonReplay(visible,1);
@@ -19,9 +19,9 @@ export default function PathClearanceWalkthrough({visible}:{visible:boolean}){
  const active=Math.min(path.length-2,examined);
  const phase=replay.reduced?0:Math.min(1,replay.position*measurements.length-active);
  const [sx,sy]=xy(path[active]),[ex,ey]=xy(path[active+1]);
- return <section className="cloud-lesson path-lesson" aria-labelledby={id}>
+ return <section className="cloud-lesson path-lesson" aria-labelledby={headingId??id}>
   <header><p className="cloud-eyebrow">ROS 1 / 03 · F001</p>
-   <h2 id={id}>{t('Path clearance: why reject a candidate?')}</h2>
+   <h2 id={headingId??id} tabIndex={-1}>{t('Path clearance: why reject a candidate?')}</h2>
    <p>{t('Reuse the cone centres from F001. On each segment, measure the shortest distance from the centreline to a cone centre.')}</p>
   </header>
   <div className="cloud-toggle" role="group" aria-label={t('Route candidates')}>

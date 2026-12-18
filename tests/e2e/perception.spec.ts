@@ -46,7 +46,7 @@ test('mobile without WebGL falls back to the programmatic static track',async({p
  await page.goto('/?open=perception');
  const app=page.locator('#window-perception');
  await expect(app.getByRole('img',{name:'Procedural track overview'})).toBeVisible();
- await expect(app.getByRole('status')).toContainText('WebGL is unavailable');
+ await expect(app.locator('[data-scene-status]')).toContainText('WebGL is unavailable');
  await expect(app.locator('[data-scene-scan]')).toBeHidden();
  await expect(app.locator('iframe')).toHaveCount(0);
  expect(await app.evaluate(e=>e.scrollWidth)).toBeLessThanOrEqual(321);
@@ -310,34 +310,200 @@ test('latency playback demonstrates both unchanged delivery and catching an earl
  expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
 });
 
-test('the full pipeline plays from F001 to one receipt and keeps blocked and retry branches separate',async({page})=>{
- await page.setViewportSize({width:390,height:844});
- await page.emulateMedia({reducedMotion:'no-preference'});
+const pipelineCases=[
+ {width:320,height:640,mode:'replace',expected:'Blocked: different route version',reducedMotion:'no-preference'},
+ {width:390,height:844,mode:'restart',expected:'Duplicate receipt suppressed',reducedMotion:'no-preference'},
+ {width:1366,height:768,mode:'revoke',expected:'Blocked: eligibility revoked',reducedMotion:'reduce'},
+ {width:1440,height:900,mode:'stable',expected:'Acknowledgement received',reducedMotion:'no-preference'},
+] as const;
+
+for(const {width,height,mode,expected,reducedMotion} of pipelineCases){
+ test(`F001 ${mode}: live events remain visible at ${width}×${height} (${reducedMotion})`,async({page})=>{
+  await page.setViewportSize({width,height});
+  await page.emulateMedia({reducedMotion});
+  await page.clock.install();
+  await page.goto('/?open=perception');
+  const app=page.locator('#window-perception'),flow=app.locator('#perception-pipeline');
+  const status=flow.locator('[data-pipeline-event]'),jump=flow.locator('[data-pipeline-jump]');
+  const play=flow.locator('[data-lesson-play]');
+  await app.getByRole('button',{name:'One frame through the full pipeline',exact:true}).click();
+  await expect(flow.getByRole('heading',{level:2})).toBeFocused();
+  await flow.locator('[data-pipeline-mode]').selectOption(mode);
+  await play.click();
+  await page.clock.fastForward(700);
+  await expect(flow).toHaveAttribute('data-pipeline-playing','true');
+  await expect(flow.locator('[data-pipeline-sweep]')).toHaveCount(reducedMotion==='reduce'?0:1);
+  await play.click();
+  const value=await flow.locator('progress').getAttribute('value');
+  await page.clock.fastForward(1000);
+  await expect(flow.locator('progress')).toHaveAttribute('value',value!);
+  await play.click();
+  await page.clock.fastForward(480);
+  await expect(flow).toHaveAttribute('data-pipeline-playing','true');
+  if(reducedMotion==='no-preference')await expect.poll(async()=>Number(await flow.locator('progress').getAttribute('value'))).toBeGreaterThan(Number(value));
+  await play.click();
+  await flow.getByRole('button',{name:'Advance one step'}).click();
+  await expect(flow).toHaveAttribute('data-pipeline-stage','filter');
+  await flow.getByRole('button',{name:'Reset',exact:true}).click();
+  await expect(flow).toHaveAttribute('data-pipeline-stage','scan');
+  await jump.selectOption('5');
+  await expect(flow).toHaveAttribute('data-pipeline-stage','handoff');
+  await play.click();
+  await page.clock.fastForward(640);
+  if(mode==='replace')await expect(status).toContainText('Active route replaced');
+  if(mode==='revoke')await expect(status).toContainText('Commit eligibility revoked');
+  await page.clock.fastForward(1300);
+  if(mode==='replace'||mode==='revoke'){
+   await expect(status).toContainText(expected);
+   await page.clock.fastForward(1400);
+   await expect(status).toContainText('Not published');
+   await expect(status).toHaveAttribute('data-pipeline-receipts','0');
+  }else{
+   await page.clock.fastForward(1700);
+   await expect(status).toContainText('Published; waiting for receipt');
+   await expect(status).toHaveAttribute('data-pipeline-receipts','0');
+   await page.clock.fastForward(mode==='restart'?2400:3500);
+   await expect(status).toContainText(expected);
+   await expect(status).toHaveAttribute('data-pipeline-consumed','1');
+  }
+  // Playwright isVisible can be true below a nested scroller. Test viewport intersection too.
+  await expect(status).toBeInViewport({ratio:.9});
+  expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+  await page.clock.fastForward(2000);
+  await expect(flow).toHaveAttribute('data-pipeline-playing','false');
+  if(mode==='restart'){
+   await expect(status).toHaveAttribute('data-pipeline-duplicate','true');
+   await expect(status).toContainText('Acknowledgement received');
+  }
+ });
+}
+
+test('F001 parameter changes recompute failure paths and the ledger stays causal',async({page})=>{
  await page.goto('/?open=perception');
- const app=page.locator('#window-perception'),flow=app.locator('#perception-pipeline');
- const final=flow.locator('[data-pipeline-step="7"]');
- await expect(flow).toHaveAttribute('data-pipeline-stage','scan');
- await app.getByRole('button',{name:'One frame through the full pipeline',exact:true}).click();
- await expect(flow.getByRole('heading',{level:2})).toBeFocused();
- await flow.getByRole('button',{name:'Play full pipeline'}).click();
- await expect(flow).toHaveAttribute('data-pipeline-playing','true');
- await expect.poll(()=>flow.locator('progress').evaluate((progress:HTMLProgressElement)=>progress.value)).toBeGreaterThan(0);
- await flow.getByRole('button',{name:'Pause',exact:true}).click();
- await expect(flow).toHaveAttribute('data-pipeline-playing','false');
- await flow.getByRole('button',{name:'Reset',exact:true}).click();
- await flow.getByRole('button',{name:'Advance one step'}).click();
- await expect(flow).toHaveAttribute('data-pipeline-stage','filter');
- await flow.getByRole('button',{name:'Play full pipeline'}).click();
- await expect(flow.locator('[data-pipeline-receipts]')).toHaveAttribute('data-pipeline-receipts','1',{timeout:16000});
- await expect(flow).toHaveAttribute('data-pipeline-stage','recovery',{timeout:16000});
- await expect(flow).toHaveAttribute('data-pipeline-playing','false',{timeout:16000});
- await flow.getByRole('button',{name:'Replace route mid-check'}).click();
- await flow.locator('[data-pipeline-step="5"]').click();
- await expect(flow.locator('[data-pipeline-receipts]')).toHaveText('Blocked: different route version');
- await final.click();
- await expect(flow.locator('[data-pipeline-receipts]')).toHaveText('Not published');
- await flow.getByRole('button',{name:'Retry after lost acknowledgement'}).click();
- await final.click();
- await expect(flow.locator('[data-pipeline-receipts]')).toHaveAttribute('data-pipeline-duplicate','true');
- expect(await app.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+ const flow=page.locator('#perception-pipeline'),jump=flow.locator('[data-pipeline-jump]');
+ await flow.getByText('Parameters and fault injection',{exact:true}).click();
+ await flow.getByRole('slider',{name:'Wait budget'}).fill('0');
+ await flow.getByRole('slider',{name:'Maximum pose age'}).fill('5');
+ await jump.selectOption('3');
+ await expect(flow.locator('[data-pipeline-event]')).toHaveText('No eligible pose');
+ await expect(flow.locator('[data-pipeline-pose="D"]')).toHaveAttribute('data-state','future');
+ await jump.selectOption('6');
+ await expect(flow.locator('[data-pipeline-event]')).toContainText('No eligible pose');
+ await flow.getByRole('button',{name:'Reset parameters'}).click();
+ await flow.getByRole('slider',{name:'Minimum centreline clearance'}).fill('1');
+ await jump.selectOption('4');
+ await expect(flow.locator('[data-pipeline-clearance]')).toHaveCount(2);
+ await jump.selectOption('6');
+ await expect(flow.locator('[data-pipeline-event]')).toContainText('Below the clearance limit');
+ await flow.getByText('F001 stage record',{exact:true}).click();
+ await expect(flow.locator('.pipeline-failure')).toContainText('Below the clearance limit');
+ await expect(flow.locator('[data-record-stage="7"] span')).toHaveText('Pending');
+});
+
+for(const [width,height] of [[320,640],[390,844]] as const){
+ test(`LAB-01/02 compact playback and keyboard reach at ${width}×${height}`,async({page})=>{
+  await page.setViewportSize({width,height});
+  await page.goto('/?open=perception');
+  const app=page.locator('#window-perception'),flow=app.locator('#perception-pipeline');
+  await app.getByRole('button',{name:'One frame through the full pipeline',exact:true}).click();
+  const stage=flow.locator('[data-pipeline-jump]'),status=flow.locator('[data-pipeline-now]'),play=flow.locator('[data-lesson-play]');
+  const within=async()=>{
+   for(const element of [play,status]){
+    await expect(element).toBeInViewport({ratio:.98});
+    expect(await element.evaluate(e=>{
+     const b=e.getBoundingClientRect(),c=e.closest('.window-content')!.getBoundingClientRect(),dock=document.querySelector('.dock')?.getBoundingClientRect();
+     return b.top>=c.top&&b.bottom<=c.bottom&&b.top>=0&&b.bottom<=innerHeight&&(!dock||dock.height===0||dock.top>=b.bottom);
+    })).toBe(true);
+   }
+  };
+  await flow.locator('[data-pipeline-mode]').selectOption('replace');
+  for(const [step,value] of [['3','INS B'],['4','0.82 m'],['5','different route version'],['7','different route version']]){
+   await stage.selectOption(step);
+   if(step==='5')await flow.getByRole('button',{name:'Show final ruling'}).click();
+   await expect(status).toContainText(value);
+   await within();
+  }
+  await stage.focus();
+  await expect(stage).toBeFocused();
+  await expect(stage).toBeInViewport();
+ });
+}
+
+for(const reducedMotion of ['reduce','no-preference'] as const){
+ test(`LAB-03/04 delivery boundary and 100% completion with motion=${reducedMotion}`,async({page})=>{
+  await page.emulateMedia({reducedMotion});
+  await page.clock.install();
+  await page.goto('/?open=perception');
+  const flow=page.locator('#perception-pipeline'),jump=flow.locator('[data-pipeline-jump]'),step=flow.getByRole('button',{name:'Advance one step'}),
+   packet=flow.locator('.pipeline-packet'),status=flow.locator('[data-pipeline-receipts]'),progress=flow.locator('progress');
+  await jump.selectOption('6');
+  await expect(packet).toHaveAttribute('data-packet-progress','0');
+  await expect(flow.locator('[data-clock-segment]')).toHaveCount(3);
+  await expect(status).toHaveAttribute('data-pipeline-receipts','0');
+  for(let i=0;i<3;i++)await step.click();
+  await expect(status).toHaveAttribute('data-pipeline-receipts','0');
+  await expect(packet).toHaveAttribute('data-packet-progress','0');
+  await step.click();
+  await expect(status).toHaveAttribute('data-pipeline-receipts','1');
+  await expect(packet).toHaveAttribute('data-packet-progress','1');
+  while(await step.isEnabled())await step.click();
+  await expect(progress).toHaveAttribute('value','1');
+  await jump.selectOption('7');
+  await expect(step).toBeEnabled();
+  await expect.poll(async()=>Number(await progress.getAttribute('value'))).toBeLessThan(1);
+  await flow.getByRole('button',{name:'Play full pipeline'}).click();
+  await page.clock.fastForward(3000);
+  await expect(progress).toHaveAttribute('value','1');
+  await flow.getByRole('button',{name:'Reset',exact:true}).click();
+  await expect(progress).toHaveAttribute('value','0');
+ });
+}
+
+test('LAB-05/06/12: classification and touch/keyboard edits recompute one teaching snapshot',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/?open=perception');
+ const flow=page.locator('#perception-pipeline'),jump=flow.locator('[data-pipeline-jump]');
+ await jump.selectOption('2');
+ await flow.getByText('Clustering comparison',{exact:true}).click();
+ await expect(flow.locator('[data-pipeline-cloud-compare]')).toContainText('KdTree + BFS7');
+ await flow.getByText('Parameters and fault injection',{exact:true}).click();
+ await flow.getByRole('slider',{name:'INS C arrival'}).fill('20');
+ await jump.selectOption('3');
+ await expect(flow.locator('[data-pipeline-pose="C"]')).toHaveAttribute('data-selected','true');
+ await flow.getByRole('slider',{name:'Minimum point height'}).fill('0.61');
+ await flow.getByRole('slider',{name:'Maximum point height'}).fill('0.65');
+ await jump.selectOption('2');await expect(flow.locator('[data-pipeline-now]')).toContainText('No points after filtering');
+ await flow.getByRole('button',{name:'Reset parameters'}).click();
+ await jump.selectOption('4');
+ const cone=flow.locator('[data-pipeline-cone]');
+ const old=await cone.getAttribute('cx');
+ await cone.focus();await cone.press('ArrowLeft');
+ await expect(cone).not.toHaveAttribute('cx',old!);
+ await cone.scrollIntoViewIfNeeded();
+ const location=await cone.boundingBox();
+ const client=await page.context().newCDPSession(page);
+ await client.send('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+ const x=location!.x+location!.width/2,y=location!.y+location!.height/2;
+ const beforeDrag=await cone.getAttribute('cx');
+ await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+ await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-20,y}]});
+ await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await expect(cone).not.toHaveAttribute('cx',beforeDrag!);
+ await expect(flow.locator('[data-pipeline-consumed]')).toHaveAttribute('data-pipeline-consumed','0');
+});
+
+test('LAB-10/11/13: losing the processed-ID record is a counterexample, rewinding clears it',async({page})=>{
+ await page.goto('/?open=perception');
+ const flow=page.locator('#perception-pipeline'),jump=flow.locator('[data-pipeline-jump]');
+ await flow.getByText('Parameters and fault injection',{exact:true}).click();
+ await flow.locator('[data-pipeline-fault]').selectOption('lost-record');
+ await jump.selectOption('7');
+ const step=flow.getByRole('button',{name:'Advance one step'});
+ while(await step.isEnabled())await step.click();
+ await expect(flow.locator('[data-pipeline-consumed]')).toHaveAttribute('data-pipeline-consumed','2');
+ await expect(flow.locator('[data-pipeline-recovery-log]')).toContainText('Consumed again after record loss');
+ await jump.selectOption('1');
+ await expect(flow.locator('[data-pipeline-consumed]')).toHaveAttribute('data-pipeline-consumed','0');
+ await jump.selectOption('7');
+ await expect(flow.locator('[data-pipeline-consumed]')).toHaveAttribute('data-pipeline-consumed','1');
 });

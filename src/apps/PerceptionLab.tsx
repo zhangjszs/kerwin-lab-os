@@ -1,5 +1,6 @@
 // Native host for the procedural renderer first shipped in the personal portfolio (d238b36).
 import React,{useEffect,useId,useRef} from 'react';
+import type {PerceptionLink} from '../core/perception-link';
 import type {AppContext} from '../core/contracts';
 import {useLanguage} from '../core/i18n';
 import {createFsacCourse} from './perception/fsac-track';
@@ -18,11 +19,34 @@ const scale=Math.min(760/(maxX-minX),420/(maxZ-minZ));
 const point=(p:{x:number;z:number})=>[500+(p.x-(minX+maxX)/2)*scale,275-(p.z-(minZ+maxZ)/2)*scale];
 const path=course.samples.map((p,i)=>(i?'L':'M')+point(p).map(n=>n.toFixed(2)).join(',')).join(' ')+'Z';
 
-export default function PerceptionLab({visible,openApp}:AppContext){
+export default function PerceptionLab({visible,active,openApp,perceptionSelection,perceptionFocusReady=true,openPerceptionLesson}:AppContext){
  const {language,t}=useLanguage(), zh=language.startsWith('zh');
  const id=useId();
  const lessonHeading=useId();
  const pipelineHeading=useId();
+ const poseHeading=useId(),clearanceHeading=useId(),handoffHeading=useId(),latencyHeading=useId();
+ const introHeading=useId();
+ const appliedRequest=useRef<number>();
+ const focusLesson=(id:string)=>{
+  const heading=document.getElementById(id);
+  heading?.scrollIntoView({block:'start'});heading?.focus({preventScroll:true});
+ };
+ const lessonLink=perceptionSelection?.link;
+ const lessonHeadingId=lessonLink?{
+  pipeline:pipelineHeading,cloud:lessonHeading,pose:poseHeading,clearance:clearanceHeading,handoff:handoffHeading,latency:latencyHeading,
+ }[lessonLink.lesson]:introHeading;
+ useEffect(()=>{
+  // Desktop owns window selection. This post-paint focus runs after its window focus callback.
+  if(!visible||!active||!perceptionFocusReady||appliedRequest.current===perceptionSelection?.request)return;
+  const focus=requestAnimationFrame(()=>{
+   appliedRequest.current=perceptionSelection?.request;focusLesson(lessonHeadingId);
+  });
+  return ()=>cancelAnimationFrame(focus);
+ },[active,visible,perceptionFocusReady,perceptionSelection?.request,lessonHeadingId]);
+ const navigate=(link:PerceptionLink,heading:string)=>{
+  if(openPerceptionLesson)openPerceptionLesson(link);
+  else focusLesson(heading);
+ };
  const comparisonHintId=useId();
  const scanTitleId=useId();
  const defaultMoreControls=useRef(typeof window!=='undefined'&&window.matchMedia('(min-width: 700px)').matches);
@@ -42,10 +66,10 @@ export default function PerceptionLab({visible,openApp}:AppContext){
  useEffect(()=>{root.current?.dispatchEvent(new Event('lab-visibility'));},[visible]);
  return <div className="perception-lab">
   <header className="perception-intro">
-   <div><h1>{t('Driving Perception')}</h1><p>{text('原个人主页的交互演示 · 程序化赛道和预设车辆运动，不是实车数据。','The original portfolio demo · procedural course and preset vehicle motion, not real vehicle data.')}</p></div>
+   <div><h1 id={introHeading} tabIndex={-1}>{t('Driving Perception')}</h1><p>{text('原个人主页的交互演示 · 程序化赛道和预设车辆运动，不是实车数据。','The original portfolio demo · procedural course and preset vehicle motion, not real vehicle data.')}</p></div>
    <div className="scene-buttons">
-    <button className="quiet" type="button" onClick={()=>{const heading=document.getElementById(pipelineHeading);heading?.scrollIntoView({block:'start'});heading?.focus({preventScroll:true})}}>{t('One frame through the full pipeline')}</button>
-    <button className="quiet" type="button" onClick={()=>{const heading=document.getElementById(lessonHeading);heading?.scrollIntoView({block:'start'});heading?.focus({preventScroll:true})}}>{t('Point cloud walkthrough')}</button>
+    <button className="quiet" type="button" onClick={()=>navigate({lesson:'pipeline',step:1,scenario:'stable'},pipelineHeading)}>{t('One frame through the full pipeline')}</button>
+    <button className="quiet" type="button" onClick={()=>navigate({lesson:'cloud'},lessonHeading)}>{t('Point cloud walkthrough')}</button>
    <button className="quiet" type="button" onClick={()=>openApp('ros2')}>{text('查看 ROS 2 项目','View ROS 2 project')}</button>
    </div>
   </header>
@@ -112,11 +136,12 @@ export default function PerceptionLab({visible,openApp}:AppContext){
    </div>
    <p className="scene-status" data-scene-status role="status">{text('静态赛道预览 · 左红、右蓝、停车黄','Static track preview · red left, blue right, yellow stop area')}</p>
   </div>
-  <PipelineWalkthrough visible={visible} headingId={pipelineHeading}/>
+  <PipelineWalkthrough key={lessonLink?.lesson==='pipeline'?perceptionSelection?.request:'pipeline'} visible={visible} headingId={pipelineHeading} link={lessonLink?.lesson==='pipeline'?lessonLink:undefined}/>
   <PointCloudWalkthrough headingId={lessonHeading} visible={visible}/>
-  <PoseSyncWalkthrough visible={visible}/>
-  <PathClearanceWalkthrough visible={visible}/>
-  <RouteHandoffWalkthrough visible={visible}/>
-  <LatencyWalkthrough visible={visible}/>
+  <PoseSyncWalkthrough headingId={poseHeading} visible={visible}/>
+  <PathClearanceWalkthrough headingId={clearanceHeading} visible={visible}/>
+  <RouteHandoffWalkthrough headingId={handoffHeading} visible={visible}/>
+  <LatencyWalkthrough headingId={latencyHeading} visible={visible}/>
+  <p><a href="https://zhangjszs.github.io/blog/#ros1-performance-series">{t('Read the measurement notes')} · ROS 1 (01–06)</a></p>
  </div>;
 }

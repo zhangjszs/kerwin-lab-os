@@ -2,6 +2,10 @@
 export type Point = readonly [x: number, y: number, z: number];
 export type Edge = readonly [number, number];
 export const radius = 0.45;
+export const minCandidatePoints = 3;
+export const denseCandidatePoints = 16;
+export type CloudOptions = { heightMin:number; heightMax:number; clusterRadius:number };
+export const defaultCloudOptions:Readonly<CloudOptions>={heightMin:.10,heightMax:.60,clusterRadius:radius};
 
 export const frame: readonly Point[] = [
  [-0.12, 4.0, 0.22], [0.24, 4.0, 0.22], [0.60, 4.0, 0.22],
@@ -11,8 +15,8 @@ export const frame: readonly Point[] = [
  [-3.15,4,0.3],[3.2,6.9,0.4],[0.8,6.65,0.7],[-1.25,1.48,0.83],[0.8,5.75,1.19],
 ];
 
-export function heightGate(points:readonly Point[]):number[]{
- return points.flatMap(([, ,z],i)=>z>=0.10 && z<=0.60?[i]:[]);
+export function heightGate(points:readonly Point[], min=defaultCloudOptions.heightMin, max=defaultCloudOptions.heightMax):number[]{
+ return points.flatMap(([, ,z],i)=>z>=min && z<=max?[i]:[]);
 }
 
 export const squaredDistance=(a:Point,b:Point)=>(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;
@@ -85,13 +89,41 @@ export function unionClusters(size:number,edges:readonly Edge[]):number[][]{
  return [...groups.values()];
 }
 
-export const kept=heightGate(frame);
-const filtered=kept.map(i=>frame[i]);
-export const baseline=floodClusters(filtered.length,kdEdges(filtered,radius)).map(g=>g.map(i=>kept[i]));
-export const candidate=unionClusters(filtered.length,gridEdges(filtered,radius)).map(g=>g.map(i=>kept[i]));
-export const candidates=candidate.filter(g=>g.length>=3);
-export const sameMembership=JSON.stringify(baseline)===JSON.stringify(candidate);
-export function center(ids:readonly number[]):Point{
- const [x,y,z]=ids.reduce(([a,b,c],i)=>[a+frame[i][0],b+frame[i][1],c+frame[i][2]],[0,0,0]);
+// Membership compares canonicalized sets of original frame indices. Order compares
+// the raw nested index arrays emitted by each algorithm (no extra normalization).
+export function compareCandidates(a:readonly (readonly number[])[], b:readonly (readonly number[])[]){
+ const canonical=(groups:readonly (readonly number[])[])=>groups
+  .map(group=>JSON.stringify([...group].sort((x,y)=>x-y))).sort();
+ return {
+  sameMembership:JSON.stringify(canonical(a))===JSON.stringify(canonical(b)),
+  sameOrder:JSON.stringify(a)===JSON.stringify(b),
+ };
+}
+
+export function analyzeCloud(points:readonly Point[]=frame, input:Readonly<CloudOptions>=defaultCloudOptions){
+ const finite=(value:number,fallback:number)=>Number.isFinite(value)?value:fallback;
+ const min=finite(input.heightMin,defaultCloudOptions.heightMin);
+ const max=finite(input.heightMax,defaultCloudOptions.heightMax);
+ const options:CloudOptions={heightMin:Math.min(min,max),heightMax:Math.max(min,max),
+  clusterRadius:Math.max(.01,finite(input.clusterRadius,defaultCloudOptions.clusterRadius))};
+ const kept=heightGate(points,options.heightMin,options.heightMax);
+ const filtered=kept.map(i=>points[i]);
+ const toOriginal=(group:readonly number[])=>group.map(i=>kept[i]);
+ const baseline=floodClusters(filtered.length,kdEdges(filtered,options.clusterRadius)).map(toOriginal);
+ const candidate=unionClusters(filtered.length,gridEdges(filtered,options.clusterRadius)).map(toOriginal);
+ const isCandidate=(group:readonly number[])=>group.length>=minCandidatePoints;
+ const baselineCandidates=baseline.filter(isCandidate),gridCandidates=candidate.filter(isCandidate);
+ const largestCandidateSize=gridCandidates.reduce((size,group)=>Math.max(size,group.length),0);
+ const status=!kept.length?'empty':!gridCandidates.length?'no-candidates':
+  largestCandidateSize>=denseCandidatePoints?'dense':'normal';
+ return {options,kept,baseline,candidate,baselineCandidates,gridCandidates,largestCandidateSize,
+  ...compareCandidates(baselineCandidates,gridCandidates),status} as const;
+}
+
+const defaults=analyzeCloud();
+export const {kept,baseline,candidate,sameMembership}=defaults;
+export const candidates=defaults.gridCandidates;
+export function center(ids:readonly number[],points:readonly Point[]=frame):Point{
+ const [x,y,z]=ids.reduce(([a,b,c],i)=>[a+points[i][0],b+points[i][1],c+points[i][2]],[0,0,0]);
  return [x/ids.length,y/ids.length,z/ids.length];
 }

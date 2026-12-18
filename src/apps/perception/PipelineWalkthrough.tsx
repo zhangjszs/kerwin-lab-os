@@ -1,92 +1,177 @@
-import React,{useState} from 'react';
+import React,{useId,useMemo,useRef,useState} from 'react';
 import {useLanguage} from '../../core/i18n';
-import {frame,kept,candidates} from './point-cloud-lesson';
-import {coneCenters,paths} from './path-clearance-lesson';
-import {poseSamples} from './pose-sync-lesson';
+import type {PipelineLink} from '../../core/perception-link';
+import {minCandidatePoints} from './point-cloud-lesson';
+import {lidarArrival,lidarStamp} from './pose-sync-lesson';
 import {LessonTransport,useLessonReplay} from './lesson-replay';
-import {pipelineAnchors,pipelineAt,type PipelineMode} from './pipeline-lesson';
+import {pipelineAnchors,pipelineAt,pipelineFault,pipelineLabels,pipelineLimits,pipelineReasons,pipelineResultAnchor,pipelineSnapshot,pipelineSteps,defaultPipelineSettings,type PipelineMode,type PipelineSettings} from './pipeline-lesson';
+import {transportFaultOptions,type TransportFault} from './pipeline-transport';
+import {pipelineArticles} from './pipeline-blog';
+import PipelineGeometry from './PipelineGeometry';
 import './pipeline-lesson.css';
 
-const labels=['Raw returns','Height filter','Cone clusters','Pose matching','Path clearance','Route handoff','Publish to receive','Restart and retry'] as const;
-const blurbs=[
- 'One synthetic LiDAR frame enters the pipeline.',
- 'Drop ground and high returns; keep the points in the teaching height range.',
- 'Group nearby points into cone candidates. The highlighted groups feed the path check.',
- 'Only an eligible pose sampled before the frame can be selected.',
- 'The direct path misses the clearance target. The offset path passes the centreline check.',
- 'A passing result is valid only for the same route version and current eligibility.',
- 'A ready command waits for its publish tick, then reaches the receiver.',
- 'The receiver has already recorded F001. A retry with the same ID is not a second acceptance.',
-] as const;
 const modes=[['stable','Keep the same route'],['replace','Replace route mid-check'],['revoke','Revoke eligibility'],['restart','Retry after lost acknowledgement']] as const;
-const colors=['#fdac70','#8ac5ff','#ffb4cc','#a0e8d0','#e7d977','#afa8ff','#b5e68e'];
-const keep=new Set(kept);
-const cluster=new Map(candidates.flatMap((group,j)=>group.map(i=>[i,j] as const)));
-const sx=(x:number)=>150+x*39;
-const sy=(y:number)=>239-y*23;
-const poly=(i:number)=>paths[i].map(([x,y])=>sx(x)+','+sy(y)).join(' ');
+const options=[
+ ['wait','Wait budget','ms'],['age','Maximum pose age','ms'],['cArrival','INS C arrival','ms'],
+ ['heightMin','Minimum point height','m'],['heightMax','Maximum point height','m'],['clusterRadius','Clustering radius','m'],
+ ['clearance','Minimum centreline clearance','m'],['phase','Input arrival within the cycle','ms'],['delay','Communication delay','ms'],
+] as const;
+const rules={future:'After frame timestamp',late:'Arrived after deadline',stale:'Too old',eligible:'Eligible'} as const;
+const clockKeys=[['arrival','Arrival'],['compute','Compute time'],['ready','Ready'],['wait','Waiting for next tick'],['publish','Publish at'],['receive','Receive at'],['elapsed','End-to-end elapsed']] as const;
+const fmt=(value:number)=>Number.isFinite(value)?value.toFixed(2):'—';
 
-export default function PipelineWalkthrough({visible,headingId}:{visible:boolean;headingId:string}){
+export default function PipelineWalkthrough({visible,headingId,link}:{visible:boolean;headingId:string;link?:PipelineLink}){
  const {t}=useLanguage();
- const [mode,setMode]=useState<PipelineMode>('stable');
- const replay=useLessonReplay(visible,0,12600);
- const state=pipelineAt(replay.position,mode);
- const {index,stage,frameId,progress,pose,minima,handoff,accepted,duplicate,timing,canPublish}=state;
- const motion=replay.reduced||!replay.playing&&progress===0?1:progress;
- const result=accepted?'Received once':index>=6?(canPublish?'Waiting for receipt':'Not published'):handoff.guarded==='mismatch'?'Blocked: different route version':handoff.guarded==='revoked'?'Blocked: eligibility revoked':'Allowed in this simulation';
- const summary=index===7&&!duplicate?(accepted?'The receiver recorded F001 once.':'No frame reached the receiver.'):index===6&&!canPublish?'No output is published after a blocked handoff.':blurbs[index];
+ const stageId=useId(),selectId=useId(),controls=useRef<HTMLDivElement>(null);
+ const [mode,setMode]=useState<PipelineMode>(link?.scenario??'stable');
+ const [settings,setSettings]=useState(defaultPipelineSettings);
+ const [fault,setFault]=useState<TransportFault|undefined>();
+ const snapshot=useMemo(()=>pipelineSnapshot(settings),[settings]);
+ const replay=useLessonReplay(visible,pipelineResultAnchor(link?.step??1),17000);
+ const state=pipelineAt(replay.position,mode,settings,fault,snapshot);
+ const {index,stage,frameId,progress,pose,minima,threshold,pathPass,handoff,accepted,duplicate,timing,canPublish,reason,event,transport}=state;
+ const visibleAfter={cloud:1,clusters:2,pose:3,clearance:4,mismatch:5,revoked:5} as const;
+ const shownReason=reason&&index>=visibleAfter[reason]?pipelineReasons[reason]:null;
+ const passedText=(passed:boolean)=>t(passed?'Passes this centreline check':'Below the clearance limit');
+ const verdict=handoff.guarded==='pending'?(index>=5&&shownReason?t(shownReason):t('Pending')):handoff.guarded==='pass'?t('Allowed in this simulation'):t(shownReason??'Blocked: no validation');
+ const scroll=()=>controls.current?.scrollIntoView({block:'start'});
+ const changeSetting=(key:keyof PipelineSettings,value:number)=>{setSettings(old=>({...old,[key]:value}));replay.seek(0)};
+ const jump=(i:number)=>{replay.seek(pipelineAnchors[i]??0);scroll()};
+ const stats=<><span>{t('Transmission attempts')}: {transport.attempts}</span>{' · '}<span>{t('Receiver arrivals')}: {transport.receipts}</span>{' · '}<span>{t('Effective consumption')}: {accepted}</span></>;
+ const details=[
+  <>{t('Raw returns')}: {state.rawCount} {t('Points')}</>,
+  <>{t('After filtering')}: {state.keptCount}/{state.rawCount} {t('Points')} · {t('Rejected returns')}: {state.rawCount-state.keptCount} · {fmt(snapshot.cloud.options.heightMin)}–{fmt(snapshot.cloud.options.heightMax)} m</>,
+  <>{t('Cluster candidates')}: {state.clusterCount} · r = {fmt(snapshot.cloud.options.clusterRadius)} m · ≥{minCandidatePoints} {t('Points')}</>,
+  <>{pose?`INS ${pose.id} · ${pose.stamp} ms`:t('No eligible pose')}{pose?.id==='B'&&snapshot.poseRows.find(row=>row.id==='C')?.state==='late'?<> · C: {t('Arrived after deadline')}</>:null}</>,
+  <>{minima.map((distance,i)=><span key={i} className={pathPass[i]?'pipeline-pass':'pipeline-reject'}>{i+1}: {fmt(distance)} m {pathPass[i]?'✓':'×'}{' '}</span>)}<small> / ≥ {threshold.toFixed(2)} m</small></>,
+  <>{t('Current route')}: {handoff.route} · {t('Validation record')}: {handoff.proof?`${handoff.proof.version} ${handoff.proof.passed?'✓':'×'}`:'—'} · {t('Commit eligibility')}: {handoff.eligible?'✓':'×'}</>,
+  <>{canPublish?<>{t('Scheduler clock')}: {timing.ready} → {timing.publish} → {timing.receive} ms · {t('Receiver arrivals')}: {transport.receipts}</>:t('Skipped')}</>,
+  <>{stats}</>,
+ ];
  return <section id="perception-pipeline" className="cloud-lesson pipeline-lesson" aria-labelledby={headingId} data-pipeline-stage={stage} data-pipeline-playing={replay.playing}>
   <header><p className="cloud-eyebrow">ROS 1 / F001 · 01–08</p>
    <h2 id={headingId} tabIndex={-1}>{t('One frame through the full pipeline')}</h2>
    <p>{t('Synthetic teaching replay. No vehicle data, live command or measured latency.')}</p>
   </header>
-  <div className="cloud-toggle" role="group" aria-label={t('Handoff scenarios')}>
-   {modes.map(([key,label])=><button type="button" key={key} aria-pressed={mode===key} onClick={()=>{setMode(key);replay.seek(0)}}>{t(label)}</button>)}
-  </div>
-  <LessonTransport replay={replay} anchors={pipelineAnchors} playLabel="Play full pipeline"/>
-  <ol className="pipeline-stages">
-   {labels.map((label,i)=><li key={label}><button type="button" data-pipeline-step={i} aria-current={i===index?'step':undefined} data-done={i<index} onClick={()=>replay.seek(pipelineAnchors[i])}><small>{String(i+1).padStart(2,'0')}</small>{t(label)}</button></li>)}
-  </ol>
-  <div className="pipeline-board">
-   <svg viewBox="0 0 300 242" role="img" aria-label={t(labels[index])}>
-    <rect width="300" height="242" rx="12" fill="#152231"/>
-    {Array.from({length:10},(_,i)=><path key={i} d={`M12 ${239-i*23}H288`} stroke="#26394d"/>)}
-    <path d="M150 14V239" stroke="#49647b" strokeDasharray="4 6"/>
-    {frame.map(([x,y],i)=>{
-     const group=cluster.get(i);
-     const alpha=index===0?(y<1+motion*9 ? .95 : .14):index===1?(keep.has(i)?1:Math.max(.11,1-motion*1.8)):index<4?(keep.has(i) ? .85 : .08):.14;
-     return <circle key={i} cx={sx(x)} cy={sy(y)} r={index>=2&&group!==undefined?3:2} opacity={alpha} fill={index>=2&&group!==undefined?colors[group]:'#b3d5e4'}/>;
-    })}
-    {index===0&&<path d={`M18 ${sy(1+motion*9)}H282`} stroke="#89e7ff" strokeWidth="2"/>}
-    {index>=2&&coneCenters.map(([x,y],i)=><circle key={i} cx={sx(x)} cy={sy(y)} r={index===2&&i===Math.floor(motion*coneCenters.length)?10:7} fill="none" stroke={colors[i]} strokeWidth="1.5"/>)}
-    {index>=4&&<>
-     <polyline points={poly(0)} fill="none" stroke="#ff9e91" strokeWidth="2.3" strokeDasharray="4 5"/>
-     <polyline points={poly(1)} fill="none" stroke="#a9eea4" strokeWidth="3"/>
-     {index===4&&<circle cx={sx(-.58)} cy={sy(3.4+1.3*motion)} r="4" fill="#e4ffdf"/>}
-    </>}
-    <path d="M150 221l-5 9h10z" fill="#faf4cf"/>
-    <text x="15" y="23" fill="#e0eaf0" fontSize="12" fontFamily="monospace">{frameId} / LiDAR</text>
-   </svg>
-   <div className="pipeline-detail">
-    <p className="cloud-eyebrow">{frameId} / {String(index+1).padStart(2,'0')}</p>
-    <h3>{t(labels[index])}</h3><p>{t(summary)}</p>
-    <div className="pipeline-metrics">
-     {index<=2&&<strong>{index===0?state.rawCount:index===1?state.keptCount:state.clusterCount}</strong>}
-     {index===3&&<strong>INS {pose?.id} · {pose?.stamp} ms</strong>}
-     {index===4&&<strong><span className="pipeline-reject">{minima[0].toFixed(2)} m ×</span>{' / '}<span className="pipeline-pass">{minima[1].toFixed(2)} m ✓</span></strong>}
-     {index===5&&<strong>{handoff.route} / V17 · PASS</strong>}
-     {index===3&&<svg className="pipeline-pose" viewBox="0 0 250 45" aria-hidden="true">
-      <path d="M16 24H233" stroke="#68889e"/><path d="M191 13V34" stroke="#bddce9" strokeDasharray="3 3"/>
-      {poseSamples.map(sample=>{const x=191+sample.stamp*8,active=sample.id===pose?.id;
-       return <g key={sample.id} opacity={active?1:.45}><circle cx={x} cy="24" r={active?5+2*motion:4} fill={active?'#a5f1d7':'#bfd5df'}/><text x={x} y={sample.id==='C'?43:12} textAnchor="middle">{sample.id}</text></g>;
-      })}
-     </svg>}
-     {index>=6&&canPublish&&<div className="pipeline-wire" data-retry={duplicate} aria-hidden="true"><span style={{insetInlineStart:`${(index===7&&!duplicate?1:Math.min(motion/.8,1))*100}%`}}/></div>}
-     {index===6&&canPublish&&<strong>{timing.publish} ms → {timing.receive} ms <small>({t('Scheduler clock')})</small></strong>}
-     {index>=5&&<output data-pipeline-receipts={accepted} data-pipeline-duplicate={duplicate}>{t(result)}{duplicate?' · F001 × 1':''}</output>}
-    </div>
+  <div className="pipeline-console" ref={controls}>
+   <LessonTransport replay={replay} anchors={pipelineSteps(mode,fault)} playLabel="Play full pipeline" onStart={scroll} onStep={scroll}/>
+   <div className="pipeline-nav">
+    <label htmlFor={selectId}>{t('Handoff scenarios')}</label>
+    <select id={selectId} data-pipeline-mode value={mode} onChange={e=>{setMode(e.currentTarget.value as PipelineMode);setFault(undefined);replay.seek(0)}}>
+     {modes.map(([key,label])=><option value={key} key={key}>{t(label)}</option>)}
+    </select>
+    <label htmlFor={stageId}>{t('Replay stage')}</label>
+    <select id={stageId} data-pipeline-jump value={index} onChange={e=>jump(Number(e.currentTarget.value))}>
+     {pipelineLabels.map((label,i)=><option value={i} key={label}>{String(i+1).padStart(2,'0')} · {t(label)}</option>)}
+    </select>
+   </div>
+   <div className="pipeline-now" data-pipeline-now>
+    <strong>{frameId} · {index+1}/8 · {t(pipelineLabels[index])}</strong>
+    <output data-pipeline-event={event??''} data-pipeline-receipts={transport.receipts} data-pipeline-consumed={accepted} data-pipeline-duplicate={duplicate} role="status">
+     {event?t(event):shownReason?t(shownReason):null}{event&&shownReason&&shownReason!==event?<> · {t(shownReason)}</>:null}
+    </output>
+    <div className="pipeline-now-values">{details[index]}</div>
    </div>
   </div>
-  <a href="https://zhangjszs.github.io/blog/#ros1-performance-series">{t('Read the measurement notes')}</a>
+  <div className="pipeline-board" data-geometry={index<=4}>
+   {index<=4&&<PipelineGeometry index={index} progress={progress} replay={replay} snapshot={snapshot}
+    onMove={(coneX,coneY)=>{setSettings(old=>({...old,coneX,coneY}));replay.seek(pipelineAnchors[4])}}/>}
+   <div className="pipeline-detail">
+    {index===0&&<p>{t('One synthetic LiDAR frame enters the pipeline.')}</p>}
+    {index===1&&<p>{t('Drop ground and high returns; keep the points in the teaching height range.')}</p>}
+    {index===2&&<>
+     <p>{t('Group nearby points into cone candidates. The highlighted groups feed the path check.')}</p>
+     <details data-pipeline-cloud-compare><summary>{t('Clustering comparison')}</summary>
+      <dl className="pipeline-rows">
+       <div><dt>KdTree + BFS</dt><dd>{snapshot.cloud.baselineCandidates.length}</dd></div>
+       <div><dt>{t('Grid + union–find')}</dt><dd>{snapshot.cloud.gridCandidates.length}</dd></div>
+       <div><dt>{t('Members (normalized indices)')}</dt><dd>{snapshot.cloud.sameMembership?'✓':'×'}</dd></div>
+       <div><dt>{t('Original return order')}</dt><dd>{snapshot.cloud.sameOrder?'✓':'×'}</dd></div>
+       <div><dt>{t('Largest cluster')}</dt><dd>{snapshot.cloud.largestCandidateSize} {t('Points')}</dd></div>
+      </dl>
+      {snapshot.cloud.status==='dense'&&<p>{t('Dense cluster: nearby groups merge.')}</p>}
+     </details>
+    </>}
+    {index===3&&<>
+     <p>{t('Only an eligible pose sampled before the frame can be selected.')}</p>
+     <p>LiDAR: {t('Device time')} {lidarStamp} ms · {t('Arrival')} +{lidarArrival} ms · {t('Decision deadline')} +{state.deadline} ms · {t('Maximum pose age')} {state.settings.age} ms</p>
+     <dl className="pipeline-rows">{state.poseRows.map(row=><div key={row.id} data-pipeline-pose={row.id} data-state={row.state} data-selected={pose?.id===row.id}>
+      <dt>INS {row.id}</dt><dd>{row.stamp} ms → +{row.arrival} ms · {t(rules[row.state])}{pose?.id===row.id?` · ${t('Selected pose')}`:''}</dd>
+     </div>)}</dl></>}
+    {index===4&&<>
+     <p>{t('Only centreline-to-cone distance is checked here. This is not a vehicle envelope or a closed-loop safety check.')}</p>
+     <p>{t('Minimum centreline clearance')}: {threshold.toFixed(2)} m</p>
+     <dl className="pipeline-rows">{minima.map((distance,i)=><div key={i}><dt>{t(i===0?'Straight candidate':'Offset candidate')}</dt>
+      <dd>{fmt(distance)} m · {state.nearest[i]?`#${state.nearest[i]!.cone+1}`:'—'} · {passedText(pathPass[i])}</dd></div>)}</dl>
+     <p>{t('Move synthetic cone')}: ΔX {state.settings.coneX.toFixed(2)} m · ΔY {state.settings.coneY.toFixed(2)} m</p>
+     <p><small>{t('Dragging or arrow keys change only the synthetic obstacle, not the cloud.')}</small></p>
+    </>}
+    {index>=5&&<>
+     <strong data-pipeline-verdict={handoff.guarded}>{verdict}</strong>
+     <dl className="pipeline-rows">
+      <div><dt>{t('Current route')}</dt><dd data-pipeline-route>{handoff.route}</dd></div>
+      <div><dt>{t('Validation record')}</dt><dd data-pipeline-proof>{handoff.proof?`${handoff.proof.version} · ${passedText(handoff.proof.passed)}`:'—'}</dd></div>
+      <div><dt>{t('Commit eligibility')}</dt><dd data-pipeline-eligible={handoff.eligible}>{t(handoff.eligible?'Eligible':'Commit eligibility revoked')}</dd></div>
+      {index>=6&&canPublish&&clockKeys.map(([key,label])=><div key={key}><dt>{t(label)}</dt><dd data-pipeline-clock={key}>{timing[key]} ms</dd></div>)}
+      {index>=6&&<div><dt>{t('Published frame')}</dt><dd>{state.published?frameId:'—'}</dd></div>}
+      {index>=6&&<div><dt>{t('Queued')}</dt><dd>{transport.enqueued}</dd></div>}
+      {index===7&&<div><dt>{t('Acknowledgement')}</dt><dd>{transport.knowledge==='unknown'?t('Unknown'):state.acknowledged?'✓':state.ackLost?'×':'—'}</dd></div>}
+     </dl>
+     {index===5&&<>
+      <ol className="pipeline-recovery-log" data-pipeline-handoff-log>{state.handoffLog.slice(0,state.phase).map(label=><li key={label}>{t(label)}</li>)}</ol>
+      <div className="cloud-toggle pipeline-route-select">
+       <button type="button" onClick={()=>{replay.seek(pipelineResultAnchor(6));scroll()}}>{t('Show final ruling')}</button>
+       <button type="button" onClick={()=>jump(5)}>{t('Replay route handoff')}</button>
+      </div>
+     </>}
+     {index===6&&canPublish&&<figure className="pipeline-clock-graphic">
+      <div className="pipeline-clock-strip" role="img" aria-label={t('Compute, wait and delivery on a common timeline')}>
+       {[['compute','Compute time'],['wait','Waiting for next tick'],['delay','Publish to receive']].map(([key,label],i)=><span key={key}
+        data-clock-segment={key} data-active={i===0?transport.enqueued===0:i===1?transport.enqueued>0&&!state.published:state.published&&transport.receipts===0}
+        style={{flexGrow:timing[key as 'compute'|'wait'|'delay']}} title={t(label)}/>)}
+      </div>
+      <figcaption>{t('Compute time')} {timing.compute} ms · {t('Waiting for next tick')} {timing.wait} ms · {t('Publish to receive')} {timing.delay} ms</figcaption>
+     </figure>}
+     {index>=6&&canPublish&&<p><small>{t('Scheduler clock')} · {t('Synthetic teaching replay. No vehicle data, live command or measured latency.')}</small></p>}
+     {index===7&&canPublish&&<>
+      {pipelineFault(mode,fault)==='restart'&&<p>{t('The sender restarts; the receiver’s processed-ID record remains available.')}</p>}
+      {transport.reason&&<p className="pipeline-failure">{t(transport.reason)}</p>}
+      <ol data-pipeline-recovery-log className="pipeline-recovery-log">{transport.events.map(entry=><li key={entry.kind+entry.at}>{t(entry.label)}</li>)}</ol>
+     </>}
+     {index>=6&&canPublish&&<div className="pipeline-packet" aria-hidden="true" data-reduced={replay.reduced} data-packet-state={transport.packet} data-packet-progress={transport.packetProgress}>
+      <span>{t('Published frame')}</span><i style={{insetInlineStart:`${transport.packetProgress*100}%`}}/><span>{t('Receiver arrivals')}</span>
+     </div>}
+    </>}
+   </div>
+  </div>
+  <details className="pipeline-extra">
+   <summary>{t('F001 stage record')}</summary>
+   <ol className="pipeline-record" aria-label={t('F001 stage record')}>
+    {pipelineLabels.map((label,i)=><li key={label} data-record-stage={i} data-current={i===index}>
+     <button type="button" aria-current={i===index?'step':undefined} onClick={()=>{jump(i);document.getElementById(stageId)?.focus({preventScroll:true})}}>{frameId} · {String(i+1).padStart(2,'0')} · {t(label)}</button>
+     <span>{i>index?t('Pending'):i>=6&&!canPublish?<>{t('Skipped')} · {shownReason?t(shownReason):'—'}</>:<>{details[i]}{i===5?<> · {verdict}</>:reason&&i===visibleAfter[reason]?<> · {t(pipelineReasons[reason])}</>:null}</>}</span>
+    </li>)}
+   </ol>
+   {shownReason&&<p className="pipeline-failure">{t('Failure reason')}: {t(shownReason)}</p>}
+  </details>
+  <details className="pipeline-extra">
+   <summary>{t('Parameters and fault injection')}</summary>
+   <div className="pipeline-options">{options.map(([key,label,unit])=>{
+    const [min,max,step]=pipelineLimits[key];
+    return <label key={key}><span>{t(label)}</span><input type="range" min={min} max={max} step={step} value={settings[key]} onChange={e=>changeSetting(key,e.currentTarget.valueAsNumber)}/><output>{settings[key]} {unit}</output></label>
+   })}</div>
+   <label className="pipeline-fault-select"><span>{t('Fault injection')}</span>
+    <select data-pipeline-fault value={pipelineFault(mode,fault)??'none'} onChange={e=>{setFault(e.currentTarget.value as TransportFault);replay.seek(0)}}>
+     {transportFaultOptions.map(([key,label])=><option key={key} value={key}>{t(label)}</option>)}
+    </select>
+   </label>
+   <p>{t('Choose a handoff scenario above, then replay the same synthetic frame.')}</p>
+   <button type="button" onClick={()=>{setSettings(defaultPipelineSettings);setMode('stable');setFault(undefined);replay.seek(0)}}>{t('Reset parameters')}</button>
+  </details>
+  <details className="pipeline-extra">
+   <summary>{t('Read the measurement notes')}</summary>
+   <ul className="pipeline-articles">{pipelineArticles.map(([id,label,slug],i)=><li key={id}><a href={`https://zhangjszs.github.io/blog/${slug}/`}>{String(i+1).padStart(2,'0')} · {t(label)}</a></li>)}</ul>
+   <a href="https://zhangjszs.github.io/blog/#ros1-performance-series">{t('Read the measurement notes')}</a>
+  </details>
  </section>;
 }

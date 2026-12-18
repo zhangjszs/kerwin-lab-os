@@ -10,15 +10,15 @@ const reasons={
  revoked:'Blocked: eligibility revoked',unvalidated:'Blocked: no validation',failed:'Blocked: validation failed',
 } as const;
 
-export default function RouteHandoffWalkthrough({visible}:{visible:boolean}){
+export default function RouteHandoffWalkthrough({visible,headingId}:{visible:boolean;headingId?:string}){
  const {t}=useLanguage(), id=useId();
  const [scenario,setScenario]=useState<Scenario>('replace');
  const replay=useLessonReplay(visible);
  const step=Math.min(4,Math.floor(replay.position*4));
  const state=handoffAt(scenario,step);
- return <section className="cloud-lesson handoff-lesson" aria-labelledby={id}>
+ return <section className="cloud-lesson handoff-lesson" aria-labelledby={headingId??id}>
   <header><p className="cloud-eyebrow">ROS 1 / 04 · F001</p>
-   <h2 id={id}>{t('Route handoff: did we check the route we are sending?')}</h2>
+   <h2 id={headingId??id} tabIndex={-1}>{t('Route handoff: did we check the route we are sending?')}</h2>
    <p>{t('A synthetic timing example. V17 is the offset route from the previous step; V18 is a replacement. No real control command is sent.')}</p>
   </header>
   <div className="cloud-toggle" role="group" aria-label={t('Handoff scenarios')}>

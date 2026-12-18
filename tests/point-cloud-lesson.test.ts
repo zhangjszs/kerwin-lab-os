@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {baseline,candidate,candidates,center,floodClusters,frame,gridEdges,heightGate,kdEdges,kept,radius,squaredDistance,unionClusters,type Point} from '../src/apps/perception/point-cloud-lesson';
+import {analyzeCloud,compareCandidates,defaultCloudOptions,denseCandidatePoints,minCandidatePoints,baseline,candidate,candidates,center,floodClusters,frame,gridEdges,heightGate,kdEdges,kept,radius,squaredDistance,unionClusters,type Point} from '../src/apps/perception/point-cloud-lesson';
 
 test('the fixed frame preserves return identities through the height gate and candidate centers',()=>{
  assert.ok(frame.length>kept.length);
@@ -27,4 +27,28 @@ test('both spatial searches match a brute-force oracle, including negative cells
  }
  assert.deepEqual(gridEdges(fixed,0),[]);
  assert.deepEqual(kdEdges(fixed,NaN),[]);
+});
+
+test('candidate compare distinguishes member drift from raw member or cluster ordering',()=>{
+ const both=[[0,2,4],[1,3,5]];
+ assert.deepEqual(compareCandidates(both,[[0,2,5],[1,3,4]]),{sameMembership:false,sameOrder:false});
+ assert.deepEqual(compareCandidates(both,[[1,3,5],[4,2,0]]),{sameMembership:true,sameOrder:false});
+ assert.deepEqual(compareCandidates(both,both),{sameMembership:true,sameOrder:true});
+});
+
+test('height and radius edits re-run both algorithms under the same candidate rule',()=>{
+ const standard=analyzeCloud();
+ assert.deepEqual([frame.length,standard.kept.length,frame.length-standard.kept.length,standard.gridCandidates.length],[111,71,40,7]);
+ for(const cloud of [standard,analyzeCloud(frame,{...defaultCloudOptions,clusterRadius:1.5}),
+  analyzeCloud(frame,{heightMin:0,heightMax:1.2,clusterRadius:.8})]){
+  assert.equal(cloud.baselineCandidates.length,cloud.gridCandidates.length);
+  assert.equal(cloud.sameMembership,true);
+  assert.equal(cloud.sameOrder,true);
+  assert.ok([...cloud.gridCandidates,...cloud.baselineCandidates].every(g=>g.length>=minCandidatePoints));
+ }
+ assert.equal(analyzeCloud(frame,{...defaultCloudOptions,heightMin:2,heightMax:3}).status,'empty');
+ assert.equal(analyzeCloud(frame,{...defaultCloudOptions,clusterRadius:.01}).status,'no-candidates');
+ const dense=analyzeCloud(frame,{...defaultCloudOptions,clusterRadius:3});
+ assert.equal(dense.status,'dense');
+ assert.ok(dense.largestCandidateSize>=denseCandidatePoints);
 });
