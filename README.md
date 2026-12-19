@@ -4,6 +4,15 @@ A public, Ubuntu/GNOME-inspired engineering desktop by Kerwin Zhang. Explore rob
 
 **[Launch Lab OS](https://zhangjszs.github.io/kerwin-lab-os/)** · [PhysVis](https://zhangjszs.github.io/kerwin-lab-os/?open=physvis) · [ROS2](https://zhangjszs.github.io/kerwin-lab-os/?open=ros2) · [Engineering notes](https://zhangjszs.github.io/kerwin-lab-os/?open=notebook) · [Changelog](CHANGELOG.md)
 
+## ROS 1: one frame, two outcomes
+
+F001 follows one synthetic LiDAR frame from point filtering and clustering through pose matching, path validation and message delivery. These links open the replay paused at the result:
+
+- [Normal route: message received and consumed once](https://zhangjszs.github.io/kerwin-lab-os/?open=perception&lesson=pipeline&step=8&scenario=stable)
+- [Route replaced by V18: see why publication was blocked](https://zhangjszs.github.io/kerwin-lab-os/?open=perception&lesson=pipeline&step=6&scenario=replace)
+
+Resume or step through the replay to see how each outcome arises. This is a synthetic teaching example, not measured ROS latency or on-vehicle validation. See the [ROS 1 engineering series](https://zhangjszs.github.io/blog/#ros1-performance-series) for the separate measurements and their limitations.
+
 | Yaru Light | Yaru Dark |
 |---|---|
 | ![Actual Lab OS desktop in Yaru Light](https://zhangjszs.github.io/kerwin-lab-os/social/yaru-light.png) | ![Actual Lab OS desktop in Yaru Dark](https://zhangjszs.github.io/kerwin-lab-os/social/yaru-dark.png) |
