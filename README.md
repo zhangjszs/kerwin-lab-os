@@ -29,11 +29,16 @@ Screenshots are generated from the real production build by Chromium. The formal
 
 ## Run locally
 
-Node 22+, npm. From the repository root:
+Use Node 22 (the CI version) and npm. Install the dependencies from the committed lockfile and start the desktop:
 
 ```bash
-npm install
+npm ci
 npm run dev
+```
+
+To run the local release checks, stop the dev server and run:
+
+```bash
 npm test
 npm run build
 npx playwright install chromium
@@ -59,7 +64,7 @@ npm run test:e2e
 
 The V0.6 baseline passed hosted CI and Pages; V1.0 adds public-release checks. The source manifest is the runtime version authority. [Deployment revision](https://zhangjszs.github.io/kerwin-lab-os/release.json) identifies the deployed build. CI runs unit tests, production build, browser capture and E2E tests. Pages verifies the exact published revision and PNG hashes before release archiving. External project demos, mail delivery and social-platform previews are independent acceptance boundaries. GitHub Pages is the reference host; other static hosts may have different response-header policies.
 
-The project currently uses npm install with pinned direct dependencies; transitive lockfile and npm ci migration remain follow-up work. See [V1.0 acceptance and boundaries](docs/V1.0.md), [project showcase](docs/PROJECT_SHOWCASE.md) and [embed protocol](docs/EMBED_PROTOCOL.md).
+Local setup and CI both use `npm ci` so ordinary installation does not rewrite `package-lock.json`. See [V1.0 acceptance and boundaries](docs/V1.0.md), [project showcase](docs/PROJECT_SHOWCASE.md) and [embed protocol](docs/EMBED_PROTOCOL.md).
 
 ## Icon artwork
 
