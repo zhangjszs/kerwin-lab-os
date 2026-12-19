@@ -212,8 +212,34 @@ try{
   }
   if(atLeast('1.4.0')){
    const filesURL=new URL(root);filesURL.searchParams.set('open','files');filesURL.searchParams.set('path','/notes/physics.mdx');filesURL.searchParams.set('revision',commit);
-   assert.ok((await page.goto(filesURL.href,{waitUntil:'domcontentloaded'}))?.ok());
-   const files=page.locator('#window-files');await expect(files.locator('.files-preview pre')).toContainText('# Physics engine & visualization',{timeout:20000});
+   const files=page.locator('#window-files'),assetProblems=[],errorStart=errors.length;
+   const rememberAsset=(href,problem)=>{
+    const url=new URL(href),base=new URL('assets/',root);
+    if(url.origin===base.origin&&url.pathname.startsWith(base.pathname)&&url.pathname.endsWith('.js')){
+     assetProblems.push({name:url.pathname.slice(base.pathname.length),problem});
+     if(assetProblems.length>8)assetProblems.shift();
+    }
+   };
+   const onFailed=request=>rememberAsset(request.url(),request.failure()?.errorText??'request failed');
+   const onResponse=response=>{if(response.status()>=400)rememberAsset(response.url(),response.status());};
+   page.on('requestfailed',onFailed);
+   page.on('response',onResponse);
+   try{
+    assert.ok((await page.goto(filesURL.href,{waitUntil:'domcontentloaded'}))?.ok());
+    await expect(files.locator('.files-preview pre')).toContainText('# Physics engine & visualization',{timeout:20000});
+   }catch(error){
+    const state=await page.locator('body').evaluate(body=>{
+     const filesWindow=body.querySelector('#window-files'),preview=filesWindow?.querySelector('.files-preview');
+     return {windowPresent:!!filesWindow,directory:filesWindow?.querySelector('.files-location code')?.textContent,
+      selectedPath:preview?.querySelector('code')?.textContent,
+      previewState:preview?.querySelector('pre')?'text':preview?.querySelector('p')?.textContent??'missing'};
+    },undefined,{timeout:1000}).catch(()=>({unavailable:true}));
+    console.error('Files deep-link diagnostic:',JSON.stringify({state,assetProblems,pageErrors:errors.slice(errorStart, errorStart+5).map(message=>message.slice(0,180))}));
+    throw error;
+   }finally{
+    page.off('requestfailed',onFailed);
+    page.off('response',onResponse);
+   }
    await files.getByRole('button',{name:'List view'}).click();await expect(files.locator('.files-items')).toHaveClass(/list/);
    await files.getByRole('button',{name:'Up',exact:true}).click();await expect(files.locator('.files-location code')).toHaveText('/');
    await files.getByRole('button',{name:'Back',exact:true}).click();await expect(files.locator('.files-location code')).toHaveText('/notes');
