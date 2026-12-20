@@ -9,6 +9,8 @@ Links are local desktop routes, not bookmarked runtime state. The published orig
 
 Use **Share this replay stage** in the F001 walkthrough to copy the current stage and scenario. The copied address opens the named stage paused but does not serialize a sub-step playback cursor, parameter edits, moved obstacles, or extra injected faults. Only the allowlisted replay route is shared; existing query parameters and fragments are discarded.
 
+The **F001 stage record** can be downloaded as CSV. Rows are ordered by stage; future rows are marked pending and contain no stage results. Counts describe the point reached in the replay, including separate delivery and recovery counts. The file identifies its synthetic teaching data and includes the active settings for interpretation, not import or real-vehicle validation.
+
 ## ROS 1 series targets
 
 | Article | Path under Lab OS |

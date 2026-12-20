@@ -7,6 +7,7 @@ import {LessonTransport,useLessonReplay} from './lesson-replay';
 import {pipelineAnchors,pipelineAt,pipelineFault,pipelineLabels,pipelineLimits,pipelineReasons,pipelineResultAnchor,pipelineSnapshot,pipelineSteps,defaultPipelineSettings,type PipelineMode,type PipelineSettings} from './pipeline-lesson';
 import {transportFaultOptions,type TransportFault} from './pipeline-transport';
 import {pipelineArticles} from './pipeline-blog';
+import {pipelineRecordCSV} from './pipeline-record';
 import PipelineGeometry from './PipelineGeometry';
 import './pipeline-lesson.css';
 
@@ -56,6 +57,13 @@ export default function PipelineWalkthrough({visible,headingId,link}:{visible:bo
  const scroll=()=>controls.current?.scrollIntoView({block:'start'});
  const changeSetting=(key:keyof PipelineSettings,value:number)=>{setSettings(old=>({...old,[key]:value}));replay.seek(0)};
  const jump=(i:number)=>{replay.seek(pipelineAnchors[i]??0);scroll()};
+ const exportRecord=()=>{
+  const href=URL.createObjectURL(new Blob([pipelineRecordCSV(replay.position,mode,settings,fault)],{type:'text/csv;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=href;link.download='f001-synthetic-stage-record.csv';
+  document.body.append(link);link.click();link.remove();
+  window.setTimeout(()=>URL.revokeObjectURL(href),1000);
+ };
  const stats=<><span>{t('Transmission attempts')}: {transport.attempts}</span>{' · '}<span>{t('Receiver arrivals')}: {transport.receipts}</span>{' · '}<span>{t('Effective consumption')}: {accepted}</span></>;
  const details=[
   <>{t('Raw returns')}: {state.rawCount} {t('Points')}</>,
@@ -173,6 +181,7 @@ export default function PipelineWalkthrough({visible,headingId,link}:{visible:bo
     </li>)}
    </ol>
    {shownReason&&<p className="pipeline-failure">{t('Failure reason')}: {t(shownReason)}</p>}
+   <button type="button" className="quiet" onClick={exportRecord}>{t('Download stage record CSV')}</button>
   </details>
   <details className="pipeline-extra">
    <summary>{t('Parameters and fault injection')}</summary>

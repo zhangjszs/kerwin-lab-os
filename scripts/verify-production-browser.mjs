@@ -427,6 +427,10 @@ try{
   const share=new URL(root);share.search='?open=perception&lesson=pipeline&step=6&scenario=replace';
   await expect(flow.getByRole('textbox',{name:'Replay link'})).toHaveValue(share.href);
   await expect(flow.getByText('Opens this stage paused, with default inputs and no extra injected fault.')).toBeVisible();
+  await flow.getByText('F001 stage record',{exact:true}).click();
+  const downloadEvent=page.waitForEvent('download');
+  await flow.getByRole('button',{name:'Download stage record CSV'}).click();
+  assert.equal((await downloadEvent).suggestedFilename(),'f001-synthetic-stage-record.csv');
   const pidURL=new URL(root);pidURL.searchParams.set('open','playground');pidURL.searchParams.set('experiment','pid');pidURL.searchParams.set('revision',commit);
   assert.ok((await page.goto(pidURL.href,{waitUntil:'domcontentloaded'}))?.ok());
   const playground=page.locator('#window-playground');

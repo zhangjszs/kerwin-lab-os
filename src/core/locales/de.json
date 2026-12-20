@@ -838,5 +838,6 @@
   "Acknowledgement timed out": "Zeitüberschreitung beim Warten auf die Bestätigung",
   "Share this replay stage": "Diese Wiedergabephase teilen",
   "Replay link": "Wiedergabelink",
-  "Opens this stage paused, with default inputs and no extra injected fault.": "Öffnet diese Phase pausiert mit Standardeingaben und ohne zusätzlich injizierten Fehler."
+  "Opens this stage paused, with default inputs and no extra injected fault.": "Öffnet diese Phase pausiert mit Standardeingaben und ohne zusätzlich injizierten Fehler.",
+  "Download stage record CSV": "Phasenprotokoll als CSV herunterladen"
 }

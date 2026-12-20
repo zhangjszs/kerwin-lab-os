@@ -838,5 +838,6 @@
   "Acknowledgement timed out": "Истекло время ожидания подтверждения",
   "Share this replay stage": "Поделиться этим этапом воспроизведения",
   "Replay link": "Ссылка на воспроизведение",
-  "Opens this stage paused, with default inputs and no extra injected fault.": "Этап откроется на паузе со входными данными по умолчанию и без дополнительного внедрённого сбоя."
+  "Opens this stage paused, with default inputs and no extra injected fault.": "Этап откроется на паузе со входными данными по умолчанию и без дополнительного внедрённого сбоя.",
+  "Download stage record CSV": "Скачать журнал этапов в CSV"
 }

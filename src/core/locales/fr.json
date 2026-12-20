@@ -838,5 +838,6 @@
   "Acknowledgement timed out": "Délai d’accusé de réception dépassé",
   "Share this replay stage": "Partager cette étape de la lecture",
   "Replay link": "Lien de lecture",
-  "Opens this stage paused, with default inputs and no extra injected fault.": "Ouvre cette étape en pause, avec les entrées par défaut et sans panne injectée supplémentaire."
+  "Opens this stage paused, with default inputs and no extra injected fault.": "Ouvre cette étape en pause, avec les entrées par défaut et sans panne injectée supplémentaire.",
+  "Download stage record CSV": "Télécharger le journal des étapes en CSV"
 }

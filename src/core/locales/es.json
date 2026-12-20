@@ -838,5 +838,6 @@
   "Acknowledgement timed out": "Tiempo de espera del acuse agotado",
   "Share this replay stage": "Compartir esta etapa de la reproducción",
   "Replay link": "Enlace de reproducción",
-  "Opens this stage paused, with default inputs and no extra injected fault.": "Abre esta etapa en pausa, con las entradas predeterminadas y sin fallos inyectados adicionales."
+  "Opens this stage paused, with default inputs and no extra injected fault.": "Abre esta etapa en pausa, con las entradas predeterminadas y sin fallos inyectados adicionales.",
+  "Download stage record CSV": "Descargar el registro de etapas en CSV"
 }

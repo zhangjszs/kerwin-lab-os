@@ -838,5 +838,6 @@
   "Acknowledgement timed out",
   "Share this replay stage",
   "Replay link",
-  "Opens this stage paused, with default inputs and no extra injected fault."
+  "Opens this stage paused, with default inputs and no extra injected fault.",
+  "Download stage record CSV"
 ]

@@ -838,5 +838,6 @@
   "Acknowledgement timed out": "수신 확인 시간 초과",
   "Share this replay stage": "이 재생 단계 공유",
   "Replay link": "재생 링크",
-  "Opens this stage paused, with default inputs and no extra injected fault.": "이 단계를 일시 정지 상태로 엽니다. 기본 입력을 사용하며 추가로 주입한 장애는 적용하지 않습니다."
+  "Opens this stage paused, with default inputs and no extra injected fault.": "이 단계를 일시 정지 상태로 엽니다. 기본 입력을 사용하며 추가로 주입한 장애는 적용하지 않습니다.",
+  "Download stage record CSV": "단계 기록 CSV 다운로드"
 }

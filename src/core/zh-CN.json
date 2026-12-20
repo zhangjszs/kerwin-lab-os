@@ -838,5 +838,6 @@
   "Acknowledgement timed out": "等待确认超时",
   "Share this replay stage": "分享当前回放阶段",
   "Replay link": "回放链接",
-  "Opens this stage paused, with default inputs and no extra injected fault.": "打开后停在此阶段，使用默认输入，不带额外注入的故障。"
+  "Opens this stage paused, with default inputs and no extra injected fault.": "打开后停在此阶段，使用默认输入，不带额外注入的故障。",
+  "Download stage record CSV": "下载阶段记录 CSV"
 }

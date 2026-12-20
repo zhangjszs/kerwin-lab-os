@@ -122,3 +122,25 @@ test('the desktop share button copies the live scenario and stage to the clipboa
  href=await page.evaluate(()=>navigator.clipboard.readText());
  expect(new URL(href).search).toBe('?open=perception&lesson=pipeline&step=7&scenario=restart');
 });
+
+test('a paused F001 result downloads an eight-stage synthetic CSV without future events',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/?open=perception&lesson=pipeline&step=6&scenario=replace');
+ const pipeline=page.locator('#perception-pipeline');
+ await pipeline.getByText('F001 stage record',{exact:true}).click();
+ const downloadPromise=page.waitForEvent('download');
+ await pipeline.getByRole('button',{name:'Download stage record CSV'}).click();
+ const download=await downloadPromise;
+ expect(download.suggestedFilename()).toBe('f001-synthetic-stage-record.csv');
+ const stream=await download.createReadStream();
+ const chunks=[];
+ for await(const chunk of stream)chunks.push(chunk);
+ const csv=Buffer.concat(chunks).toString('utf8');
+ const lines=csv.trimEnd().split('\r\n');
+ expect(lines).toHaveLength(9);
+ expect(lines[6]).toContain(',handoff,blocked,mismatch,');
+ expect(lines[6]).toContain(',V18,V17,true,');
+ expect(lines[7]).toContain(',delivery,pending,');
+ expect(lines[8]).toContain(',recovery,pending,');
+ await expect(pipeline).toHaveAttribute('data-pipeline-playing','false');
+});
