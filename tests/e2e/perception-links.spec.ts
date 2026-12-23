@@ -144,3 +144,23 @@ test('a paused F001 result downloads an eight-stage synthetic CSV without future
  expect(lines[8]).toContain(',recovery,pending,');
  await expect(pipeline).toHaveAttribute('data-pipeline-playing','false');
 });
+
+test('an F001 fault export records what the receiver actually knows',async({page})=>{
+ await page.goto('/?open=perception&lesson=pipeline&step=8&scenario=stable');
+ const pipeline=page.locator('#perception-pipeline');
+ await pipeline.getByText('Parameters and fault injection',{exact:true}).click();
+ await pipeline.locator('[data-pipeline-fault]').selectOption('old-generation');
+ await pipeline.locator('[data-pipeline-jump]').selectOption('7');
+ // Old-generation rejection occurs in the delivery stage, before recovery.
+ await expect(pipeline.locator('[data-pipeline-event]')).toContainText('Rejected: old generation');
+ await pipeline.getByText('F001 stage record',{exact:true}).click();
+ const pending=page.waitForEvent('download');
+ await pipeline.getByRole('button',{name:'Download stage record CSV'}).click();
+ const stream=await (await pending).createReadStream();
+ const chunks=[];
+ for await(const chunk of stream)chunks.push(chunk);
+ const lines=Buffer.concat(chunks).toString('utf8').trimEnd().split('\r\n');
+ expect(lines[0]).toContain('transport_event,transport_reason,transport_knowledge');
+ expect(lines[7]).toContain(',oldRejected,Rejected: old generation,known,');
+ expect(lines[7]).toContain(',1,1,0,false,');
+});

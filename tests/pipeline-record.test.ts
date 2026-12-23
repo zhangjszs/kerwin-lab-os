@@ -22,7 +22,7 @@ test('F001 CSV marks future stages pending and does not expose their computed re
  assert.match(data[0].settings_json,/""delay"":3/);
  for(const row of data.slice(1)){
   assert.equal(row.state,'pending');
-  for(const key of ['reason','pose_id','route_version','publish_attempts','effective_consumptions','acknowledged'])assert.equal(row[key],'');
+  for(const key of ['reason','pose_id','route_version','publish_attempts','effective_consumptions','acknowledged','transport_event','transport_reason','transport_knowledge'])assert.equal(row[key],'');
  }
 });
 
@@ -46,4 +46,24 @@ test('F001 CSV keeps the retry in recovery rather than copying its final count b
  assert.equal(data[7].receiver_arrivals,'2');
  assert.equal(data[7].effective_consumptions,'1');
  assert.equal(data[7].acknowledged,'true');
+});
+
+
+test('F001 CSV records transport fault outcomes rather than hiding rejection behind arrival counts',()=>{
+ const old=rows(pipelineRecordCSV(1,'stable',{},'old-generation'));
+ assert.equal(old[6].format,'f001-v2');
+ assert.equal(old[6].receiver_arrivals,'1');
+ assert.equal(old[6].effective_consumptions,'0');
+ assert.equal(old[6].transport_event,'oldRejected');
+ assert.equal(old[6].transport_reason,'Rejected: old generation');
+ assert.equal(old[6].transport_knowledge,'known');
+ const unknown=rows(pipelineRecordCSV(1,'stable',{},'rollback-unknown'));
+ assert.equal(unknown[6].transport_reason,'');
+ assert.equal(unknown[6].transport_knowledge,'known');
+ assert.equal(unknown[7].transport_event,'rollbackUnknown');
+ assert.equal(unknown[7].transport_knowledge,'unknown');
+ assert.equal(unknown[7].transport_reason,'Unknown: no independent revocation evidence');
+ const verified=rows(pipelineRecordCSV(1,'stable',{},'rollback-verified'));
+ assert.equal(verified[7].transport_event,'rollbackBlocked');
+ assert.equal(verified[7].transport_knowledge,'known');
 });
