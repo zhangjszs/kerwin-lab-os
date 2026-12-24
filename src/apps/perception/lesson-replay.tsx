@@ -36,14 +36,16 @@ export function useLessonReplay(visible:boolean,initial=0,durationMs=3900){
  }};
 }
 
-export function LessonTransport({replay,anchors,playLabel='Play walkthrough',onStart,onStep}:{playLabel?:string;onStart?:()=>void;onStep?:()=>void;replay:ReturnType<typeof useLessonReplay>;anchors:readonly number[]}){
+export function LessonTransport({replay,anchors,playLabel='Play walkthrough',onStart,onStep,allowBack=false}:{allowBack?:boolean;playLabel?:string;onStart?:()=>void;onStep?:()=>void;replay:ReturnType<typeof useLessonReplay>;anchors:readonly number[]}){
  const {t}=useLanguage();
  const {position,playing,reduced,toggle,seek}=replay;
+ const previous=allowBack?anchors.filter(value=>value<position-0.000001).at(-1)??0:0;
  const next=anchors.find(value=>value>position+0.000001)??1;
  const display=position>=1?1:reduced?(anchors.filter(value=>value<=position).slice(-1)[0]??0):position;
  return <div className="lesson-transport">
   <div className="cloud-toggle">
    <button type="button" data-lesson-play aria-pressed={playing} onClick={()=>{if(!playing)onStart?.();toggle()}}>{t(playing?'Pause':playLabel)}</button>
+   {allowBack&&<button type="button" disabled={position===0} onClick={()=>{onStep?.();seek(previous)}}>{t('Back')}</button>}
    <button type="button" disabled={position>=1} onClick={()=>{onStep?.();seek(next)}}>{t('Advance one step')}</button>
    <button type="button" disabled={position===0&&!playing} onClick={()=>seek(0)}>{t('Reset')}</button>
   </div>

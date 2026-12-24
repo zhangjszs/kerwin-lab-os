@@ -7,7 +7,7 @@ import {LessonTransport,useLessonReplay} from './lesson-replay';
 import {pipelineAnchors,pipelineAt,pipelineFault,pipelineLabels,pipelineLimits,pipelineReasons,pipelineResultAnchor,pipelineSnapshot,pipelineSteps,defaultPipelineSettings,type PipelineMode,type PipelineSettings} from './pipeline-lesson';
 import {transportFaultOptions,type TransportFault} from './pipeline-transport';
 import {pipelineArticles} from './pipeline-blog';
-import {pipelineRecordCSV} from './pipeline-record';
+import {observedStage,pipelineRecordCSV} from './pipeline-record';
 import PipelineGeometry from './PipelineGeometry';
 import './pipeline-lesson.css';
 
@@ -50,12 +50,21 @@ export default function PipelineWalkthrough({visible,headingId,link}:{visible:bo
  const replay=useLessonReplay(visible,pipelineResultAnchor(link?.step??1),17000);
  const state=pipelineAt(replay.position,mode,settings,fault,snapshot);
  const {index,stage,frameId,progress,pose,minima,threshold,pathPass,handoff,accepted,duplicate,timing,canPublish,reason,event,transport}=state;
+ const delivery=observedStage(6,state,mode,snapshot,fault);
+ const hasGeometry=state.nearest[1]!==null;
  const visibleAfter={cloud:1,clusters:2,pose:3,clearance:4,mismatch:5,revoked:5} as const;
  const shownReason=reason&&index>=visibleAfter[reason]?pipelineReasons[reason]:null;
  const passedText=(passed:boolean)=>t(passed?'Passes this centreline check':'Below the clearance limit');
  const verdict=handoff.guarded==='pending'?(index>=5&&shownReason?t(shownReason):t('Pending')):handoff.guarded==='pass'?t('Allowed in this simulation'):t(shownReason??'Blocked: no validation');
  const scroll=()=>controls.current?.scrollIntoView({block:'start'});
  const changeSetting=(key:keyof PipelineSettings,value:number)=>{setSettings(old=>({...old,[key]:value}));replay.seek(0)};
+ const changeFault=(next:TransportFault)=>{
+  // The restart preset injects a lost ACK by default. Leaving it must also
+  // clear the preset so the selector, share link and exported scenario agree.
+  if(mode==='restart'&&next!=='restart')setMode('stable');
+  setFault(next);
+  replay.seek(0);
+ };
  const jump=(i:number)=>{replay.seek(pipelineAnchors[i]??0);scroll()};
  const exportRecord=()=>{
   const href=URL.createObjectURL(new Blob([pipelineRecordCSV(replay.position,mode,settings,fault)],{type:'text/csv;charset=utf-8'}));
@@ -70,9 +79,9 @@ export default function PipelineWalkthrough({visible,headingId,link}:{visible:bo
   <>{t('After filtering')}: {state.keptCount}/{state.rawCount} {t('Points')} · {t('Rejected returns')}: {state.rawCount-state.keptCount} · {fmt(snapshot.cloud.options.heightMin)}–{fmt(snapshot.cloud.options.heightMax)} m</>,
   <>{t('Cluster candidates')}: {state.clusterCount} · r = {fmt(snapshot.cloud.options.clusterRadius)} m · ≥{minCandidatePoints} {t('Points')}</>,
   <>{pose?`INS ${pose.id} · ${pose.stamp} ms`:t('No eligible pose')}{pose?.id==='B'&&snapshot.poseRows.find(row=>row.id==='C')?.state==='late'?<> · C: {t('Arrived after deadline')}</>:null}</>,
-  <>{minima.map((distance,i)=><span key={i} className={pathPass[i]?'pipeline-pass':'pipeline-reject'}>{i+1}: {fmt(distance)} m {pathPass[i]?'✓':'×'}{' '}</span>)}<small> / ≥ {threshold.toFixed(2)} m</small></>,
+  hasGeometry?<>{minima.map((distance,i)=><span key={i} className={pathPass[i]?'pipeline-pass':'pipeline-reject'}>{i+1}: {fmt(distance)} m {pathPass[i]?'✓':'×'}{' '}</span>)}<small> / ≥ {threshold.toFixed(2)} m</small></>:t('Unavailable'),
   <>{t('Current route')}: {handoff.route} · {t('Validation record')}: {handoff.proof?`${handoff.proof.version} ${handoff.proof.passed?'✓':'×'}`:'—'} · {t('Commit eligibility')}: {handoff.eligible?'✓':'×'}</>,
-  <>{canPublish?<>{t('Scheduler clock')}: {timing.ready} → {timing.publish} → {timing.receive} ms · {t('Receiver arrivals')}: {transport.receipts}</>:t('Skipped')}</>,
+  <>{canPublish?<>{t('Scheduler clock')}: {timing.ready} → {timing.publish} → {timing.receive} ms · {t('Receiver arrivals')}: {delivery?.transport.receipts}</>:t('Skipped')}</>,
   <>{stats}</>,
  ];
  return <section id="perception-pipeline" className="cloud-lesson pipeline-lesson" aria-labelledby={headingId} data-pipeline-stage={stage} data-pipeline-playing={replay.playing}>
@@ -82,7 +91,7 @@ export default function PipelineWalkthrough({visible,headingId,link}:{visible:bo
   </header>
   <PipelineShare step={index+1} scenario={mode}/>
   <div className="pipeline-console" ref={controls}>
-   <LessonTransport replay={replay} anchors={pipelineSteps(mode,fault)} playLabel="Play full pipeline" onStart={scroll} onStep={scroll}/>
+   <LessonTransport allowBack replay={replay} anchors={pipelineSteps(mode,fault)} playLabel="Play full pipeline" onStart={scroll} onStep={scroll}/>
    <div className="pipeline-nav">
     <label htmlFor={selectId}>{t('Handoff scenarios')}</label>
     <select id={selectId} data-pipeline-mode value={mode} onChange={e=>{setMode(e.currentTarget.value as PipelineMode);setFault(undefined);replay.seek(0)}}>
@@ -130,7 +139,7 @@ export default function PipelineWalkthrough({visible,headingId,link}:{visible:bo
      <p>{t('Only centreline-to-cone distance is checked here. This is not a vehicle envelope or a closed-loop safety check.')}</p>
      <p>{t('Minimum centreline clearance')}: {threshold.toFixed(2)} m</p>
      <dl className="pipeline-rows">{minima.map((distance,i)=><div key={i}><dt>{t(i===0?'Straight candidate':'Offset candidate')}</dt>
-      <dd>{fmt(distance)} m · {state.nearest[i]?`#${state.nearest[i]!.cone+1}`:'—'} · {passedText(pathPass[i])}</dd></div>)}</dl>
+      <dd>{fmt(distance)} m · {state.nearest[i]?`#${state.nearest[i]!.cone+1}`:'—'} · {state.nearest[i]?passedText(pathPass[i]):t('Unavailable')}</dd></div>)}</dl>
      <p>{t('Move synthetic cone')}: ΔX {state.settings.coneX.toFixed(2)} m · ΔY {state.settings.coneY.toFixed(2)} m</p>
      <p><small>{t('Dragging or arrow keys change only the synthetic obstacle, not the cloud.')}</small></p>
     </>}
@@ -190,7 +199,7 @@ export default function PipelineWalkthrough({visible,headingId,link}:{visible:bo
     return <label key={key}><span>{t(label)}</span><input type="range" min={min} max={max} step={step} value={settings[key]} onChange={e=>changeSetting(key,e.currentTarget.valueAsNumber)}/><output>{settings[key]} {unit}</output></label>
    })}</div>
    <label className="pipeline-fault-select"><span>{t('Fault injection')}</span>
-    <select data-pipeline-fault value={pipelineFault(mode,fault)??'none'} onChange={e=>{setFault(e.currentTarget.value as TransportFault);replay.seek(0)}}>
+    <select data-pipeline-fault value={pipelineFault(mode,fault)??'none'} onChange={e=>changeFault(e.currentTarget.value as TransportFault)}>
      {transportFaultOptions.map(([key,label])=><option key={key} value={key}>{t(label)}</option>)}
     </select>
    </label>

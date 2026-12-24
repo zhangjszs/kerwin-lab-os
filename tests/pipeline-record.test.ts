@@ -67,3 +67,18 @@ test('F001 CSV records transport fault outcomes rather than hiding rejection beh
  assert.equal(verified[7].transport_event,'rollbackBlocked');
  assert.equal(verified[7].transport_knowledge,'known');
 });
+
+test('no candidate geometry leaves clearance unmeasured in the F001 record',()=>{
+ for(const [settings,cause] of [[{clusterRadius:.05},'clusters'],[{heightMin:.61,heightMax:.65},'cloud']] as const){
+  const csv=pipelineRecordCSV(1,'stable',settings);
+  assert.doesNotMatch(csv,/Infinity|NaN/);
+  const data=rows(csv);
+  assert.equal(data[4].min_detour_clearance_m,'');
+  assert.equal(data[4].state,'skipped');
+  assert.equal(data[4].reason,cause);
+  assert.equal(data[6].publish_attempts,'0');
+ }
+ const blocked=rows(pipelineRecordCSV(1,'stable',{clearance:1}))[4];
+ assert.equal(blocked.state,'blocked');
+ assert.ok(Number(blocked.min_detour_clearance_m)>0);
+});

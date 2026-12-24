@@ -416,6 +416,12 @@ try{
   for(let i=0;i<6;i++)await flow.getByRole('button',{name:'Advance one step'}).click();
   await expect(flow.locator('[data-pipeline-receipts]')).toHaveAttribute('data-pipeline-duplicate','true');
   await expect(flow.locator('[data-pipeline-consumed]')).toHaveAttribute('data-pipeline-consumed','1');
+  await flow.getByText('F001 stage record',{exact:true}).click();
+  await expect(flow.locator('[data-record-stage="6"]')).toContainText('Receiver arrivals: 1');
+  await expect(flow.locator('[data-record-stage="7"]')).toContainText('Receiver arrivals: 2');
+  await flow.getByRole('button',{name:'Back',exact:true}).click();
+  await expect(flow.locator('[data-pipeline-event]')).toHaveText('Duplicate receipt suppressed');
+  await expect(flow).toHaveAttribute('data-pipeline-playing','false');
   assert.ok(await driving.locator('.window-content').evaluate(el=>el.scrollWidth-el.clientWidth)<=1);
   const deep=new URL(drivingURL);
   deep.searchParams.set('lesson','pipeline');deep.searchParams.set('step','6');deep.searchParams.set('scenario','replace');
