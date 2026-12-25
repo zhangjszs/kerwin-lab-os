@@ -12,11 +12,11 @@ export type Benchmark={trackVersion:string;controller:string;status:string;sampl
 export function parseBenchmark(value:unknown):Benchmark{
  if(!value||typeof value!=='object'||Array.isArray(value))throw Error('Invalid benchmark record');
  const row=value as Record<string,unknown>;
- if(row.schema!=='fsac.benchmark.kpi/v1'||row.track_version!=='trackdrive-loop/v1'||row.controller_name!=='PurePursuit'||row.run_status!=='finished'||row.finished!==true||row.timed_out!==false||row.closed_circuit!==true||typeof row.valid_laps!=='number'||row.valid_laps<1)throw Error('Unexpected benchmark identity or run status');
+ if(row.schema!=='fsac.benchmark.kpi/v1'||row.track_version!=='trackdrive-loop/v1'||row.controller_name!=='PurePursuit'||row.run_status!=='finished'||row.finished!==true||row.timed_out!==false||row.closed_circuit!==true||typeof row.valid_laps!=='number'||!Number.isSafeInteger(row.valid_laps)||row.valid_laps<1)throw Error('Unexpected benchmark identity or run status');
  const metrics={} as Benchmark['metrics'];
  for(const {key} of benchmarkMetrics){
   const v=row[key];
-  if(typeof v!=='number'||!Number.isFinite(v)||v<0||((key==='collision_events'||key==='out_of_bounds_events')&&!Number.isInteger(v)))throw Error('Invalid benchmark metric: '+key);
+  if(typeof v!=='number'||!Number.isFinite(v)||v<0||((key==='collision_events'||key==='out_of_bounds_events')&&!Number.isSafeInteger(v)))throw Error('Invalid benchmark metric: '+key);
   metrics[key]=v;
  }
  if(typeof row.total_samples!=='number'||!Number.isSafeInteger(row.total_samples)||row.total_samples<1||metrics.best_valid_lap_time_s<=0)throw Error('Invalid sample count or lap time');

@@ -25,3 +25,13 @@ test('published geometry is validated; not represented as a lidar scan',()=>{
  assert.ok([...virtualFiles.values()].some(entry=>entry.node?.id==='resource:trackdrive-benchmarks'));
  assert.match(readFileSync(new URL('../public/licenses/ros2-bsd-3-clause.txt',import.meta.url),'utf8'),/Copyright \(c\) 2026, HUAT FSAC Team/);
 });
+
+test('archived benchmark requires exact nonnegative integer event and lap counts',()=>{
+ for(const invalid of [NaN,Infinity,-Infinity,1.5,Number.MAX_SAFE_INTEGER+1,0,-1,'1']){
+  assert.throws(()=>parseBenchmark({...raw,valid_laps:invalid}));
+ }
+ for(const key of ['collision_events','out_of_bounds_events'] as const){
+  assert.throws(()=>parseBenchmark({...raw,[key]:Number.MAX_SAFE_INTEGER+1}));
+ }
+ assert.deepEqual(parseBenchmark(raw).metrics,parseBenchmark({...raw,valid_laps:1}).metrics);
+});
