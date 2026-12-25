@@ -14,3 +14,13 @@ test('unavailable snapshots do not expose cached metrics',()=>{
  const data=parseSnapshot({entries:[{repo:'owner/repo',status:'unavailable',stars:50,release:'v1'}]},allowed);
  assert.deepEqual(data.entries,[{repo:'owner/repo',status:'unavailable'}]);assert.throws(()=>parseSnapshot({},allowed));
 });
+
+test('malformed status values cannot turn unavailable data into a public snapshot',()=>{
+ const row={repo:'owner/repo',stars:50,release:'v1'};
+ for(const status of [['unavailable'],['ok'],['stale'],{toString:null},null,1]){
+  const data=parseSnapshot({entries:[{...row,status}]},allowed);
+  assert.deepEqual(data.entries,[]);
+ }
+ const data=parseSnapshot({entries:[{...row,status:['ok']},{...row,status:'unavailable'}]},allowed);
+ assert.deepEqual(data.entries,[{repo:'owner/repo',status:'unavailable'}]);
+});

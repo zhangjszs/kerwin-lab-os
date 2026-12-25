@@ -103,3 +103,12 @@ test('top-level deployment failure and mixed all-failed statuses fail closed whe
  assert.equal(parsed.status,'ok');if(parsed.status==='ok')assert.equal(parsed.partial,true);
  assert.equal('partial' in sanitizeFeed(repo,'ci',{...previousCI.ci,partial:true}),false);
 });
+
+test('CI and deployment evidence require string commit identities',()=>{
+ for(const invalidSha of [[sha],{toString:null},null,42]){
+  const ci=sanitizeFeed(repo,'ci',{status:'ok',fetchedAt:date,events:[{...run,sha:invalidSha}]});
+  assert.deepEqual(ci,{status:'unavailable',events:[]});
+  const deployment=sanitizeFeed(repo,'deployment',{status:'ok',fetchedAt:date,events:[{id:'12/23',date,sha:invalidSha,state:'success'}]});
+  assert.deepEqual(deployment,{status:'unavailable',events:[]});
+ }
+});

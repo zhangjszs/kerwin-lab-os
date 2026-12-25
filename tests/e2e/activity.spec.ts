@@ -76,3 +76,31 @@ test('Workbench activity is accessible without viewport observation',async({page
  await page.locator('.workbench-activity summary').click();
  await expect(page.getByRole('region',{name:'Recent activity'}).getByRole('link',{name:'Release v1.0.0'})).toBeVisible();
 });
+
+test('malformed snapshot status cannot display cached release or CI evidence',async({page})=>{
+ const row={...data.entries[0],status:['unavailable']};
+ await page.route('**/github-snapshot.json',route=>route.fulfill({json:{...data,entries:[row]}}));
+ await page.goto('/?open=mission');
+ const mission=page.locator('#window-mission');
+ await mission.getByRole('combobox',{name:'Project'}).selectOption('physvis');
+ await expect(mission.getByText('Snapshot generated 2026-12-01.')).toBeVisible();
+ await expect(mission.locator('[data-feed-kind="ci"] [data-feed-status]')).toHaveText('Data unavailable');
+ await expect(mission.getByRole('link',{name:'v1.0.0',exact:true})).toHaveCount(0);
+ await expect(mission.getByRole('link',{name:'CI · Success'})).toHaveCount(0);
+});
+
+test('malformed CI and deployment SHA values are not evidence even with a valid snapshot',async({page})=>{
+ const fixture=structuredClone(data);
+ Object.assign(fixture.entries[0].activity,{
+  ci:feed([{id:'42',date,label:'CI',sha:[sha],state:'completed',conclusion:'success'}]),
+  deployment:feed([{id:'12/23',date,sha:[sha],state:'success'}])
+ });
+ await page.route('**/github-snapshot.json',route=>route.fulfill({json:fixture}));
+ await page.goto('/?open=mission');
+ const mission=page.locator('#window-mission');
+ await mission.getByRole('combobox',{name:'Project'}).selectOption('physvis');
+ await expect(mission.getByRole('link',{name:'Public commit'})).toBeVisible();
+ for(const kind of ['ci','deployment'])await expect(mission.locator('[data-feed-kind="'+kind+'"] [data-feed-status]')).toHaveText('Data unavailable');
+ await expect(mission.getByRole('link',{name:'CI · Success'})).toHaveCount(0);
+ await expect(mission.getByRole('link',{name:'GitHub deployment status · Success'})).toHaveCount(0);
+});

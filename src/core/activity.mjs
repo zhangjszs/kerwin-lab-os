@@ -24,12 +24,12 @@ export function sanitizeEvent(repo,kind,row){
    try{return {...event,label:row.label,prerelease:row.prerelease,url:base+'/releases/tag/'+encodeURIComponent(row.id)}}catch{return null}
   }
   case 'ci':
-   if(!numberPattern.test(row.id)||!shaPattern.test(row.sha??'')||!str(row.label,200)||!ciStates.includes(row.state)||!(row.conclusion===null||ciConclusions.includes(row.conclusion)))return null;
+   if(!numberPattern.test(row.id)||(typeof row.sha!=='string'||!shaPattern.test(row.sha))||!str(row.label,200)||!ciStates.includes(row.state)||!(row.conclusion===null||ciConclusions.includes(row.conclusion)))return null;
    if(row.state!=='completed'&&row.conclusion!==null)return null;
    return {...event,label:row.label,sha:row.sha,state:row.state,conclusion:row.conclusion,url:base+'/actions/runs/'+row.id};
   case 'deployment': {
    const [deployment,status,extra]=row.id.split('/');
-   if(extra!==undefined||!numberPattern.test(deployment??'')||!numberPattern.test(status??'')||!shaPattern.test(row.sha??'')||!deploymentStates.includes(row.state))return null;
+   if(extra!==undefined||!numberPattern.test(deployment??'')||!numberPattern.test(status??'')||(typeof row.sha!=='string'||!shaPattern.test(row.sha))||!deploymentStates.includes(row.state))return null;
    return {...event,sha:row.sha,state:row.state,url:base+'/deployments'};
   }
   default:return null;

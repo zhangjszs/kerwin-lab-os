@@ -6,9 +6,9 @@ export function parseSnapshot(value:unknown,allowed:ReadonlySet<string>):Snapsho
  if(!record(value)||!Array.isArray(value.entries))throw Error('Invalid snapshot');
  const entries:SnapshotEntry[]=[],seen=new Set<string>();
  for(const row of value.entries){
-  if(!record(row)||typeof row.repo!=='string'||!allowed.has(row.repo)||seen.has(row.repo)||!['ok','stale','unavailable'].includes(String(row.status)))continue;
+  if(!record(row)||typeof row.repo!=='string'||!allowed.has(row.repo)||seen.has(row.repo)||(row.status!=='ok'&&row.status!=='stale'&&row.status!=='unavailable'))continue;
   seen.add(row.repo);
-  const entry:SnapshotEntry={repo:row.repo,status:row.status as SnapshotEntry['status']};
+  const entry:SnapshotEntry={repo:row.repo,status:row.status};
   if(entry.status==='unavailable'){entries.push(entry);continue}
   if(date(row.fetchedAt))entry.fetchedAt=row.fetchedAt;
   if(typeof row.stars==='number'&&Number.isSafeInteger(row.stars)&&row.stars>=0)entry.stars=row.stars;
