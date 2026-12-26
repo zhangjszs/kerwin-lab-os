@@ -164,3 +164,56 @@ test('an F001 fault export records what the receiver actually knows',async({page
  expect(lines[7]).toContain(',oldRejected,Rejected: old generation,known,');
  expect(lines[7]).toContain(',1,1,0,false,');
 });
+
+test('F001 delivery history stays fixed when stepping back across a retry',async({page})=>{
+ await page.setViewportSize({width:390,height:844});
+ await page.goto('/?open=perception&lesson=pipeline&step=8&scenario=restart');
+ const flow=page.locator('#perception-pipeline');
+ const next=flow.getByRole('button',{name:'Advance one step'});
+ const back=flow.getByRole('button',{name:'Back',exact:true});
+ const event=flow.locator('[data-pipeline-event]');
+ await flow.getByText('F001 stage record',{exact:true}).click();
+ const delivery=flow.locator('[data-record-stage="6"]'),recovery=flow.locator('[data-record-stage="7"]');
+ await expect(delivery).toContainText('Receiver arrivals: 1');
+ for(let i=0;i<5;i++)await next.click();
+ await expect(event).toHaveText('Duplicate receipt suppressed');
+ await expect(recovery).toContainText('Receiver arrivals: 2');
+ await expect(delivery).toContainText('Receiver arrivals: 1');
+ await back.focus();
+ await page.keyboard.press('Enter');
+ await expect(event).toHaveText('Retried with the same F001 ID');
+ await expect(flow).toHaveAttribute('data-pipeline-playing','false');
+ await expect(recovery).toContainText('Receiver arrivals: 1');
+ await expect(recovery).toContainText('Effective consumption: 1');
+ await next.click();
+ await expect(event).toHaveText('Duplicate receipt suppressed');
+ await expect(delivery).toContainText('Receiver arrivals: 1');
+ await flow.locator('[data-pipeline-jump]').selectOption('0');
+ await expect(back).toBeDisabled();
+ await expect(delivery).toContainText('Pending');
+});
+
+test('removing an F001 retry fault restores a single delivery',async({page})=>{
+ await page.goto('/?open=perception&lesson=pipeline&step=8&scenario=restart');
+ const flow=page.locator('#perception-pipeline');
+ await flow.getByText('Parameters and fault injection',{exact:true}).click();
+ const fault=flow.locator('[data-pipeline-fault]');
+ await fault.selectOption('none');
+ await expect(fault).toHaveValue('none');
+ await expect(flow.locator('[data-pipeline-mode]')).toHaveValue('stable');
+ await flow.locator('[data-pipeline-jump]').selectOption('7');
+ await flow.getByRole('button',{name:'Advance one step'}).click();
+ await expect(flow.locator('[data-pipeline-event]')).toHaveText('Acknowledgement received');
+ await expect(flow.locator('[data-pipeline-receipts]')).toHaveAttribute('data-pipeline-receipts','1');
+});
+
+test('F001 shows unavailable clearance when there are no cone candidates',async({page})=>{
+ await page.goto('/?open=perception&lesson=pipeline&step=5&scenario=stable');
+ const flow=page.locator('#perception-pipeline');
+ await flow.getByText('Parameters and fault injection',{exact:true}).click();
+ await flow.getByRole('slider',{name:'Clustering radius'}).fill('0.05');
+ await flow.locator('[data-pipeline-jump]').selectOption('4');
+ await expect(flow.locator('[data-pipeline-now]')).toContainText('No cone candidates');
+ await expect(flow.locator('.pipeline-now-values')).toHaveText('Unavailable');
+ await expect(flow.locator('.pipeline-detail')).not.toContainText('Below the clearance limit');
+});

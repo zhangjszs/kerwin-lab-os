@@ -205,29 +205,43 @@ test('F001 pose timeline distinguishes arrival, device time and freshness at 320
 });
 
 test('lesson replay animates, pauses, steps and finishes on the original F001 data',async({page})=>{
+ // The sweep exists only during the first third of playback. Software WebGL
+ // can take longer than that between observing it and clicking Pause.
+ const start=Date.now();
+ await page.clock.install({time:start});
  await page.goto('/?open=perception');
  const app=page.locator('#window-perception'),cloud=app.locator('.cloud-lesson:has([data-cloud-frame])'),pose=app.locator('.pose-lesson');
+ await expect(cloud).toBeVisible();
+ await page.clock.pauseAt(start+60_000);
  await cloud.getByRole('button',{name:'Play walkthrough'}).click();
+ await page.clock.fastForward(240);
  await expect(cloud.locator('[data-cloud-sweep]')).toHaveCount(1);
+ const initial=await cloud.locator('[data-cloud-sweep]').getAttribute('d');
+ await page.clock.fastForward(240);
+ await expect(cloud.locator('[data-cloud-sweep]')).not.toHaveAttribute('d',initial!);
  await cloud.getByRole('button',{name:'Pause',exact:true}).click();
  const sweep=await cloud.locator('[data-cloud-sweep]').getAttribute('d');
- await page.waitForTimeout(220);
+ await page.clock.fastForward(220);
  await expect(cloud.locator('[data-cloud-sweep]')).toHaveAttribute('d',sweep!);
  await cloud.getByRole('button',{name:'Advance one step'}).click();
  await expect(cloud.locator('[data-cloud-stage="1"]')).toHaveAttribute('aria-pressed','true');
  await expect(cloud.locator('[data-cloud-rejected]').first()).toBeVisible();
  await cloud.getByRole('button',{name:'Play walkthrough'}).click();
+ await page.clock.fastForward(2800);
  await expect(cloud.locator('[data-cloud-stage="2"]')).toHaveAttribute('aria-pressed','true');
+ await expect(cloud.locator('progress')).toHaveAttribute('value','1');
  await expect(cloud.locator('[data-cloud-frame]')).toHaveAttribute('data-cloud-frame','synthetic-01');
  await pose.getByRole('button',{name:'Play walkthrough'}).click();
  await expect(pose.locator('[data-pose-cursor]')).toHaveCount(1);
  const before=await pose.locator('[data-pose-cursor]').getAttribute('d');
+ await page.clock.fastForward(240);
  await expect(pose.locator('[data-pose-cursor]')).not.toHaveAttribute('d',before!);
  await pose.getByRole('button',{name:'Pause',exact:true}).click();
  const paused=await pose.locator('[data-pose-cursor]').getAttribute('d');
- await page.waitForTimeout(220);
+ await page.clock.fastForward(220);
  await expect(pose.locator('[data-pose-cursor]')).toHaveAttribute('d',paused!);
  await pose.getByRole('button',{name:'Play walkthrough'}).click();
+ await page.clock.fastForward(4000);
  await expect(pose.locator('[data-pose-cursor]')).toHaveCount(0,{timeout:6000});
  await expect(pose.locator('[data-pose-selected]')).toHaveAttribute('data-pose-selected','B');
  await expect(pose.locator('[data-pose-row="D"]')).toHaveAttribute('data-pose-state','future');
