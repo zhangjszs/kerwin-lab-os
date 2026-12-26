@@ -142,6 +142,8 @@ test('PDF selection exposes native browser link and exact download without frame
 test('engineering calculator supports matrices, vectors and unit conversion',async({page})=>{
  await page.goto('/?open=engineeringcalc');const app=page.locator('#window-engineeringcalc');
  await app.getByRole('button',{name:'Calculate'}).click();await expect(app.getByRole('status')).toHaveText('-2');
+ await app.getByRole('textbox',{name:'Input A'}).fill('1000000 1 -1 1000000');
+ await app.getByRole('button',{name:'Calculate'}).click();await expect(app.getByRole('status')).toHaveText('1000000000001');
  await app.getByRole('combobox',{name:'Operation'}).selectOption('dot');await app.getByRole('button',{name:'Calculate'}).click();await expect(app.getByRole('status')).toHaveText('32');
  await app.getByRole('combobox',{name:'Operation'}).selectOption('speed');await app.getByRole('textbox',{name:'Value'}).fill('36');await app.getByRole('combobox',{name:'From unit'}).selectOption('km/h');await app.getByRole('combobox',{name:'To unit'}).selectOption('m/s');await app.getByRole('button',{name:'Calculate'}).click();await expect(app.getByRole('status')).toHaveText('10');
 });

@@ -18,3 +18,10 @@ test('presentation hides floating point tails and negative zero without changing
  assert.equal(formatCalculatorResult(calculate('1/3')),'0.333333333333');
  assert.equal(formatCalculatorResult(Number.MAX_VALUE),'1.79769313486e+308');
 });
+
+test('exact integer results retain every digit, including the safe limits',()=>{
+ for(const value of [1000000000001,-123456789012345,Number.MAX_SAFE_INTEGER,Number.MIN_SAFE_INTEGER]){
+  assert.equal(formatCalculatorResult(value),String(value));
+ }
+ assert.equal(formatCalculatorResult(calculate('1e12+1')),'1000000000001');
+});

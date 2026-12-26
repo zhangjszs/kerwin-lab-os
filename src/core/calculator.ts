@@ -18,6 +18,8 @@ export function calculate(expression:string):number{
 
 // Use the same presentation precision in both calculators without changing arithmetic.
 export function formatCalculatorResult(result:number):string{
+ // Rounding to twelve significant digits can change an exactly representable integer.
+ if(Number.isSafeInteger(result))return result.toString();
  const rounded=Number(result.toPrecision(12));
  return Number.isFinite(rounded)?rounded.toString():result.toString();
 }
