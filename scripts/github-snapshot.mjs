@@ -1,5 +1,4 @@
-import {cachedEntry} from './snapshot-cache.mjs';
-import {collectActivity} from './github-activity.mjs';
+import {collectSnapshotEntry} from './snapshot-cache.mjs';
 import {githubHttpError} from './github-http.mjs';
 import {readFile,writeFile,rename} from 'node:fs/promises';
 const path=new URL('../public/github-snapshot.json',import.meta.url);
@@ -13,11 +12,17 @@ async function fetchPublic(path){const publicHeaders={...headers};delete publicH
 const entries=[];
 // Only publish known fields from a previous snapshot after this run verifies public visibility.
 
-for(const repo of new Set(projects.map(p=>p.repo).filter(Boolean))){if(!/^[\w.-]+\/[\w.-]+$/.test(repo))throw new Error('Invalid repository name');let confirmedPublic=false;try{
- const info=await fetchApi('/repos/'+repo);if(info.private||info.visibility!=='public'){entries.push({repo,status:'unavailable'});continue;}confirmedPublic=true;
- const old=Array.isArray(previous?.entries)?previous.entries.find(x=>x?.repo===repo):null;
- const [commits,release,activity]=await Promise.all([fetchApi('/repos/'+repo+'/commits?per_page=1'),fetchApi('/repos/'+repo+'/releases/latest',true),collectActivity(repo,info,old?.activity,fetchPublic)]);const c=commits[0];
- entries.push({repo,status:'ok',fetchedAt:new Date().toISOString(),stars:info.stargazers_count,activity,release:release?.tag_name??null,commit:c?{sha:c.sha,message:c.commit.message,date:c.commit.committer.date,url:c.html_url}:null});
-}catch(e){console.warn(repo+': '+e.message);const old=cachedEntry(repo,Array.isArray(previous?.entries)?previous.entries.find(x=>x?.repo===repo):null,confirmedPublic,e);entries.push(old??{repo,status:'unavailable'});}}
+for(const repo of new Set(projects.map(p=>p.repo).filter(Boolean))){
+ if(!/^[\w.-]+\/[\w.-]+$/.test(repo))throw new Error('Invalid repository name');
+ const warn=error=>console.warn(repo+': '+error?.message);
+ try{
+  const info=await fetchApi('/repos/'+repo);
+  const old=Array.isArray(previous?.entries)?previous.entries.find(x=>x?.repo===repo):null;
+  entries.push(await collectSnapshotEntry(repo,info,old,fetchApi,fetchPublic,warn));
+ }catch(error){
+  warn(error);
+  entries.push({repo,status:'unavailable'});
+ }
+}
 await writeFile(new URL('../public/github-snapshot.json.tmp',import.meta.url),JSON.stringify({generatedAt:new Date().toISOString(),entries},null,2)+'\n');await rename(new URL('../public/github-snapshot.json.tmp',import.meta.url),path);
 console.log('Snapshot: '+entries.map(e=>e.repo+' '+e.status).join(', '));
