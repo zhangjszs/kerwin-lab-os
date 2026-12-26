@@ -22,3 +22,10 @@ test('rate-limited summary cache still requires current public visibility',async
  assert.equal(cachedEntry(repo,row,true,error)?.status,'stale');
  assert.equal(cachedEntry(repo,row,true,await githubHttpError(new Response('Forbidden',{status:403}))),null);
 });
+
+test('cached summaries retain the UTC observation day and discard invalid calendar dates',()=>{
+ const fetchedAt='2026-12-02T01:15:00+08:00';
+ const entry=cachedEntry(repo,{...row,fetchedAt,commit:{...row.commit,date:'2026-02-29T12:00:00Z'}},true);
+ assert.equal(entry?.fetchedAt,'2026-12-01T17:15:00Z');
+ assert.equal(entry?.commit,undefined);
+});

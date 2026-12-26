@@ -114,3 +114,17 @@ test('malformed CI and deployment SHA values are not evidence even with a valid 
  await expect(mission.getByRole('link',{name:'CI · Success'})).toHaveCount(0);
  await expect(mission.getByRole('link',{name:'GitHub deployment status · Success'})).toHaveCount(0);
 });
+
+test('Mission Control and Journey label offset timestamps with their UTC day and time',async({page})=>{
+ const local='2026-12-02T01:15:00+08:00';
+ const row={repo,status:'ok',fetchedAt:local,activity:{commit:{status:'ok',fetchedAt:local,events:[{id:sha,date:local,label:'Nightly update'}]}}};
+ await page.route('**/github-snapshot.json',route=>route.fulfill({json:{generatedAt:local,entries:[row]}}));
+ await page.goto('/?open=mission');
+ const mission=page.locator('#window-mission');
+ await mission.getByRole('combobox',{name:'Project'}).selectOption('physvis');
+ await expect(mission.locator('[data-feed-kind="commit"] [data-feed-status]')).toContainText('2026-12-01 17:15 UTC');
+ await expect(mission.getByText('Snapshot generated 2026-12-01.')).toBeVisible();
+ await mission.getByRole('button',{name:'Journey',exact:true}).click();
+ const event=page.locator('.engineering-timeline article').filter({hasText:'Nightly update'});
+ await expect(event.locator('time').first()).toHaveText('2026-12-01');
+});

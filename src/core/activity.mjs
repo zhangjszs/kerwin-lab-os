@@ -5,13 +5,25 @@ const ciStates=['queued','in_progress','completed','requested','waiting','pendin
 const ciConclusions=['success','failure','neutral','cancelled','skipped','timed_out','action_required','stale','startup_failure'];
 const deploymentStates=['error','failure','inactive','in_progress','queued','pending','success'];
 const record=x=>x&&typeof x==='object'&&!Array.isArray(x);
-const date=x=>typeof x==='string'&&x.length<=40&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2})$/.test(x)&&Number.isFinite(Date.parse(x));
+// All snapshot views display UTC. Keep fractional precision when crossing a date boundary.
+export function utcTimestamp(value){
+ if(typeof value!=='string'||value.length>40)return null;
+ const parts=/^(\d{4}-\d{2}-\d{2})T([01]\d|2[0-3]):[0-5]\d:[0-5]\d(\.\d{1,9})?(Z|[+-]\d{2}:\d{2})$/.exec(value);
+ if(!parts)return null;
+ const time=Date.parse(value);
+ // Date.parse normalizes impossible calendar dates such as February 30.
+ if(!Number.isFinite(time)||new Date(parts[1]+'T00:00:00Z').toISOString().slice(0,10)!==parts[1])return null;
+ if(parts[4]==='Z')return value;
+ const utc=new Date(time).toISOString();
+ return utc.length===24?utc.slice(0,19)+(parts[3]??'')+'Z':null;
+}
 const str=(x,max)=>typeof x==='string'&&x.length>0&&x.length<=max;
 const safeRepo=repo=>typeof repo==='string'&&/^[\w.-]+\/[\w.-]+$/.test(repo)&&!repo.split('/').some(p=>p==='.'||p==='..');
 export function sanitizeEvent(repo,kind,row){
- if(!safeRepo(repo)||!record(row)||!date(row.date)||!str(row.id,200))return null;
+ if(!safeRepo(repo)||!record(row)||!str(row.id,200))return null;
+ const date=utcTimestamp(row.date);if(!date)return null;
  const base='https://github.com/'+repo;
- const event={kind,id:row.id,date:row.date};
+ const event={kind,id:row.id,date};
  switch(kind){
   case 'creation':
    if(row.id!=='repository')return null;
@@ -38,7 +50,8 @@ export function sanitizeEvent(repo,kind,row){
 export function unavailableFeed(){return {status:'unavailable',events:[]}}
 export function sanitizeFeed(repo,kind,value){
  if(!record(value)||!['ok','stale','unavailable'].includes(value.status))return unavailableFeed();
- if(value.status==='unavailable'||!date(value.fetchedAt)||!Array.isArray(value.events))return unavailableFeed();
+ const fetchedAt=utcTimestamp(value.fetchedAt);
+ if(value.status==='unavailable'||!fetchedAt||!Array.isArray(value.events))return unavailableFeed();
  const seen=new Set(),events=[];
  for(const row of value.events.slice(0,30)){
   const event=sanitizeEvent(repo,kind,row);
@@ -47,7 +60,7 @@ export function sanitizeFeed(repo,kind,value){
  }
  // Invalid upstream rows must not turn an unknown feed into a confirmed empty feed.
  if(value.events.length>0&&!events.length)return unavailableFeed();
- return {status:value.status,fetchedAt:value.fetchedAt,events:events.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)),...(kind==='deployment'&&value.partial===true?{partial:true}:{})};
+ return {status:value.status,fetchedAt,events:events.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)),...(kind==='deployment'&&value.partial===true?{partial:true}:{})};
 }
 export function sanitizeActivity(repo,activity,forceStale=false){
  const result={};

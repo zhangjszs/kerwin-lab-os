@@ -34,3 +34,28 @@ test('malformed status values cannot turn unavailable data into a public snapsho
  const data=parseSnapshot({entries:[{...row,status:['ok']},{...row,status:'unavailable'}]},allowed);
  assert.deepEqual(data.entries,[{repo:'owner/repo',status:'unavailable'}]);
 });
+
+test('explicit offsets normalize to UTC in generated, fetched, commit and feed times',()=>{
+ const repo='owner/repo',sha='a'.repeat(40);
+ for(const [input,expected] of [
+  ['2026-01-01T00:30:00.123456789+08:00','2025-12-31T16:30:00.123456789Z'],
+  ['2024-02-29T22:30:00-03:00','2024-03-01T01:30:00Z'],
+  ['2026-02-29T00:00:00Z',null],['2026-02-30T00:30:00+08:00',null],
+  ['2026-03-04T24:00:00Z',null],['2026-03-04T00:00:00',null],['0',null]
+ ] as const){
+  const commit={sha,message:'public',date:input,url:'https://github.com/'+repo+'/commit/'+sha};
+  const feed={status:'ok',fetchedAt:input,events:[{id:sha,label:'public',date:input}]};
+  const row={repo,status:'ok',fetchedAt:input,commit,activity:{commit:feed}};
+  const {generatedAt,entries:[entry]}=parseSnapshot({generatedAt:input,entries:[row]},allowed);
+  assert.equal(generatedAt,expected);
+  assert.equal(entry.fetchedAt,expected??undefined);
+  assert.equal(entry.commit?.date,expected??undefined);
+  const activity=entry.activity!.commit;
+  if(expected===null)assert.equal(activity.status,'unavailable');
+  else{
+   assert.equal(activity.status,'ok');
+   assert.equal(activity.fetchedAt,expected);
+   assert.equal(activity.events[0].date,expected);
+  }
+ }
+});
