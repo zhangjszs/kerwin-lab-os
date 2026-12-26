@@ -57,7 +57,11 @@ export function sanitizeActivity(repo,activity,forceStale=false){
  }
  return result;
 }
+export function observationIsStale(fetchedAt,now=Date.now()){
+ const timestamp=Date.parse(fetchedAt??'');
+ return !Number.isFinite(timestamp)||now-timestamp>48*60*60*1000;
+}
 export function effectiveFeed(feed,now=Date.now()){
  if(!feed||feed.status==='unavailable')return unavailableFeed();
- return feed.status==='ok'&&now-Date.parse(feed.fetchedAt)>48*60*60*1000?{...feed,status:'stale'}:feed;
+ return feed.status==='ok'&&observationIsStale(feed.fetchedAt,now)?{...feed,status:'stale'}:feed;
 }

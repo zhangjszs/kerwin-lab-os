@@ -1,5 +1,8 @@
-import {sanitizeActivity} from './activity.mjs';
+import {observationIsStale,sanitizeActivity} from './activity.mjs';
 import type {Snapshot,SnapshotEntry} from './contracts';
+export function effectiveSummary(entry:SnapshotEntry|undefined,now=Date.now()):SnapshotEntry|undefined{
+ return entry?.status==='ok'&&observationIsStale(entry.fetchedAt,now)?{...entry,status:'stale'}:entry;
+}
 function record(x:unknown):x is Record<string,unknown>{return !!x&&typeof x==='object'&&!Array.isArray(x)}
 function date(x:unknown):x is string{return typeof x==='string'&&Number.isFinite(Date.parse(x))}
 export function parseSnapshot(value:unknown,allowed:ReadonlySet<string>):Snapshot{

@@ -12,4 +12,5 @@ export function sanitizeEvent(repo:string,kind:ActivityKind,row:unknown):Activit
 export function unavailableFeed():ActivityFeed;
 export function sanitizeFeed(repo:string,kind:ActivityKind,value:unknown):ActivityFeed;
 export function sanitizeActivity(repo:string,activity:unknown,forceStale?:boolean):Activity;
+export function observationIsStale(fetchedAt:string|undefined,now?:number):boolean;
 export function effectiveFeed(feed:ActivityFeed|undefined,now?:number):ActivityFeed;

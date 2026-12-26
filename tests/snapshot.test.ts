@@ -1,7 +1,17 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {parseSnapshot} from '../src/core/snapshot';
+import {effectiveSummary,parseSnapshot} from '../src/core/snapshot';
 const allowed=new Set(['owner/repo']);
+test('summary freshness follows the 48-hour feed boundary without mutating shared snapshots',()=>{
+ const entry={repo:'owner/repo',status:'ok' as const,fetchedAt:'2026-12-01T00:00:00Z',stars:9};
+ const boundary=Date.parse(entry.fetchedAt)+48*3600000;
+ assert.equal(effectiveSummary(entry,boundary),entry);
+ assert.deepEqual(effectiveSummary(entry,boundary+1),{...entry,status:'stale'});
+ assert.equal(entry.status,'ok');
+ for(const fetchedAt of [undefined,'invalid'])assert.equal(effectiveSummary({...entry,fetchedAt},boundary)?.status,'stale');
+ for(const status of ['stale','unavailable'] as const)assert.equal(effectiveSummary({...entry,status},boundary)?.status,status);
+ assert.equal(effectiveSummary(undefined,boundary),undefined);
+});
 test('snapshot parser only accepts registered public fields and safe commit URLs',()=>{
  const sha='a'.repeat(40),repo='owner/repo',date='2026-11-30T00:00:00Z';
  const good={repo,status:'stale',stars:0,release:'v1',fetchedAt:date,commit:{sha,message:'Commit',date,url:'https://github.com/'+repo+'/commit/'+sha}};

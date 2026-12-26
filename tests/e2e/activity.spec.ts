@@ -77,6 +77,16 @@ test('Workbench activity is accessible without viewport observation',async({page
  await expect(page.getByRole('region',{name:'Recent activity'}).getByRole('link',{name:'Release v1.0.0'})).toBeVisible();
 });
 
+test('Workbench flags old repository summaries even if the generator reported success',async({page})=>{
+ await page.clock.setFixedTime(new Date('2026-12-03T00:00:01Z'));
+ await page.route('**/github-snapshot.json',route=>route.fulfill({json:data}));
+ await page.goto('/');
+ await page.locator('.workbench-activity summary').click();
+ const summary=page.locator('.activity-project').filter({hasText:'PhysVis'});
+ await expect(summary.getByRole('link',{name:'Release v1.0.0'})).toBeVisible();
+ await expect(summary.locator('.snapshot-label')).toContainText('Cached snapshot');
+});
+
 test('malformed snapshot status cannot display cached release or CI evidence',async({page})=>{
  const row={...data.entries[0],status:['unavailable']};
  await page.route('**/github-snapshot.json',route=>route.fulfill({json:{...data,entries:[row]}}));

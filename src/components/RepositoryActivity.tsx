@@ -2,6 +2,7 @@ import {useLanguage} from '../core/i18n';
 import React from 'react';
 import type {Snapshot,SnapshotEntry} from '../core/contracts';
 import {getSnapshot} from '../services/snapshot';
+import {effectiveSummary} from '../core/snapshot';
 import {Icon} from '../design-system/Icon';
 
 export function useRepositorySnapshot(enabled=true){
@@ -10,8 +11,9 @@ export function useRepositorySnapshot(enabled=true){
  React.useEffect(()=>{if(!enabled)return;let active=true;getSnapshot().then(s=>{if(active)setSnapshot(s)}).catch(()=>{if(active)setError(true)});return()=>{active=false}},[enabled]);
  return {snapshot,error};
 }
-export function RepositorySummary({repo,entry,loading=false}:{repo:string;entry?:SnapshotEntry;loading?:boolean}){
+export function RepositorySummary({repo,entry:raw,loading=false}:{repo:string;entry?:SnapshotEntry;loading?:boolean}){
  const {t}=useLanguage();
+ const entry=effectiveSummary(raw);
  if(!entry||entry.status==='unavailable')return <p className="muted tiny">{t(loading?'Loading public repository data…':'Public repository data is unavailable.')}</p>;
  return <div className="repository-summary">
   <div className="repository-metrics">
