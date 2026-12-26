@@ -1,4 +1,4 @@
-import {observationIsStale,sanitizeActivity,utcTimestamp} from './activity.mjs';
+import {isReleaseTag,observationIsStale,sanitizeActivity,utcTimestamp} from './activity.mjs';
 import type {Snapshot,SnapshotEntry} from './contracts';
 export function effectiveSummary(entry:SnapshotEntry|undefined,now=Date.now()):SnapshotEntry|undefined{
  return entry?.status==='ok'&&observationIsStale(entry.fetchedAt,now)?{...entry,status:'stale'}:entry;
@@ -14,7 +14,7 @@ export function parseSnapshot(value:unknown,allowed:ReadonlySet<string>):Snapsho
   if(entry.status==='unavailable'){entries.push(entry);continue}
   const fetchedAt=utcTimestamp(row.fetchedAt);if(fetchedAt)entry.fetchedAt=fetchedAt;
   if(typeof row.stars==='number'&&Number.isSafeInteger(row.stars)&&row.stars>=0)entry.stars=row.stars;
-  if(row.release===null||typeof row.release==='string'&&row.release.length<=200)entry.release=row.release;
+  if(row.release===null||isReleaseTag(row.release))entry.release=row.release;
   const c=row.commit,commitDate=record(c)?utcTimestamp(c.date):null;
   if(record(c)&&typeof c.sha==='string'&&/^[a-f0-9]{40}$/i.test(c.sha)&&typeof c.message==='string'&&commitDate&&c.url==='https://github.com/'+row.repo+'/commit/'+c.sha)entry.commit={sha:c.sha,message:c.message.slice(0,4000),date:commitDate,url:c.url};
   else if(c===null)entry.commit=null;

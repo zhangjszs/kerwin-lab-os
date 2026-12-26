@@ -19,6 +19,12 @@ export function utcTimestamp(value){
 }
 const str=(x,max)=>typeof x==='string'&&x.length>0&&x.length<=max;
 const safeRepo=repo=>typeof repo==='string'&&/^[\w.-]+\/[\w.-]+$/.test(repo)&&!repo.split('/').some(p=>p==='.'||p==='..');
+// Release links are built from one encoded path parameter in all snapshot views.
+export function isReleaseTag(tag){
+ if(!str(tag,200)||tag.includes('..')||tag.includes('@{')||tag.endsWith('.')||/[\x00-\x20\x7f~^:?*\[\\]/.test(tag))return false;
+ if(tag.split('/').some(part=>!part||part.startsWith('.')||part.endsWith('.lock')))return false;
+ try{encodeURIComponent(tag);return true}catch{return false}
+}
 export function sanitizeEvent(repo,kind,row){
  if(!safeRepo(repo)||!record(row)||!str(row.id,200))return null;
  const date=utcTimestamp(row.date);if(!date)return null;
@@ -32,8 +38,8 @@ export function sanitizeEvent(repo,kind,row){
    if(!shaPattern.test(row.id)||!str(row.label,4000))return null;
    return {...event,label:row.label,sha:row.id,url:base+'/commit/'+row.id};
   case 'release': {
-   if(!str(row.label,200)||row.id!==row.label||typeof row.prerelease!=='boolean'||row.id.split('/').some(part=>!part||part==='.'||part==='..')||/[\x00-\x20\x7f~^:?*\[\\]/.test(row.id))return null;
-   try{return {...event,label:row.label,prerelease:row.prerelease,url:base+'/releases/tag/'+encodeURIComponent(row.id)}}catch{return null}
+   if(!isReleaseTag(row.id)||row.id!==row.label||typeof row.prerelease!=='boolean')return null;
+   return {...event,label:row.label,prerelease:row.prerelease,url:base+'/releases/tag/'+encodeURIComponent(row.id)};
   }
   case 'ci':
    if(!numberPattern.test(row.id)||(typeof row.sha!=='string'||!shaPattern.test(row.sha))||!str(row.label,200)||!ciStates.includes(row.state)||!(row.conclusion===null||ciConclusions.includes(row.conclusion)))return null;

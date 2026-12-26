@@ -78,3 +78,14 @@ test('cached summaries retain the UTC observation day and discard invalid calend
  assert.equal(entry?.fetchedAt,'2026-12-01T17:15:00Z');
  assert.equal(entry?.commit,undefined);
 });
+
+test('invalid release tags are omitted from live and cached summaries without claiming no release',async()=>{
+ for(const tag of ['..','bad//part','\ud800','release/稳定版']){
+  const request=async(_path:string,allow404:boolean)=>allow404?{tag_name:tag}:[];
+  const fresh=await collectSnapshotEntry(repo,info,row,request,publicFeed);
+  const cached=cachedEntry(repo,{...row,release:tag},true);
+  const expected=tag==='release/稳定版'?tag:undefined;
+  assert.equal(fresh.release,expected);
+  assert.equal(cached?.release,expected);
+ }
+});

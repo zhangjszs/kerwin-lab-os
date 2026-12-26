@@ -59,3 +59,17 @@ test('explicit offsets normalize to UTC in generated, fetched, commit and feed t
   }
  }
 });
+
+test('release summaries and events agree on displayable tags and keep valid repository data',()=>{
+ const repo='owner/repo',date='2026-12-01T00:00:00Z';
+ for(const tag of ['','..','bad/../ref','bad//part','has space','a.lock','\ud800','release/稳定版','v1.0.0+build']){
+  const release={status:'ok',fetchedAt:date,events:[{id:tag,label:tag,date,prerelease:false}]};
+  const [entry]=parseSnapshot({entries:[{repo,status:'ok',stars:3,release:tag,activity:{release}}]},allowed).entries;
+  assert.equal(entry.stars,3);
+  const valid=['release/稳定版','v1.0.0+build'].includes(tag);
+  assert.equal(entry.release,valid?tag:undefined);
+  const feed=entry.activity!.release;
+  assert.equal(feed.status,valid?'ok':'unavailable');
+  if(valid)assert.equal(feed.events[0].url,'https://github.com/owner/repo/releases/tag/'+encodeURIComponent(tag));
+ }
+});

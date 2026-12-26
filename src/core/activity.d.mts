@@ -9,6 +9,7 @@ export type ActivityFeed={status:'ok'|'stale';fetchedAt:string;events:ActivityEv
 export type Activity=Record<ActivityKind,ActivityFeed>;
 export const activityKinds:readonly ActivityKind[];
 export function utcTimestamp(value:unknown):string|null;
+export function isReleaseTag(value:unknown):value is string;
 export function sanitizeEvent(repo:string,kind:ActivityKind,row:unknown):ActivityEvent|null;
 export function unavailableFeed():ActivityFeed;
 export function sanitizeFeed(repo:string,kind:ActivityKind,value:unknown):ActivityFeed;

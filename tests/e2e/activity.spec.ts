@@ -128,3 +128,17 @@ test('Mission Control and Journey label offset timestamps with their UTC day and
  const event=page.locator('.engineering-timeline article').filter({hasText:'Nightly update'});
  await expect(event.locator('time').first()).toHaveText('2026-12-01');
 });
+
+test('an unencodable release label cannot crash a project with other activity',async({page})=>{
+ const errors:string[]=[];
+ page.on('pageerror',error=>errors.push(error.message));
+ const row={...data.entries[0],release:'\ud800'};
+ await page.route('**/github-snapshot.json',route=>route.fulfill({json:{...data,entries:[row]}}));
+ await page.goto('/?open=mission');
+ const mission=page.locator('#window-mission');
+ await mission.getByRole('combobox',{name:'Project'}).selectOption('physvis');
+ await expect(mission.getByRole('link',{name:'Public commit'})).toBeVisible();
+ await expect(mission.getByRole('link',{name:'v1.0.0',exact:true})).toHaveCount(1);
+ await expect(mission.getByText('No published release reported')).toHaveCount(0);
+ expect(errors).toEqual([]);
+});
